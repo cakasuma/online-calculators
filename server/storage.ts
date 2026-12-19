@@ -10,14 +10,15 @@ import {
   calculationEvents,
 } from "../shared/schema.js";
 import { getDb } from "./db.js";
+import {
+  type SalaryDistribution,
+  SALARY_PERCENTILES,
+  SALARY_WINDOW_DAYS,
+  SALARY_MIN_SAMPLE,
+  distributionFrom,
+} from "./percentiles.js";
 
-export interface SalaryDistribution {
-  sampleSize: number;
-  /** ms since epoch — earliest event timestamp considered for the window. */
-  windowStart: number;
-  /** Percentile breakpoints in ringgit per month, sorted ascending. */
-  breakpoints: { p: number; value: number }[];
-}
+export type { SalaryDistribution } from "./percentiles.js";
 
 export interface IStorage {
   getUser(id: number): Promise<User | undefined>;
@@ -28,22 +29,6 @@ export interface IStorage {
   /** Aggregate salary submissions over the recent window. Returns null when
    *  not enough data exists to draw meaningful percentiles. */
   getSalaryDistribution(): Promise<SalaryDistribution | null>;
-}
-
-const SALARY_PERCENTILES = [10, 25, 50, 75, 90, 99];
-const SALARY_WINDOW_DAYS = 180;
-const SALARY_MIN_SAMPLE = 20;
-
-function computePercentiles(sortedAsc: number[]): { p: number; value: number }[] {
-  const n = sortedAsc.length;
-  return SALARY_PERCENTILES.map((p) => {
-    if (n === 0) return { p, value: 0 };
-    const rank = (p / 100) * (n - 1);
-    const lo = Math.floor(rank);
-    const hi = Math.ceil(rank);
-    const value = lo === hi ? sortedAsc[lo] : sortedAsc[lo] + (sortedAsc[hi] - sortedAsc[lo]) * (rank - lo);
-    return { p, value: Math.round(value) };
-  });
 }
 
 export class MemStorage implements IStorage {
@@ -111,15 +96,9 @@ export class MemStorage implements IStorage {
       if (e.calculator !== "salary" || e.event !== "calculator_complete") continue;
       if (e.createdAt.getTime() < windowStart) continue;
       const v = (e.payload as Record<string, unknown> | null)?.monthlySalary;
-      if (typeof v === "number" && v > 0 && v < 10_000_000) values.push(v);
+      if (typeof v === "number") values.push(v);
     }
-    if (values.length < SALARY_MIN_SAMPLE) return null;
-    values.sort((a, b) => a - b);
-    return {
-      sampleSize: values.length,
-      windowStart,
-      breakpoints: computePercentiles(values),
-    };
+    return distributionFrom(values, windowStart);
   }
 
 }

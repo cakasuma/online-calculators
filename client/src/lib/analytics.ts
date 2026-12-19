@@ -1,9 +1,10 @@
 import { track as vercelTrack } from "@vercel/analytics";
+import { HOSTING } from "@/config/hosting";
 
 let sessionId: string | null = null;
 
 export function initAnalytics(): void {
-  // Vercel Web Analytics is mounted via <Analytics /> in App.tsx.
+  // Page-view analytics is mounted via <SiteAnalytics /> in App.tsx.
   // Custom events flow through `track()` below. Nothing else to init here.
 }
 
@@ -40,6 +41,9 @@ function sanitize(props?: Record<string, unknown>): TrackProps | undefined {
 
 export function track(event: string, props?: Record<string, unknown>): void {
   if (typeof window === "undefined") return;
+  // Custom events are a Vercel feature; on Cloudflare, calculator events go
+  // through recordServerEvent (/api/events) instead.
+  if (HOSTING !== "vercel") return;
   try {
     vercelTrack(event, sanitize(props));
   } catch {

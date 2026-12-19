@@ -1,0 +1,33 @@
+{
+  // Cloudflare Workers config for hellokalku.com (Workers Free plan).
+  // Build:   npm run build:cf     (site build + _redirects/_headers)
+  // Deploy:  npx wrangler deploy
+  // DB:      npx wrangler d1 migrations apply hellokalku --remote
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "hellokalku",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-12-18",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist/public",
+    "binding": "ASSETS",
+    // Matches vercel.json cleanUrls + trailingSlash:false: /en/salary serves
+    // /en/salary/index.html, and /en/salary/ redirects to /en/salary.
+    "html_handling": "drop-trailing-slash",
+    // Unknown paths get dist/public/404.html with a real 404 status.
+    "not_found_handling": "404-page",
+    // Only the API runs code first; every page and file is served as a free
+    // static asset request (does not count against the 100k/day Worker limit).
+    "run_worker_first": ["/api", "/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "hellokalku",
+      "database_id": "34737026-e5f9-4b15-ba77-3f7040db4f48",
+      "migrations_dir": "./worker/migrations"
+    }
+  ],
+  "observability": { "enabled": true }
+}

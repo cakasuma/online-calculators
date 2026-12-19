@@ -7,7 +7,11 @@ export interface SalaryCalculationInputs {
   epfRate: number;
   workerType: "malaysian" | "foreigner";
   residentStatus: "resident" | "non-resident";
-  /** SKBBK / Lindung 24 Jam (0.75% employee deduction). Defaults to true. */
+  /**
+   * SKBBK / Lindung 24 Jam (0.75% employee deduction). Defaults to true.
+   * Voluntary for Malaysian employees since 9 July 2026 (they may opt out);
+   * still mandatory for foreign workers, so this flag is ignored for them.
+   */
   includeSkbbk?: boolean;
 }
 
@@ -20,7 +24,7 @@ export const SOCSO_EMPLOYER_RATE = 0.0175;
 /** Foreign workers: employment injury scheme only, employer-paid (since 1 Oct 2024). */
 export const SOCSO_FOREIGN_EMPLOYER_RATE = 0.0125;
 export const EIS_RATE = 0.002;
-/** Mandatory EPF for foreign workers from 1 Aug 2025: 2% employee, 2% employer. */
+/** Mandatory EPF for foreign workers from October 2025 wages: 2% employee, 2% employer. */
 export const FOREIGN_EPF_RATE = 2;
 
 // Upper edge and midpoint of the PERKESO bands below RM200; above that the
@@ -88,10 +92,11 @@ export function calculateSalary(input: SalaryCalculationInputs) {
   const bonusEpf = input.annualBonus * epfRate;
   const annualEpf = monthlyEpf * 12 + bonusEpf;
 
-  // Foreign workers pay no employee SOCSO/EIS (employer-only injury cover).
+  // Foreign workers pay no employee SOCSO/EIS (employer-only injury cover), but
+  // Lindung 24 Jam stays mandatory for them; Malaysians may opt out of it.
   const monthlySocso = foreign ? 0 : employeeSocso(input.monthlySalary);
   const monthlyEis = foreign ? 0 : eisContribution(input.monthlySalary);
-  const monthlySkbbk = foreign || input.includeSkbbk === false ? 0 : skbbkContribution(input.monthlySalary);
+  const monthlySkbbk = !foreign && input.includeSkbbk === false ? 0 : skbbkContribution(input.monthlySalary);
   const annualSocso = monthlySocso * 12;
   const annualEis = monthlyEis * 12;
 

@@ -84,11 +84,11 @@ describe("calculateSalary", () => {
     expect(r.monthlySkbbk).toBe(45);
   });
 
-  it("foreign workers: no employee SOCSO/EIS/SKBBK, 2% EPF each side", () => {
+  it("foreign workers: no employee SOCSO/EIS, mandatory SKBBK, 2% EPF each side", () => {
     const r = calculateSalary({ ...base, workerType: "foreigner", epfRate: 2 });
     expect(r.monthlySocso).toBe(0);
     expect(r.monthlyEis).toBe(0);
-    expect(r.monthlySkbbk).toBe(0);
+    expect(r.monthlySkbbk).toBe(45);
     expect(r.monthlyEpf).toBe(120);
     expect(r.monthlyEmployerEpf).toBe(120);
     expect(r.monthlyEmployerEis).toBe(0);
@@ -101,5 +101,12 @@ describe("calculateSalary", () => {
     expect(low.monthlyEmployerEpf).toBe(650);
     expect(high.monthlyEmployerEpf).toBe(720);
     expect(high.monthlyEmployerCost).toBeCloseTo(6000 + 720 + 104.15 + 11.9, 2);
+  });
+});
+
+describe("Lindung 24 Jam opt-out", () => {
+  it("cannot be switched off for foreign workers", () => {
+    const r = calculateSalary({ ...base, workerType: "foreigner", epfRate: 2, includeSkbbk: false });
+    expect(r.monthlySkbbk).toBe(45);
   });
 });

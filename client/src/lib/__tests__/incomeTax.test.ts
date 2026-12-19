@@ -106,12 +106,16 @@ describe("child relief tiers", () => {
     expect(claimed(calculateIncomeTax(inputs({ childrenTertiary: 1 })), "children")).toBe(8000);
   });
 
-  it("gives RM6,000 for a disabled child", () => {
-    expect(claimed(calculateIncomeTax(inputs({ disabledChildren: 1 })), "children")).toBe(6000);
+  it("gives RM8,000 for a disabled child", () => {
+    expect(claimed(calculateIncomeTax(inputs({ disabledChildren: 1 })), "children")).toBe(8000);
   });
 
-  it("gives RM14,000 for a disabled child in higher education", () => {
-    expect(claimed(calculateIncomeTax(inputs({ disabledChildrenTertiary: 1 })), "children")).toBe(14000);
+  it("gives RM16,000 for a disabled child in higher education", () => {
+    expect(claimed(calculateIncomeTax(inputs({ disabledChildrenTertiary: 1 })), "children")).toBe(16000);
+  });
+
+  it("caps education and medical insurance at RM4,000", () => {
+    expect(RELIEF_CAPS.educationMedicalInsurance).toBe(4000);
   });
 
   it("adds up across several children of different tiers", () => {

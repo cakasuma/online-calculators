@@ -48,7 +48,7 @@ export function routeVisibleWordCount(route: RouteSeoEntry, locale: Locale): num
   if (route.slug === "privacy" || route.slug === "terms") {
     const sections = route.slug === "privacy" ? privacySections : termsSections;
     const intro = route.slug === "privacy"
-      ? "HelloKalku is committed to protecting your privacy. We do not collect your calculator inputs, use anonymous analytics, and may show Google AdSense ads."
+      ? "HelloKalku is committed to protecting your privacy. We do not store your calculator inputs with your identity, use anonymous analytics, and may show Google AdSense ads."
       : "Please read these Terms of Use carefully before using HelloKalku. By using this site you agree to these terms.";
     return words([route.slug, intro, ...sections.flatMap((section) => [section.heading, section.body]), common].join(" "));
   }

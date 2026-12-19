@@ -230,7 +230,7 @@ function renderSharedLinks(locale: Locale): string {
 
 function renderLegalSections(sections: typeof privacySections, locale: Locale): string {
   const intro = sections === privacySections
-    ? "HelloKalku is committed to protecting your privacy. We do not collect your calculator inputs, use anonymous analytics, and may show Google AdSense ads."
+    ? "HelloKalku is committed to protecting your privacy. We do not store your calculator inputs with your identity, use anonymous analytics, and may show Google AdSense ads."
     : "Please read these Terms of Use carefully before using HelloKalku. By using this site you agree to these terms.";
   return `
       <article>
@@ -276,7 +276,7 @@ function renderContentBody(route: RouteSeoEntry, content: CalculatorContent | un
           <li><a href="/${locale}/income-tax">Income tax calculator</a> — add reliefs to see your YA 2026 tax and monthly PCB.</li>
           <li><a href="/${locale}/epf-retirement">EPF retirement calculator</a> — project your balance against the Basic Savings target.</li>
         </ol>
-        <p>Rates were last verified on ${RATES_VERIFIED_DATE} against <a href="${RATE_SOURCES.kwsp.url}">KWSP</a>, <a href="${RATE_SOURCES.perkeso.url}">PERKESO</a> and <a href="${RATE_SOURCES.lhdn.url}">LHDN</a>. Built by Mustofa Amami — see our <a href="/${locale}/about">methodology</a>.</p>
+        <p>Rates were last checked on ${RATES_VERIFIED_DATE}. Sources: <a href="${RATE_SOURCES.kwsp.url}">KWSP</a>, <a href="${RATE_SOURCES.perkeso.url}">PERKESO</a> and <a href="${RATE_SOURCES.lhdn.url}">LHDN</a>. Built by Mustofa Amami — see our <a href="/${locale}/about">methodology</a>.</p>
         <h2>Loans, savings and Islamic finance</h2>
         <ul>${["/housing-loan", "/car-loan", "/fixed-deposit", "/zakat", "/faraid", "/wasiat"].map((href) => tools.find((tool) => tool.href === href)).filter((tool): tool is (typeof tools)[number] => Boolean(tool)).map((tool) => `<li><a href="/${locale}${tool.href}">${escapeHtml(tool.name)}</a> — ${escapeHtml(tool.description)}</li>`).join("")}</ul>
         <h2>Learn how the numbers work</h2>

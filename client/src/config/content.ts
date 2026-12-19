@@ -1379,13 +1379,52 @@ export const calculatorContent: ContentMap = {
         heading: "Cara kalkulator cukai pendapatan berfungsi",
         paragraphs: [
           "Pelepasan diri RM9,000 dikira secara automatik, kemudian pelepasan lain ditambah (setiap satu dihadkan) dan ditolak daripada pendapatan tahunan untuk mendapat pendapatan bercukai.",
-          "Cukai dikira atas pendapatan bercukai menggunakan kadar berperingkat pemastautin TT 2026. Rebat RM400 dikenakan apabila pendapatan bercukai RM35,000 atau kurang.",
+          "Pelepasan anak berperingkat: RM2,000 bagi anak bawah 18 tahun, RM8,000 bagi anak 18 tahun ke atas yang belajar sepenuh masa di peringkat diploma atau lebih tinggi, RM8,000 bagi anak kurang upaya yang belum berkahwin, dan RM16,000 bagi anak kurang upaya di institusi pengajian tinggi.",
+          "Zakat ialah rebat, bukan pelepasan. RM1 pelepasan hanya menjimatkan kadar cukai marginal anda, tetapi RM1 zakat menolak RM1 cukai secara terus. Zakat tidak boleh menghasilkan bayaran balik, jadi ia dihadkan kepada baki cukai yang masih perlu dibayar.",
+          "Cukai dikira atas pendapatan bercukai menggunakan kadar berperingkat pemastautin TT 2026. Rebat RM400 dikenakan apabila pendapatan bercukai RM35,000 atau kurang, dan RM400 lagi jika pelepasan pasangan dituntut.",
+          "Kadar berkesan ialah jumlah cukai dibahagi dengan pendapatan tahunan anda. Anggaran PCB bulanan ialah cukai tahunan dibahagi 12 bulan.",
         ],
       },
+      rateTable: {
+        heading: "Kadar cukai pemastautin (TT 2026)",
+        columns: ["Pendapatan bercukai (RM)", "Kadar bagi jalur"],
+        rows: [
+          ["0 – 5,000", "0%"],
+          ["5,001 – 20,000", "1%"],
+          ["20,001 – 35,000", "3%"],
+          ["35,001 – 50,000", "6%"],
+          ["50,001 – 70,000", "11%"],
+          ["70,001 – 100,000", "19%"],
+          ["100,001 – 400,000", "25%"],
+          ["400,001 – 600,000", "26%"],
+          ["600,001 – 2,000,000", "28%"],
+          ["Melebihi 2,000,000", "30%"],
+        ],
+        note: "Cukai adalah berperingkat: setiap kadar hanya dikenakan pada pendapatan dalam jalur tersebut.",
+      },
+      examples: [
+        {
+          title: "Pendapatan RM72,000 dengan pelepasan RM15,500",
+          given: [
+            "Pendapatan tahunan: RM72,000",
+            "Pelepasan: RM9,000 diri + RM4,000 KWSP + RM2,500 gaya hidup",
+            "Tiada pelepasan pasangan atau anak",
+          ],
+          result: "Pendapatan bercukai RM56,500 → cukai RM2,215 setahun (≈ RM185 sebulan), kadar berkesan kira-kira 3.08%.",
+        },
+      ],
       faq: [
         {
           question: "Siapa perlu memfailkan cukai pendapatan di Malaysia?",
-          answer: "Secara amnya, pemastautin yang berpendapatan lebih RM34,000 setahun selepas potongan EPF perlu mendaftar dan memfailkan dengan LHDN.",
+          answer: "Secara amnya, pemastautin yang berpendapatan lebih RM34,000 setahun selepas potongan KWSP perlu mendaftar dan memfailkan dengan LHDN. Pemfailan bagi TT 2026 biasanya dibuat pada awal 2027.",
+        },
+        {
+          question: "Adakah ini sama dengan PCB?",
+          answer: "PCB (Potongan Cukai Berjadual) ialah potongan bulanan oleh majikan anda. Angka bulanan di sini ialah cukai tahunan dibahagi 12, yang hampir tetapi tidak sama dengan jadual PCB rasmi LHDN.",
+        },
+        {
+          question: "Pelepasan mana yang ada had?",
+          answer: "Setiap pelepasan mempunyai had sendiri dan tidak boleh digabungkan. KWSP dihadkan RM4,000 dan insurans hayat atau takaful RM3,000 secara berasingan. Gaya hidup RM2,500 dengan RM1,000 berasingan untuk sukan, perubatan RM10,000, SSPN RM8,000, PRS RM3,000, dan PERKESO/SIP RM350. Kalkulator mengenakan setiap had untuk anda.",
         },
       ],
       related: ["salary", "epf", "housing"],

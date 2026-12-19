@@ -263,7 +263,7 @@ export const calculatorContent: ContentMap = {
           "Net monthly take-home = Gross salary − EPF − SOCSO − EIS − PCB.",
           "EPF (employee, default) = 11% × gross monthly wage, rounded up to the nearest ringgit. Since the restructure of 11 May 2024, the combined employer and employee contribution feeds three accounts: Akaun Persaraan (75%), Akaun Sejahtera (15%) and Akaun Fleksibel (10%).",
           "PERKESO's contribution wage ceiling is RM 6,000. SOCSO and EIS follow the PERKESO wage-band table: wages are grouped in RM100 bands and the contribution is calculated on the band midpoint (employee SOCSO = 0.5%, employer 1.75%). At RM 3,000 the employee pays RM 14.75, at RM 5,000 RM 24.75, and at the RM 6,000 ceiling RM 29.75 (employer RM 104.15).",
-          "EIS (employee) is 0.2% of the band midpoint: RM 5.90 at RM 3,000, RM 9.90 at RM 5,000 and RM 11.90 at the RM 6,000 ceiling. The employer contributes a matching amount. From 1 June 2026, SKBBK (Lindung 24 Jam) adds a further 0.75% employee deduction on wages up to RM 6,000, a maximum of RM 45 per month (RM 37.50 at RM 5,000); the calculator includes it by default and you can untick it if your employer has opted out.",
+          "EIS (employee) is 0.2% of the band midpoint: RM 5.90 at RM 3,000, RM 9.90 at RM 5,000 and RM 11.90 at the RM 6,000 ceiling. The employer contributes a matching amount. From 1 June 2026, SKBBK (Lindung 24 Jam) adds a further 0.75% employee deduction on wages up to RM 6,000, a maximum of RM 45 per month (RM 37.50 at RM 5,000); it has been voluntary for Malaysian employees since 9 July 2026, so the calculator includes it by default and you can untick it if you opted out. It stays mandatory for foreign workers.",
           "PCB (resident) = MAX(0, lookup(annualised taxable income − reliefs, progressive brackets) − previously-paid PCB − zakat paid through payroll) ÷ months remaining in the year. Non-resident PCB = 30% × monthly chargeable income.",
         ],
       },
@@ -327,7 +327,7 @@ export const calculatorContent: ContentMap = {
         {
           question: "Do foreign workers contribute to EPF?",
           answer:
-            "Yes. From 1 August 2025 EPF is mandatory for foreign workers at 2% employee and 2% employer (employees can contribute more voluntarily). Foreign workers do not pay employee SOCSO or EIS; the employer covers them under the employment injury scheme only (about 1.25% of wages). Switch the calculator to foreign worker mode to see this. Always confirm your situation with KWSP and PERKESO.",
+            "Yes. From October 2025 wages, EPF is mandatory for foreign workers at 2% employee and 2% employer (employees can contribute more voluntarily). Foreign workers do not pay employee SOCSO or EIS, but Lindung 24 Jam (0.75%) is still mandatory for them; the employer covers them under the employment injury scheme only (about 1.25% of wages). Switch the calculator to foreign worker mode to see this. Always confirm your situation with KWSP and PERKESO.",
         },
         {
           question: "How are bonuses taxed in Malaysia?",
@@ -368,7 +368,7 @@ export const calculatorContent: ContentMap = {
           "Gaji kotor bulanan adalah titik awal. Daripada sana, kontribusi wajib dipotong: EPF, SOCSO, EIS, dan PCB.",
           "Karyawan di bawah 60 tahun secara default berkontribusi 11% ke EPF; Anda boleh menyesuaikan ke 7% atau tahap sukarela lebih tinggi.",
           "PERKESO menetapkan had gaji caruman RM6,000. Pada had ini, caruman SOCSO pekerja ialah RM29.75 dan majikan RM104.15. Kalkulator mengikut jadual julat gaji PERKESO: gaji dikumpulkan dalam julat RM100 dan caruman dikira pada titik tengah julat (SOCSO pekerja 0.5%). Pada RM3,000 pekerja membayar RM14.75, pada RM5,000 RM24.75.",
-          "Caruman SIP pekerja ialah 0.2% daripada titik tengah julat: RM5.90 pada RM3,000, RM9.90 pada RM5,000 dan RM11.90 pada had RM6,000. Mulai 1 Jun 2026, SKBBK (Lindung 24 Jam) menambah potongan pekerja 0.75% ke atas gaji sehingga RM6,000, maksimum RM45 sebulan; kalkulator memasukkannya secara lalai dan boleh dinyahtanda jika majikan memilih keluar.",
+          "Caruman SIP pekerja ialah 0.2% daripada titik tengah julat: RM5.90 pada RM3,000, RM9.90 pada RM5,000 dan RM11.90 pada had RM6,000. Mulai 1 Jun 2026, SKBBK (Lindung 24 Jam) menambah potongan pekerja 0.75% ke atas gaji sehingga RM6,000, maksimum RM45 sebulan; sejak 9 Julai 2026 ia sukarela bagi pekerja Malaysia, jadi kalkulator memasukkannya secara lalai dan boleh dinyahtanda jika anda memilih keluar. Ia kekal wajib bagi pekerja asing.",
           "PCB dikira dengan menyetahunkan pendapatan kotor, menerapkan keringanan cukai yang berlaku, mencari kurung cukai progresif untuk pemastautin, lalu membaginya 12.",
         ],
       },
@@ -377,7 +377,7 @@ export const calculatorContent: ContentMap = {
         paragraphs: [
           "Gaji bersih = Gaji kotor − EPF − SOCSO − EIS − PCB.",
           "EPF (karyawan, default) = 11% × gaji kotor bulanan.",
-          "SOCSO pekerja = 0.5% × titik tengah julat gaji, maksimum RM29.75; SIP pekerja = 0.2%, maksimum RM11.90; SKBBK = 0.75% × gaji (had RM6,000). Pekerja asing: EPF wajib 2% + 2% dan tiada SOCSO/SIP pekerja.",
+          "SOCSO pekerja = 0.5% × titik tengah julat gaji, maksimum RM29.75; SIP pekerja = 0.2%, maksimum RM11.90; SKBBK = 0.75% × gaji (had RM6,000). Pekerja asing: EPF wajib 2% + 2%, SKBBK wajib, dan tiada SOCSO/SIP pekerja.",
           "PCB (pemastautin) = lookup(pendapatan tahunan kena cukai, kurung progresif) ÷ 12.",
         ],
       },
@@ -412,7 +412,7 @@ export const calculatorContent: ContentMap = {
           "Gaji kotor bulanan adalah titik awal. Dari sana, kontribusi wajib dipotong: EPF, SOCSO, EIS, dan PCB.",
           "Karyawan di bawah 60 tahun secara default berkontribusi 11% ke EPF; Anda dapat menyesuaikan ke 7% atau tingkat sukarela lebih tinggi.",
           "PERKESO menetapkan batas upah iuran RM6.000. Pada batas ini, iuran SOCSO karyawan adalah RM29,75 dan pemberi kerja RM104,15. Kalkulator mengikuti tabel rentang upah PERKESO: upah dikelompokkan per RM100 dan iuran dihitung pada titik tengah rentang (SOCSO karyawan 0,5%). Pada RM3.000 karyawan membayar RM14,75, pada RM5.000 RM24,75.",
-          "Iuran EIS karyawan adalah 0,2% dari titik tengah rentang: RM5,90 pada RM3.000, RM9,90 pada RM5.000, dan RM11,90 pada batas RM6.000. Mulai 1 Juni 2026, SKBBK (Lindung 24 Jam) menambah potongan karyawan 0,75% dari upah hingga RM6.000, maksimum RM45 per bulan; kalkulator memasukkannya secara default dan dapat dihapus centang jika pemberi kerja memilih keluar.",
+          "Iuran EIS karyawan adalah 0,2% dari titik tengah rentang: RM5,90 pada RM3.000, RM9,90 pada RM5.000, dan RM11,90 pada batas RM6.000. Mulai 1 Juni 2026, SKBBK (Lindung 24 Jam) menambah potongan karyawan 0,75% dari upah hingga RM6.000, maksimum RM45 per bulan; sejak 9 Juli 2026 sifatnya sukarela bagi pekerja Malaysia, jadi kalkulator memasukkannya secara default dan dapat dihapus centang jika Anda memilih keluar. Tetap wajib bagi pekerja asing.",
           "PCB dihitung dengan menyetahunkan pendapatan kotor, menerapkan keringanan pajak yang berlaku, mencari kurung pajak progresif untuk penduduk, lalu membaginya 12.",
         ],
       },
@@ -421,7 +421,7 @@ export const calculatorContent: ContentMap = {
         paragraphs: [
           "Gaji bersih = Gaji kotor − EPF − SOCSO − EIS − PCB.",
           "EPF (karyawan, default) = 11% × gaji kotor bulanan.",
-          "SOCSO karyawan = 0,5% × titik tengah rentang upah, maksimum RM29,75; EIS karyawan = 0,2%, maksimum RM11,90; SKBBK = 0,75% × upah (batas RM6.000). Pekerja asing (termasuk dari Indonesia): EPF wajib 2% + 2% dan tidak ada SOCSO/EIS karyawan.",
+          "SOCSO karyawan = 0,5% × titik tengah rentang upah, maksimum RM29,75; EIS karyawan = 0,2%, maksimum RM11,90; SKBBK = 0,75% × upah (batas RM6.000). Pekerja asing (termasuk dari Indonesia): EPF wajib 2% + 2%, SKBBK wajib, dan tidak ada SOCSO/EIS karyawan.",
           "PCB (penduduk) = lookup(pendapatan tahunan kena pajak, kurung progresif) ÷ 12.",
         ],
       },
@@ -1321,7 +1321,7 @@ export const calculatorContent: ContentMap = {
         heading: "How the income tax calculator works",
         paragraphs: [
           "A personal relief of RM9,000 is applied automatically, then your other reliefs are added — each capped at its own statutory limit, independently of the others — and subtracted from your annual income to give chargeable income.",
-          "Child relief is tiered rather than flat: RM2,000 for a child under 18, RM8,000 for a child aged 18 and over in tertiary education at diploma level or above, RM6,000 for a disabled child, and RM14,000 for a disabled child in higher education.",
+          "Child relief is tiered rather than flat: RM2,000 for a child under 18, RM8,000 for a child aged 18 and over in tertiary education at diploma level or above, RM8,000 for an unmarried disabled child, and RM16,000 for a disabled child in higher education.",
           "Zakat is a rebate, not a relief. That makes it far more valuable than a relief of the same size: RM1 of relief only saves you your marginal rate, while RM1 of zakat cancels RM1 of tax outright. It cannot create a refund, so it is capped at the tax still standing.",
           "Tax is computed on chargeable income using the resident progressive bands for YA 2026. A rebate of RM400 applies when chargeable income is RM35,000 or less, with an extra RM400 if spouse relief is claimed.",
           "The effective rate is total tax payable divided by your annual income, and the monthly PCB is the annual tax spread across 12 months.",

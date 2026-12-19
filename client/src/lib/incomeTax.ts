@@ -44,9 +44,8 @@ export const RELIEF_CAPS = {
   parentsMedical: 8_000,
   supportingEquipment: 6_000,
   lifeInsurance: 3_000,
-  // One source quoted RM4,000 here against RM3,000 elsewhere; RM3,000 has the
-  // wider support and matches the long-standing figure.
-  educationMedicalInsurance: 3_000,
+  /** Raised from RM3,000 to RM4,000 from YA 2025 (Budget 2025). */
+  educationMedicalInsurance: 4_000,
   epf: 4_000,
   socsoEis: 350,
   /** Extended from YA 2026 through YA 2030. */
@@ -67,9 +66,10 @@ export const RELIEF_CAPS = {
 export const CHILD_RELIEF = {
   under18: 2_000,
   tertiary: 8_000,
-  disabled: 6_000,
-  /** Base disabled relief plus the higher-education tier. */
-  disabledTertiary: 14_000,
+  /** Unmarried disabled child, raised from RM6,000 from YA 2025 (Budget 2025). */
+  disabled: 8_000,
+  /** Disabled child relief plus a further RM8,000 for higher education. */
+  disabledTertiary: 16_000,
 } as const;
 
 /** Rebate granted when chargeable income falls at or below the threshold. */

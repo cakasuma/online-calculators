@@ -10,7 +10,7 @@ export default function PrivacyPolicy() {
         <h1 className="text-3xl font-bold tracking-tight">{t("privacy.title")}</h1>
         <p className="text-sm text-muted-foreground">{t("privacy.lastUpdated")}</p>
         <p className="text-sm text-muted-foreground leading-relaxed">
-          HelloKalku is committed to protecting your privacy. The short version: we do not collect your calculator inputs, we use anonymous analytics, and we may show Google AdSense ads. Read the full policy below.
+          HelloKalku is committed to protecting your privacy. The short version: we do not store your calculator inputs with your identity, we use anonymous analytics, and we may show Google AdSense ads. Read the full policy below.
         </p>
       </header>
 

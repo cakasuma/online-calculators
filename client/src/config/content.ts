@@ -618,7 +618,7 @@ export const calculatorContent: ContentMap = {
         heading: "How zakat is calculated",
         paragraphs: [
           "Zakat al-mal (wealth zakat) is obligatory on wealth that has been held for at least one full Islamic (lunar) year — called the hawl — and that exceeds the nisab threshold. The rate that applies to most asset classes is 2.5%.",
-          "The nisab is typically pegged to the market value of 85 grams of pure gold (and, alternatively, 595 grams of silver — whichever is lower is sometimes used to protect lower-income Muslims). Malaysian state zakat authorities such as PPZ, LZS-MAIWP, MAIWP, and others publish the current nisab in ringgit each year, updated as gold prices move.",
+          "The nisab is pegged to the market value of 85 grams of pure gold, which is the basis Malaysian state zakat authorities use for zakat harta (the older 595-gram silver threshold is not used). Malaysian state zakat authorities such as PPZ, LZS-MAIWP, MAIWP, and others publish the current nisab in ringgit each year, updated as gold prices move.",
           "From the total of your zakatable assets, you may deduct allowable liabilities. These are typically short-term debts due within the hawl: an outstanding credit-card balance, a personal loan instalment, family maintenance arrears, and similar. Long-term liabilities such as a 20-year housing loan are usually deducted only by the instalment due within the year, not the full principal.",
           "Once the net zakatable wealth is computed, compare it against the nisab. If it is below the nisab, no zakat is due for that hawl. If it equals or exceeds the nisab, the entire net amount (not just the portion above the threshold) is multiplied by 2.5%.",
           "Some specific asset classes have their own rules. Zakat on agricultural produce uses 5% or 10% depending on irrigation. Zakat on business inventory follows the standard 2.5% but is computed on net working capital. EPF balances become zakatable upon withdrawal, with state authorities differing slightly on the exact mechanism (paying once upfront vs. annually after withdrawal).",
@@ -639,7 +639,7 @@ export const calculatorContent: ContentMap = {
         rows: [
           ["Cash, savings, fixed deposit", "2.5%", "On the lowest balance held for one full hawl, or the balance at year-end (state-dependent)."],
           ["Gold (investment)", "2.5%", "On value once total weight exceeds the personal-use threshold."],
-          ["Silver", "2.5%", "Same principle as gold; nisab is 595g of silver."],
+          ["Silver", "2.5%", "Same 2.5% rate; valued at the current silver price. The nisab itself is based on gold."],
           ["Business inventory & receivables", "2.5%", "Net of trade payables. Computed at year-end stocktake."],
           ["ASB / ASM / unit trusts", "2.5%", "On market value; some state councils accept a simplified method."],
           ["Agricultural produce", "5% – 10%", "10% rain-fed; 5% irrigated. Only certain staples (e.g. rice)."],

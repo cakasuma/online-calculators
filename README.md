@@ -47,6 +47,8 @@ No env vars needed — the package picks up your Vercel project automatically wh
 
 When set, leads from the `LeadCaptureCard` (Faraid, Wasiat, Zakat, Salary) and event pings are persisted to the `leads` and `calculation_events` tables. Run `npx drizzle-kit push` to apply the schema. If unset, the server falls back to in-memory storage so the app still runs locally — leads and events are lost on restart. The endpoints `POST /api/leads` and `POST /api/events` are rate-limited per IP (20 req/min).
 
+**On Vercel** the API runs as Vercel Functions from the root `api/` directory (`leads`, `events`, `salary-percentile`, `metal-prices`). They share their logic with the Express routes through `server/handlers.ts`, so local dev (`npm run dev`) and production behave the same. Because a function instance is discarded between requests, in-memory storage would silently lose sign-ups: with `DATABASE_URL` unset on Vercel, `POST /api/leads` returns `503` instead of pretending to succeed. Set `DATABASE_URL` for Production **and** Preview in **Project Settings → Environment Variables**. The per-IP rate limit is per warm instance there, so treat it as a best-effort brake.
+
 ## Setting up Supabase as your DB
 
 Supabase is plain Postgres + a built-in table editor, so it works with the existing `DATABASE_URL` setup with no code changes.

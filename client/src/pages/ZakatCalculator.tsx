@@ -24,6 +24,7 @@ import {
   type UrlSchema,
 } from "@/lib/urlState";
 import { downloadZakatPdf } from "@/lib/pdf/zakatPdf";
+import { nisabFromGold, zakatDueFor } from "@/lib/zakat";
 import { Download } from "lucide-react";
 
 // ─── Currencies ────────────────────────────────────────────────────────────────
@@ -262,7 +263,8 @@ export default function ZakatCalculator({ onCalculate }: Props = {}) {
     const p = (s: string) => parseVal(s, locale);
 
     const silverPPG = p(state.silverPricePerGram);
-    const nisab = 595 * silverPPG;
+    const goldPPG = p(state.goldPricePerGram);
+    const nisab = nisabFromGold(goldPPG);
 
     // Cash
     const cashTotal =
@@ -303,7 +305,7 @@ export default function ZakatCalculator({ onCalculate }: Props = {}) {
       businessZakatable +
       rentalZakatable;
 
-    const zakatDue = total >= nisab && nisab > 0 ? total * 0.025 : 0;
+    const zakatDue = zakatDueFor(total, nisab);
     const percentOfNisab = nisab > 0 ? total / nisab : 0;
 
     return {
@@ -317,6 +319,7 @@ export default function ZakatCalculator({ onCalculate }: Props = {}) {
       zakatDue,
       percentOfNisab,
       silverPPG,
+      goldPPG,
     };
   }, [state, locale]);
 
@@ -477,25 +480,25 @@ export default function ZakatCalculator({ onCalculate }: Props = {}) {
             <span className="text-base">📏</span>
             <p className="text-sm font-semibold text-teal-800 dark:text-teal-300">Nisab Threshold</p>
           </div>
-          {/* Silver price input */}
+          {/* Gold price input */}
           <div className="space-y-1">
             <div className="flex items-center gap-1.5">
-              <Label className="text-sm font-medium">{t("zakat.silverPrice.label")}</Label>
+              <Label className="text-sm font-medium">{t("zakat.goldPrice.label")}</Label>
               {livePricesLoading ? (
                 <span className="flex items-center gap-1 text-xs text-muted-foreground">
                   <Loader2 className="w-3 h-3 animate-spin" />
                   Fetching…
                 </span>
-              ) : livePricesLoaded && !silverPriceOverride ? (
+              ) : livePricesLoaded && !goldPriceOverride ? (
                 <span className="text-xs text-green-600 dark:text-green-400 font-medium">🔄 Live</span>
-              ) : livePricesLoaded && silverPriceOverride ? (
+              ) : livePricesLoaded && goldPriceOverride ? (
                 <span className="text-xs font-medium px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-400">Manual</span>
               ) : null}
               <button
                 type="button"
-                onClick={() => setSilverPriceOverride((v) => !v)}
-                className={`ml-1 p-3 -m-2 rounded hover:bg-muted transition-colors disabled:opacity-40 ${silverPriceOverride ? "text-amber-500" : "text-muted-foreground"}`}
-                title={silverPriceOverride ? t("zakat.price.lockToLive") : t("zakat.price.editManually")}
+                onClick={() => setGoldPriceOverride((v) => !v)}
+                className={`ml-1 p-3 -m-2 rounded hover:bg-muted transition-colors disabled:opacity-40 ${goldPriceOverride ? "text-amber-500" : "text-muted-foreground"}`}
+                title={goldPriceOverride ? t("zakat.price.lockToLive") : t("zakat.price.editManually")}
                 disabled={livePricesLoading}
               >
                 <Pencil className="w-3.5 h-3.5" />
@@ -511,18 +514,18 @@ export default function ZakatCalculator({ onCalculate }: Props = {}) {
               <Input
                 type="text"
                 inputMode="decimal"
-                value={state.silverPricePerGram}
+                value={state.goldPricePerGram}
                 onChange={(e) =>
-                  set("silverPricePerGram", formatInputValue(e.target.value, locale))
+                  set("goldPricePerGram", formatInputValue(e.target.value, locale))
                 }
-                className={`pl-9 bg-white/70 dark:bg-white/5 ${livePricesLoading ? "pr-9" : ""} ${!silverPriceOverride ? "opacity-60 cursor-not-allowed" : ""}`}
-                placeholder="0.95"
-                readOnly={!silverPriceOverride}
-                disabled={!silverPriceOverride}
+                className={`pl-9 bg-white/70 dark:bg-white/5 ${livePricesLoading ? "pr-9" : ""} ${!goldPriceOverride ? "opacity-60 cursor-not-allowed" : ""}`}
+                placeholder="390"
+                readOnly={!goldPriceOverride}
+                disabled={!goldPriceOverride}
               />
             </div>
             <p className="text-xs text-teal-700 dark:text-teal-400 leading-relaxed">
-              Nisab = 595 g of silver. Enter the current silver price per gram to calculate the Nisab threshold for your currency.
+              {t("zakat.nisab.basis")}
             </p>
           </div>
           {/* Price source attribution */}

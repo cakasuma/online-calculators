@@ -1,6 +1,6 @@
 import postgres from "postgres";
 import { drizzle, type PostgresJsDatabase } from "drizzle-orm/postgres-js";
-import * as schema from "../shared/schema";
+import * as schema from "../shared/schema.js";
 
 let cached: { client: ReturnType<typeof postgres>; db: PostgresJsDatabase<typeof schema> } | null = null;
 

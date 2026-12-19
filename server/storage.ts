@@ -8,8 +8,8 @@ import {
   users,
   leads,
   calculationEvents,
-} from "../shared/schema";
-import { getDb } from "./db";
+} from "../shared/schema.js";
+import { getDb } from "./db.js";
 
 export interface SalaryDistribution {
   sampleSize: number;

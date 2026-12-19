@@ -656,7 +656,7 @@ export const calculatorContent: ContentMap = {
             "ASB / unit trusts: RM 30,000",
             "Gold (investment): RM 10,000",
             "Short-term debts: RM 5,000",
-            "Nisab (assumed): RM 24,000",
+            "Nisab (assumed, 85 g of gold): RM 42,000",
           ],
           result:
             "Net zakatable wealth = RM 115,000, which is above the nisab. Zakat due = 2.5% × RM 115,000 = RM 2,875.",
@@ -666,10 +666,10 @@ export const calculatorContent: ContentMap = {
           given: [
             "Cash & savings: RM 18,000",
             "Gold: RM 2,000",
-            "Nisab (assumed): RM 24,000",
+            "Nisab (assumed, 85 g of gold): RM 42,000",
           ],
           result:
-            "Net wealth = RM 20,000, below the RM 24,000 nisab. No zakat is due this hawl; the wealth is tracked again next year.",
+            "Net wealth = RM 20,000, below the RM 42,000 nisab. No zakat is due this hawl; the wealth is tracked again next year.",
         },
         {
           title: "Example 3 — Business owner",

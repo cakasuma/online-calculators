@@ -357,16 +357,16 @@ export const routes: RouteSeoEntry[] = [
       },
       
       ms: {
-        title: "Kalkulator Asas Online (Percuma, dengan Sejarah) | HelloKalku",
+        title: "Kalkulator Asas Dalam Talian Percuma (dengan Sejarah) | HelloKalku",
         description:
-          "Kalkulator asas online untuk aritmetik harian. Menyokong keyboard, sejarah kira, dan mode gelap.",
+          "Kalkulator asas percuma untuk tambah, tolak, darab, bahagi dan peratus. Menyokong papan kekunci, sejarah kiraan pada peranti anda dan mod gelap.",
         heading: "Kalkulator asas",
-        tagline: "Aritmetik pantas dengan sejarah dan sokongan keyboard.",
+        tagline: "Kiraan harian yang pantas, dengan sejarah dan sokongan papan kekunci.",
       },
       id: {
-        title: "Kalkulator Dasar Online (Gratis, dengan Riwayat) | HelloKalku",
+        title: "Kalkulator Dasar Online Gratis (dengan Riwayat) | HelloKalku",
         description:
-          "Kalkulator dasar online untuk aritmatika sehari-hari. Mendukung keyboard, riwayat hitung, dan mode gelap.",
+          "Kalkulator dasar gratis untuk tambah, kurang, kali, bagi, dan persen. Mendukung keyboard, riwayat hitungan di perangkat Anda, dan mode gelap.",
         heading: "Kalkulator dasar",
         tagline: "Aritmatika cepat dengan riwayat dan dukungan keyboard.",
       },
@@ -389,18 +389,18 @@ export const routes: RouteSeoEntry[] = [
       },
       
       ms: {
-        title: "Kalkulator Saintifik Online | HelloKalku",
+        title: "Kalkulator Saintifik Dalam Talian Percuma | HelloKalku",
         description:
-          "Kalkulator saintifik online dengan trigonometri, logaritma, eksponen, faktorial, dan konstanta matematik.",
+          "Kalkulator saintifik percuma dengan sin, cos, tan, log, ln, kuasa, punca kuasa, faktorial serta pemalar π dan e. Ada mod darjah dan radian.",
         heading: "Kalkulator saintifik",
-        tagline: "Trigonometri, logaritma, eksponen, dan konstanta.",
+        tagline: "Trigonometri, logaritma, kuasa dan pemalar dalam satu tempat.",
       },
       id: {
-        title: "Kalkulator Ilmiah Online | HelloKalku",
+        title: "Kalkulator Ilmiah Online Gratis | HelloKalku",
         description:
-          "Kalkulator saintifik online dengan trigonometri, logaritma, eksponen, faktorial, dan konstanta matematika.",
-        heading: "Kalkulator saintifik",
-        tagline: "Trigonometri, logaritma, eksponen, dan konstanta.",
+          "Kalkulator ilmiah gratis dengan sin, cos, tan, log, ln, pangkat, akar, faktorial, serta konstanta π dan e. Tersedia mode derajat dan radian.",
+        heading: "Kalkulator ilmiah",
+        tagline: "Trigonometri, logaritma, pangkat, dan konstanta dalam satu tempat.",
       },
     },
   },
@@ -421,11 +421,11 @@ export const routes: RouteSeoEntry[] = [
       },
       
       ms: {
-        title: "Kalkulator Faraid (Pembahagian Waris Islam) | HelloKalku",
+        title: "Kalkulator Faraid Malaysia (Kira Harta Pusaka) | HelloKalku",
         description:
-          "Kira pembahagian waris faraid untuk suami/isteri, anak, ibu bapa, dan saudara berdasarkan kaedah Islam.",
+          "Kira pembahagian harta pusaka mengikut faraid untuk suami, isteri, anak, ibu bapa dan adik-beradik, termasuk aul, Umariyyatain dan waris yang terhalang.",
         heading: "Kalkulator faraid",
-        tagline: "Pembahagian waris Islam yang jelas dan sistematis.",
+        tagline: "Pembahagian harta pusaka Islam yang jelas, langkah demi langkah.",
       },
       id: {
         title: "Kalkulator Faraid (Pembagian Waris Islam) | HelloKalku",
@@ -453,9 +453,9 @@ export const routes: RouteSeoEntry[] = [
       },
       
       ms: {
-        title: "Kalkulator Zakat Malaysia (Nisab 2026) | HelloKalku",
+        title: "Kalkulator Zakat Harta Malaysia (Nisab 85g Emas) | HelloKalku",
         description:
-          "Kira zakat tahunan untuk simpanan, emas, perak, pelaburan, dan aset perniagaan berdasarkan nisab terkini.",
+          "Kira zakat harta tahunan untuk simpanan, emas, perak, pelaburan dan perniagaan. Nisab dikira daripada nilai 85 gram emas, seperti pusat zakat negeri.",
         heading: "Kalkulator zakat",
         tagline: "Anggaran zakat tahunan untuk semua jenis aset.",
       },
@@ -483,9 +483,9 @@ export const routes: RouteSeoEntry[] = [
       },
       
       ms: {
-        title: "Panduan Wasiat Islam & senarai semak | HelloKalku",
+        title: "Panduan Wasiat Islam Malaysia & Senarai Semak | HelloKalku",
         description:
-          "Susun wasiat Islam langkah demi langkah dengan senarai semak merangkumi aset, wasi, waris, dan syarat syariah.",
+          "Sediakan wasiat Islam langkah demi langkah: senarai harta, lantikan wasi, had satu pertiga, hibah, wasiat wajibah dan tempat menyimpan wasiat.",
         heading: "Panduan wasiat",
         tagline: "Aliran kerja wasiat Islam dengan senarai semak dan langkah praktikal.",
       },

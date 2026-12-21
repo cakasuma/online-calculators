@@ -742,7 +742,7 @@ export const calculatorContent: ContentMap = {
         heading: "How zakat is calculated",
         paragraphs: [
           "Zakat al-mal (wealth zakat) is obligatory on wealth that has been held for at least one full Islamic (lunar) year — called the hawl — and that exceeds the nisab threshold. The rate that applies to most asset classes is 2.5%.",
-          "The nisab is pegged to the market value of 85 grams of pure gold, which is the basis Malaysian state zakat authorities use for zakat harta (the older 595-gram silver threshold is not used). Malaysian state zakat authorities such as PPZ, LZS-MAIWP, MAIWP, and others publish the current nisab in ringgit each year, updated as gold prices move.",
+          "The nisab is pegged to the market value of 85 grams of pure gold, which is the basis Malaysian state zakat authorities use for zakat harta (the older 595-gram silver threshold is not used). Malaysian state zakat authorities such as Lembaga Zakat Selangor (LZS), Pusat Pungutan Zakat (PPZ) MAIWP in the Federal Territories, and Zakat Pulau Pinang publish the current nisab in ringgit each year, updated as gold prices move.",
           "From the total of your zakatable assets, you may deduct allowable liabilities. These are typically short-term debts due within the hawl: an outstanding credit-card balance, a personal loan instalment, family maintenance arrears, and similar. Long-term liabilities such as a 20-year housing loan are usually deducted only by the instalment due within the year, not the full principal.",
           "Once the net zakatable wealth is computed, compare it against the nisab. If it is below the nisab, no zakat is due for that hawl. If it equals or exceeds the nisab, the entire net amount (not just the portion above the threshold) is multiplied by 2.5%.",
           "Some specific asset classes have their own rules. Zakat on agricultural produce uses 5% or 10% depending on irrigation. Zakat on business inventory follows the standard 2.5% but is computed on net working capital. EPF balances become zakatable upon withdrawal, with state authorities differing slightly on the exact mechanism (paying once upfront vs. annually after withdrawal).",
@@ -753,7 +753,7 @@ export const calculatorContent: ContentMap = {
         paragraphs: [
           "Zakat due = 2.5% × (Zakatable assets − Allowable liabilities), if (Zakatable assets − Allowable liabilities) ≥ Nisab.",
           "Zakatable assets include: cash on hand, current and savings account balances, fixed deposits, gold and silver above personal-use thresholds, business inventory and receivables, investment-grade unit trusts, shares held for trading, ASB / ASM units, and similar.",
-          "Excluded (not zakatable): primary residence, the vehicle you use daily, personal jewellery within customary limits (4-9 mayam in many Malaysian states), tools of your trade, and household furnishings.",
+          "Excluded (not zakatable): primary residence, the vehicle you use daily, personal jewellery worn within the customary limit (uruf), which each state sets differently, tools of your trade, and household furnishings.",
           "Net wealth that falls below nisab is exempt — even by a single ringgit. Wealth slightly above nisab is fully zakatable.",
         ],
       },
@@ -826,7 +826,7 @@ export const calculatorContent: ContentMap = {
         {
           question: "Can I pay zakat to multiple recipients?",
           answer:
-            "Yes — the Qur'an specifies eight asnaf (recipient) categories. In Malaysia, most zakat is paid through state authorities (PPZ, LZS-MAIWP, MAIWP, MUIS-equivalents) which distribute on your behalf to all eight asnaf in the prescribed proportions.",
+            "Yes — the Qur'an specifies eight asnaf (recipient) categories. In Malaysia, most zakat is paid through state zakat authorities (such as LZS in Selangor and PPZ-MAIWP in the Federal Territories), which distribute on your behalf to all eight asnaf in the prescribed proportions.",
         },
         {
           question: "Is zakat deductible from income tax?",
@@ -850,24 +850,81 @@ export const calculatorContent: ContentMap = {
     
     ms: {
       intro:
-        "Kira zakat harta tahunan untuk simpanan, emas, perak, pelaburan, dan aset perniagaan berdasarkan panduan nisab Malaysia terkini.",
+        "Kira anggaran zakat harta tahunan anda bagi wang tunai, simpanan bank, simpanan tetap, emas, perak, saham dan pelaburan, perniagaan serta hasil sewaan. Kalkulator ini menggunakan kadar 2.5% ke atas harta bersih yang wajib dizakat dan membandingkannya dengan nisab 85 gram emas, iaitu asas yang digunakan oleh pusat zakat negeri di Malaysia, supaya anda nampak sama ada zakat sudah wajib atau belum.",
       howItWorks: {
-        heading: "Cara zakat dikira",
+        heading: "Cara zakat harta dikira",
         paragraphs: [
-          "Zakat wajib atas harta yang telah dimiliki selama satu tahun hijriah (haul) dan melebihi nisab. Kadar standar adalah 2,5%.",
-          "Nisab biasanya dikaitkan dengan nilai 85 gram emas murni.",
-          "Daripada total aset wajib zakat, kurangi kewajiban jangka pendek untuk memperoleh kekayaan bersih wajib zakat.",
+          "Zakat harta wajib apabila tiga syarat dipenuhi: harta itu milik sempurna anda, nilainya mencapai nisab, dan ia telah dimiliki selama satu tahun hijrah (haul). Kadar bagi kebanyakan jenis harta ialah 2.5%.",
+          "Nisab zakat harta di Malaysia ditetapkan berdasarkan nilai 85 gram emas. Pusat zakat negeri seperti Lembaga Zakat Selangor (LZS), Pusat Pungutan Zakat (PPZ) MAIWP di Wilayah Persekutuan dan Zakat Pulau Pinang mengumumkan nilai nisab dalam ringgit dan mengemas kininya mengikut harga emas. Kalkulator ini mengambil harga emas semasa untuk menganggar nisab; anda boleh menukar harga itu jika pusat zakat negeri anda menggunakan angka lain.",
+          "Jumlahkan semua harta yang wajib dizakat, kemudian tolak hutang jangka pendek yang perlu dibayar dalam tempoh haul, seperti baki kad kredit atau hutang perniagaan yang sudah matang. Pinjaman jangka panjang seperti pinjaman perumahan biasanya hanya ditolak setakat ansuran yang jatuh tempo dalam tahun itu.",
+          "Jika harta bersih kurang daripada nisab, tiada zakat untuk haul tersebut. Jika ia sama atau melebihi nisab, keseluruhan harta bersih (bukan hanya lebihan atas nisab) didarab dengan 2.5%.",
+          "Kaedah terperinci berbeza sedikit antara negeri, contohnya cara mengira zakat simpanan (baki terendah atau baki akhir haul), had uruf barang kemas yang dipakai, dan zakat KWSP. Gunakan keputusan kalkulator sebagai anggaran, kemudian sahkan dengan pusat zakat negeri tempat anda bermastautin.",
         ],
       },
+      formula: {
+        heading: "Formula zakat harta",
+        paragraphs: [
+          "Nisab = 85 gram × harga emas semasa segram.",
+          "Harta bersih = (tunai + simpanan + emas dan perak + pelaburan + aset perniagaan) − hutang jangka pendek yang layak ditolak.",
+          "Zakat = 2.5% × harta bersih, jika harta bersih ≥ nisab dan haul sudah cukup. Jika tidak, zakat = RM0.",
+        ],
+      },
+      examples: [
+        {
+          title: "Contoh 1: simpanan dan emas melebihi nisab",
+          given: [
+            "Andaian harga emas: RM500 segram, jadi nisab = 85 × RM500 = RM42,500",
+            "Simpanan bank dan simpanan tetap: RM48,000",
+            "Emas jongkong: 20 gram × RM500 = RM10,000",
+            "Baki kad kredit: RM2,000",
+          ],
+          result:
+            "Harta bersih = RM48,000 + RM10,000 − RM2,000 = RM56,000, iaitu melebihi nisab. Zakat = 2.5% × RM56,000 = RM1,400.",
+        },
+        {
+          title: "Contoh 2: harta di bawah nisab",
+          given: [
+            "Andaian nisab: RM42,500",
+            "Simpanan dan pelaburan: RM30,000",
+          ],
+          result:
+            "Harta bersih RM30,000 kurang daripada nisab, jadi tiada zakat harta untuk haul ini. Harta itu dinilai semula pada haul berikutnya.",
+        },
+      ],
       faq: [
         {
-          question: "Apa itu nisab?",
+          question: "Apakah itu nisab zakat?",
           answer:
-            "Nisab adalah batas minimum kekayaan yang membuat zakat wajib. Umumnya dipatok pada nilai 85 gram emas murni.",
+            "Nisab ialah nilai minimum harta yang mewajibkan zakat. Di Malaysia, nisab zakat harta bersamaan nilai 85 gram emas, jadi angkanya berubah apabila harga emas berubah. Pusat zakat negeri menerbitkan nisab semasa dalam ringgit.",
+        },
+        {
+          question: "Adakah rumah dan kereta saya perlu dizakatkan?",
+          answer:
+            "Tidak. Rumah yang didiami, kereta untuk kegunaan harian, perabot dan barang keperluan peribadi tidak dikenakan zakat harta. Jika anda menyewakan rumah kedua, hasil sewaan yang disimpan boleh menjadi harta wajib zakat.",
+        },
+        {
+          question: "Bagaimana dengan barang kemas emas yang dipakai?",
+          answer:
+            "Barang kemas yang dipakai dalam had uruf (kebiasaan setempat) dikecualikan, manakala emas yang disimpan atau melebihi had uruf perlu dizakatkan. Had uruf ditetapkan oleh setiap negeri dan berbeza antara negeri, jadi semak dengan pusat zakat negeri anda.",
+        },
+        {
+          question: "Bila zakat KWSP perlu dibayar?",
+          answer:
+            "Kebanyakan pusat zakat negeri mengira zakat KWSP apabila wang itu dikeluarkan, sama ada sekali gus 2.5% daripada jumlah pengeluaran atau mengikut kaedah lain yang ditetapkan negeri. Peraturannya tidak seragam, jadi rujuk pusat zakat negeri anda sebelum membayar.",
+        },
+        {
+          question: "Adakah zakat boleh mengurangkan cukai pendapatan?",
+          answer:
+            "Ya. Bagi individu, zakat yang dibayar kepada pihak berkuasa agama negeri diberi rebat cukai di bawah seksyen 6A(3) Akta Cukai Pendapatan 1967, iaitu ia ditolak terus daripada cukai yang perlu dibayar, terhad kepada jumlah cukai anda. Simpan resit zakat untuk tuntutan semasa mengisi borang BE.",
+        },
+        {
+          question: "Apakah beza zakat harta dan zakat pendapatan?",
+          answer:
+            "Zakat pendapatan dikenakan ke atas gaji dan pendapatan lain, dan banyak negeri membenarkan ia dibayar secara bulanan melalui potongan gaji. Zakat harta pula dikira atas simpanan dan aset yang cukup haul. Kalkulator ini mengira zakat harta; jika anda sudah membayar zakat pendapatan, semak dengan pusat zakat negeri bagaimana ia diambil kira.",
         },
       ],
       related: ["salary", "faraid", "wasiat"],
-      lastReviewed: "2026-01-01",
+      lastReviewed: "2026-12-21",
     },
     id: {
       intro:
@@ -929,8 +986,8 @@ export const calculatorContent: ContentMap = {
           ["Daughters (two+, no son)", "2/3 combined", "2/3 combined"],
           ["Mother", "1/6", "1/3 (or special cases)"],
           ["Father", "1/6 + residual if no son", "Residual"],
-          ["Full sister (one, no son/daughter/father)", "Not applicable (excluded)", "1/2"],
-          ["Full sisters (two+)", "Excluded", "2/3 combined"],
+          ["Full sister (one, no son or father)", "Residuary if there are only daughters; excluded by a son", "1/2"],
+          ["Full sisters (two+, no son or father)", "Residuary if there are only daughters; excluded by a son", "2/3 combined"],
         ],
         note: "Shares can be adjusted by awl (proportional reduction) or radd (return) depending on the heir combination.",
       },
@@ -973,7 +1030,7 @@ export const calculatorContent: ContentMap = {
         {
           question: "How are EPF, insurance, and Tabung Haji handled?",
           answer:
-            "EPF, insurance payouts to a nominee, and Tabung Haji balances are not automatically excluded from faraid. In Malaysia, the nominee is treated as a trustee (wasi) who must distribute the proceeds according to faraid, not as an absolute beneficiary. Tabung Haji and similar agencies may release funds directly to the nominee for administrative simplicity, but the funds remain part of the faraid estate.",
+            "EPF and Tabung Haji balances are part of the faraid estate. A Muslim EPF nominee acts as a trustee (wasi) who must distribute the money by faraid, not as its owner. For insurance and takaful, it depends on the nomination form: a nominee named as a hibah recipient receives the payout as their own, while a nominee named as a wasi must distribute it by faraid. Tabung Haji and similar agencies may release funds directly to the nominee for administrative simplicity, but the funds remain part of the faraid estate.",
         },
         {
           question: "Do adopted children inherit by faraid?",
@@ -997,23 +1054,95 @@ export const calculatorContent: ContentMap = {
     
     ms: {
       intro:
-        "Faraid adalah sistem Islam untuk membagi harta peninggalan seorang Muslim kepada waris. Kalkulator ini menerapkan kaedah Sunni yang umum.",
+        "Faraid ialah sistem pembahagian harta pusaka orang Islam kepada waris mengikut bahagian yang ditetapkan dalam al-Quran dan sunnah. Kalkulator ini menggunakan kaedah Sunni yang lazim diamalkan di Malaysia. Masukkan nilai harta, hutang dan wasiat, kemudian pilih waris yang masih hidup untuk melihat bahagian tetap setiap waris, baki untuk asabah, waris yang terhalang dan jumlah dalam ringgit bagi setiap orang.",
       howItWorks: {
         heading: "Cara pembahagian faraid",
         paragraphs: [
-          "Selepas kos pengebumian, hutang, dan wasiat sah (maksimum sepertiga untuk non-waris) diselesaikan, sisanya dibahagikan kepada waris.",
-          "Bahagian setiap waris ditetapkan oleh Al-Qur'an atau menjadi sisa (asabah) bagi kerabat lelaki tertentu.",
+          "Sebelum harta difaraidkan, beberapa perkara mesti diselesaikan dahulu daripada harta si mati, mengikut susunan ini: kos pengurusan jenazah; hutang si mati, termasuk zakat, nazar dan hutang kepada pihak lain; wasiat yang sah kepada bukan waris, terhad kepada satu pertiga daripada baki harta; dan tuntutan harta sepencarian oleh pasangan yang masih hidup jika ada.",
+          "Baki selepas semua potongan itu dipanggil harta pusaka bersih. Harta ini dibahagikan kepada dua golongan waris: ashab al-furud, iaitu waris yang bahagiannya ditetapkan (seperti 1/2, 1/4, 1/8, 2/3, 1/3 dan 1/6), dan asabah, iaitu waris lelaki sebelah bapa yang menerima baki selepas bahagian tetap dibayar.",
+          "Hajb (halangan) berlaku apabila waris yang lebih dekat menghalang waris yang lebih jauh. Contohnya, anak lelaki menghalang cucu dan adik-beradik, dan bapa menghalang datuk serta adik-beradik. Kalkulator menyenaraikan waris yang terhalang berserta sebabnya.",
+          "Jika jumlah bahagian tetap melebihi satu, kaedah aul digunakan: setiap bahagian dikurangkan secara berkadar supaya jumlahnya tepat satu. Jika tiada asabah dan masih ada baki, kalkulator menunjukkan baki itu sebagai belum diagihkan, kerana amalan radd atau penyerahan kepada Baitulmal bergantung pada keputusan Mahkamah Syariah dan negeri.",
+          "Di Malaysia, Mahkamah Syariah mengeluarkan Sijil Faraid yang menyatakan bahagian setiap waris. Pentadbiran harta pula dibuat melalui Pejabat Pusaka Kecil (harta pusaka bernilai sehingga RM5 juta yang mengandungi tanah), Amanah Raya Berhad atau Mahkamah Tinggi Sivil, bergantung pada jenis dan nilai harta.",
         ],
       },
+      formula: {
+        heading: "Bahagian tetap yang lazim",
+        paragraphs: [
+          "Suami: 1/2 jika si mati tiada anak atau cucu; 1/4 jika ada.",
+          "Isteri: 1/4 jika si mati tiada anak atau cucu; 1/8 jika ada. Jika lebih daripada seorang isteri, bahagian itu dikongsi sama rata.",
+          "Anak perempuan: 1/2 jika seorang dan tiada anak lelaki; 2/3 dikongsi jika dua orang atau lebih. Jika ada anak lelaki, mereka menjadi asabah dengan nisbah lelaki dua bahagian, perempuan satu bahagian.",
+          "Ibu: 1/6 jika si mati ada anak atau cucu, atau dua orang adik-beradik atau lebih; 1/3 jika tiada. Dalam kes Umariyyatain (pasangan, ibu dan bapa sahaja), ibu menerima 1/3 daripada baki selepas bahagian pasangan.",
+          "Bapa: 1/6 jika si mati ada anak lelaki atau cucu lelaki; 1/6 serta baki jika hanya ada anak perempuan; asabah jika tiada anak.",
+          "Saudara perempuan seibu sebapa: 1/2 jika seorang dan 2/3 jika dua atau lebih, dengan syarat tiada anak, cucu atau bapa. Jika si mati hanya meninggalkan anak perempuan (tiada anak lelaki dan tiada bapa), dia menjadi asabah dan menerima baki.",
+        ],
+      },
+      rateTable: {
+        heading: "Rujukan pantas bahagian waris",
+        columns: ["Waris", "Jika ada anak atau cucu", "Jika tiada anak atau cucu"],
+        rows: [
+          ["Suami", "1/4", "1/2"],
+          ["Isteri (seorang atau lebih, dikongsi)", "1/8", "1/4"],
+          ["Ibu", "1/6", "1/3 (atau 1/3 baki dalam Umariyyatain)"],
+          ["Bapa", "1/6, atau 1/6 + baki jika hanya anak perempuan", "Asabah (baki)"],
+          ["Seorang anak perempuan, tiada anak lelaki", "1/2", "Tidak berkenaan"],
+          ["Dua anak perempuan atau lebih, tiada anak lelaki", "2/3 dikongsi", "Tidak berkenaan"],
+        ],
+        note: "Bahagian boleh berubah kerana aul atau halangan (hajb). Sahkan kes sebenar dengan Mahkamah Syariah.",
+      },
+      examples: [
+        {
+          title: "Contoh 1: isteri, seorang anak lelaki dan seorang anak perempuan",
+          given: ["Harta pusaka bersih: RM900,000", "Waris: isteri, seorang anak lelaki, seorang anak perempuan"],
+          result:
+            "Isteri 1/8 = RM112,500. Baki RM787,500 dibahagi 2:1, jadi anak lelaki RM525,000 dan anak perempuan RM262,500.",
+        },
+        {
+          title: "Contoh 2: suami, ibu dan bapa (Umariyyatain)",
+          given: ["Harta pusaka bersih: RM300,000", "Waris: suami, ibu dan bapa, tiada anak"],
+          result:
+            "Suami 1/2 = RM150,000. Ibu menerima 1/3 daripada baki RM150,000, iaitu RM50,000. Bapa menerima baki RM100,000 sebagai asabah.",
+        },
+        {
+          title: "Contoh 3: suami, ibu dan dua anak perempuan (aul)",
+          given: ["Harta pusaka bersih: RM260,000", "Waris: suami, ibu, dua anak perempuan"],
+          result:
+            "Bahagian asal 1/4 + 1/6 + 2/3 berjumlah 13/12, lebih daripada satu, jadi aul digunakan. Suami RM60,000, ibu RM40,000, dan setiap anak perempuan RM80,000.",
+        },
+      ],
       faq: [
         {
-          question: "Apakah faraid mengabaikan wasiat?",
+          question: "Adakah faraid mengatasi wasiat?",
           answer:
-            "Wasiat hanya berlaku untuk maksimum sepertiga harta dan tidak boleh kepada waris kecuali waris lain setuju. Sisa harta dibahagikan menurut faraid.",
+            "Wasiat hanya sah sehingga satu pertiga harta bersih dan untuk bukan waris. Wasiat kepada waris atau melebihi satu pertiga hanya boleh dilaksanakan jika semua waris lain bersetuju selepas kematian. Baki harta, atau keseluruhan harta jika tiada wasiat, dibahagi mengikut faraid.",
+        },
+        {
+          question: "Bagaimana dengan harta sepencarian?",
+          answer:
+            "Harta sepencarian ialah harta yang diperoleh bersama sepanjang perkahwinan. Pasangan yang masih hidup boleh menuntut bahagiannya di Mahkamah Syariah sebelum faraid dibuat, dan hanya bahagian si mati dimasukkan ke dalam pembahagian faraid.",
+        },
+        {
+          question: "Adakah KWSP dan polisi insurans termasuk dalam faraid?",
+          answer:
+            "Wang KWSP ialah harta pusaka. Penama KWSP yang beragama Islam bertindak sebagai wasi (pemegang amanah) dan perlu mengagihkannya mengikut faraid. Bagi polisi insurans atau takaful, penama boleh dilantik sebagai penerima hibah (wang menjadi miliknya) atau sebagai wasi, bergantung pada borang penamaan yang anda isi.",
+        },
+        {
+          question: "Adakah anak angkat menerima harta melalui faraid?",
+          answer:
+            "Tidak. Anak angkat bukan waris dalam faraid. Mereka boleh diberi sehingga satu pertiga harta melalui wasiat, atau melalui hibah semasa anda masih hidup.",
+        },
+        {
+          question: "Bolehkah waris bukan Islam menerima harta?",
+          answer:
+            "Waris bukan Islam tidak mewarisi melalui faraid. Si mati boleh mewasiatkan sehingga satu pertiga harta kepada mereka, atau memberi hibah semasa hidup.",
+        },
+        {
+          question: "Adakah keputusan kalkulator ini fatwa atau nasihat undang-undang?",
+          answer:
+            "Tidak. Ia alat perancangan berdasarkan kaedah Sunni yang lazim. Kes yang rumit, seperti waris hilang, anak dalam kandungan, pertikaian harta sepencarian atau harta di luar negara, perlu disahkan dengan Mahkamah Syariah atau peguam syarie.",
         },
       ],
       related: ["wasiat", "zakat", "salary"],
-      lastReviewed: "2026-01-01",
+      lastReviewed: "2026-12-21",
     },
     id: {
       intro:
@@ -1103,24 +1232,68 @@ export const calculatorContent: ContentMap = {
     
     ms: {
       intro:
-        "Wasiat adalah wasiat Islam. Di Malaysia, seorang Muslim boleh mewasiatkan maksimum sepertiga hartanya kepada non-waris; sisanya dibahagikan dengan faraid.",
+        "Wasiat ialah pesanan seseorang tentang hartanya yang berkuat kuasa selepas dia meninggal dunia. Di Malaysia, orang Islam boleh mewasiatkan sehingga satu pertiga daripada harta bersih kepada bukan waris, manakala baki dua pertiga dibahagi mengikut faraid. Panduan ini membawa anda melalui langkah praktikal, daripada menyenaraikan harta hingga menyimpan dokumen wasiat dengan selamat.",
       howItWorks: {
-        heading: "Menyusun wasiat",
+        heading: "Langkah menyediakan wasiat",
         paragraphs: [
-          "Daftarkan aset Anda dan hutang yang perlu diselesaikan.",
-          "Tetapkan wasi (pelaksana wasiat) — disarankan dua orang atau lebih.",
-          "Tentukan wasiat hingga sepertiga untuk non-waris, sedekah, atau wakaf.",
-          "Simpan wasiat di perusahaan amanah atau pengacara syariah.",
+          "Langkah 1: senaraikan harta dan hutang. Catat semua harta atas nama anda, seperti rumah, tanah, simpanan bank, KWSP, Tabung Haji, ASB dan unit amanah, saham, kenderaan, polisi takaful dan kepentingan perniagaan. Kemudian senaraikan hutang seperti pinjaman perumahan, pinjaman kereta, kad kredit dan zakat yang belum dibayar.",
+          "Langkah 2: lantik wasi. Wasi ialah orang atau syarikat amanah yang akan mentadbir harta anda, membayar hutang, memohon perintah pentadbiran dan mengagihkan harta kepada waris. Pilih orang yang amanah dan faham hukum syarak, dan pertimbangkan wasi gantian sekiranya wasi utama tidak dapat bertindak.",
+          "Langkah 3: tentukan wasiat satu pertiga. Anda boleh mewasiatkan sehingga satu pertiga harta bersih kepada sesiapa yang bukan waris, contohnya anak angkat, ahli keluarga bukan Islam, sahabat, badan kebajikan atau wakaf. Nyatakan penerima dan jumlah dengan jelas.",
+          "Langkah 4: nyatakan harta sepencarian dan hibah. Jika anda dan pasangan membina harta bersama, catatkan pemahaman anda tentang harta sepencarian untuk mengelakkan pertikaian. Hibah yang sudah diberikan semasa hidup juga patut direkodkan.",
+          "Langkah 5: tandatangan dan simpan. Tandatangan wasiat di hadapan saksi yang memenuhi syarat, dan simpan dokumen asal dengan syarikat amanah seperti Amanah Raya Berhad atau As-Salihin Trustee, peguam syarie, atau pihak yang ditetapkan oleh negeri anda. Beritahu wasi dan keluarga di mana wasiat disimpan.",
+          "Langkah 6: semak semula wasiat setiap tiga hingga lima tahun, atau selepas perubahan besar seperti perkahwinan, penceraian, kelahiran anak, pembelian atau penjualan harta besar, atau kematian wasi atau penerima.",
         ],
       },
+      formula: {
+        heading: "Peraturan satu pertiga",
+        paragraphs: [
+          "Had wasiat kepada bukan waris = 1/3 × (nilai harta − hutang − kos pengurusan jenazah).",
+          "Bahagian wasiat yang melebihi satu pertiga tidak boleh dilaksanakan kecuali semua waris bersetuju selepas kematian.",
+          "Wasiat kepada waris faraid hanya boleh dilaksanakan jika semua waris lain bersetuju.",
+        ],
+      },
+      examples: [
+        {
+          title: "Contoh: had wasiat bagi harta RM600,000",
+          given: ["Jumlah harta: RM600,000", "Hutang dan kos pengurusan jenazah: RM60,000"],
+          result:
+            "Harta bersih = RM540,000. Had wasiat kepada bukan waris = 1/3 × RM540,000 = RM180,000. Baki RM360,000 dibahagi kepada waris mengikut faraid.",
+        },
+      ],
       faq: [
         {
-          question: "Bisakah saya mewasiatkan lebih daripada sepertiga?",
-          answer: "Hanya jika seluruh waris dewasa setuju selepas Anda wafat.",
+          question: "Bolehkah saya mewasiatkan lebih daripada satu pertiga?",
+          answer:
+            "Hanya jika semua waris bersetuju selepas anda meninggal dunia, dan persetujuan itu tidak boleh dijamin. Jika tiada persetujuan, bahagian yang melebihi satu pertiga terbatal dan kembali kepada harta faraid.",
+        },
+        {
+          question: "Apakah beza wasiat, hibah dan wakaf?",
+          answer:
+            "Wasiat berkuat kuasa selepas kematian dan terhad kepada satu pertiga untuk bukan waris. Hibah ialah pemberian semasa hidup, dan harta berpindah milik kepada penerima ketika itu. Wakaf pula menyerahkan harta secara kekal untuk tujuan kebajikan atau agama, dan hanya manfaatnya yang digunakan.",
+        },
+        {
+          question: "Apakah wasiat wajibah?",
+          answer:
+            "Enakmen wasiat orang Islam di Selangor, Negeri Sembilan dan Melaka memperuntukkan wasiat wajibah bagi cucu daripada anak lelaki yang meninggal dunia lebih awal daripada datuk atau nenek mereka. Cucu ini boleh menerima bahagian melalui wasiat wajibah walaupun mereka terhalang dalam faraid. Semak peruntukan di negeri anda.",
+        },
+        {
+          question: "Apa berlaku jika saya meninggal tanpa wasiat?",
+          answer:
+            "Seluruh harta bersih dibahagi mengikut faraid, dan tiada bahagian untuk anak angkat, ahli keluarga bukan Islam atau badan kebajikan. Waris juga perlu memohon untuk melantik pentadbir harta, dan proses ini biasanya lebih lama kerana tiada wasi yang dinamakan.",
+        },
+        {
+          question: "Adakah saya perlu peguam syarie untuk menulis wasiat?",
+          answer:
+            "Tidak semestinya, tetapi ia sangat digalakkan jika harta anda besar atau rumit, contohnya perniagaan, harta di luar negara atau lebih daripada seorang isteri. Syarikat amanah juga menawarkan perkhidmatan penulisan wasiat dan boleh bertindak sebagai wasi.",
+        },
+        {
+          question: "Bagaimana dengan KWSP dan takaful?",
+          answer:
+            "Penama KWSP yang beragama Islam bertindak sebagai wasi dan perlu mengagihkan wang itu mengikut faraid. Bagi takaful atau insurans, penama boleh menjadi penerima hibah atau wasi bergantung pada borang penamaan. Pastikan penamaan anda selari dengan wasiat.",
         },
       ],
       related: ["faraid", "zakat", "salary"],
-      lastReviewed: "2026-01-01",
+      lastReviewed: "2026-12-21",
     },
     id: {
       intro:
@@ -1148,188 +1321,376 @@ export const calculatorContent: ContentMap = {
   normal: {
     en: {
       intro:
-        "A fast, free basic arithmetic calculator for everyday use — addition, subtraction, multiplication, and division — with full keyboard support, a running history stored locally on your device, and dark mode for late-night work. Designed for quick mental-math sanity checks and simple budgeting without the overkill of a spreadsheet.",
+        "A fast, free basic calculator for everyday sums: addition, subtraction, multiplication, division and percentages, with keyboard support, a calculation history kept only on your device, and dark mode. It is built for quick checks such as splitting a bill, adding up receipts or working out a discount, without opening a spreadsheet.",
       howItWorks: {
         heading: "Tips for using the basic calculator",
         paragraphs: [
-          "Type directly with your keyboard. Number keys 0–9, the operators +, −, *, /, the decimal point, Enter (or =) to compute, and Backspace to delete the last digit are all wired up. Escape clears the current expression; pressing C twice clears the entire memory.",
-          "Each completed calculation is appended to the history panel on the right. Click any previous entry to recall it as the current expression — useful when you want to chain a follow-up operation on a recent result.",
-          "History is stored only in your browser's local storage on this device. It never leaves your machine, never syncs to a server, and is cleared if you wipe your browser data. There is also a one-click 'Clear history' button at the top of the panel.",
-          "On mobile, the on-screen keypad responds to taps with the same key behaviour. The order-of-operations on this calculator is strictly left-to-right — for parentheses, exponents, or precedence-sensitive math, use the scientific calculator instead.",
+          "Type directly with your keyboard. The number keys 0–9, the operators +, −, * and /, the decimal point (a comma also works), Enter or = to calculate, and Backspace to delete the last digit all work. Escape does the same as C and clears the whole calculation.",
+          "The calculator works out the whole line you typed when you press =, using the usual order of operations: multiplication and division before addition and subtraction. So 2 + 3 × 4 = 14.",
+          "The % key divides the number on the display by 100. To take 10% of RM200, enter 200 × 10 % and press =, which gives 20.",
+          "Each finished calculation is saved to the history panel, which you open from the clock icon at the top of the page. History is kept in your browser's local storage on this device, up to the latest 100 entries, and you can delete single entries or clear it all.",
         ],
       },
       formula: {
-        heading: "How the basic operators behave",
+        heading: "How the keys behave",
         paragraphs: [
-          "Addition (+) and subtraction (−) work as expected for both integers and decimals.",
-          "Multiplication (× or *) and division (÷ or /) follow left-to-right evaluation. Pressing '2 + 3 × 4 =' on this calculator yields 20, not 14 — because each operator is applied immediately to the running total.",
-          "Division by zero displays 'Error' and clears the operand. The next key resets the calculator.",
-          "Decimal precision uses JavaScript's IEEE-754 doubles, accurate to about 15 significant digits. Use the scientific calculator for higher-precision work.",
+          "+, −, × and ÷ work on whole numbers and decimals, with × and ÷ applied before + and −.",
+          "± switches the number on the display between positive and negative.",
+          "Dividing by zero shows Error. Press C or any digit to start again.",
+          "Results are rounded to at most 10 decimal places, which hides tiny floating-point leftovers such as 0.1 + 0.2 showing 0.30000000000000004.",
         ],
       },
       faq: [
         {
+          question: "Why does 2 + 3 × 4 give 14?",
+          answer:
+            "The calculator follows the standard order of operations, so 3 × 4 is worked out first and then 2 is added. If you want the left-to-right answer of 20, press = after 2 + 3 and then multiply the result by 4.",
+        },
+        {
           question: "Does my history sync across devices?",
           answer:
-            "No. History is stored only in your browser's local storage on this device. There is no account system and the data never leaves your machine.",
+            "No. History is stored only in your browser's local storage on this device. There is no account, and the entries are removed if you clear the history or your browser data.",
         },
         {
           question: "How accurate is the arithmetic?",
           answer:
-            "Calculations use JavaScript's IEEE-754 double-precision floats, which are exact for integers up to 2^53 and roughly 15–17 significant digits for decimals. For typical everyday use this is more than enough; for cryptographic-grade or financial-regulation work, use a fixed-point or decimal library instead.",
-        },
-        {
-          question: "Why does '2 + 3 × 4' give 20 instead of 14?",
-          answer:
-            "This calculator applies each operator immediately to the running total — the same behaviour as classic physical pocket calculators. There is no operator-precedence resolution. For PEMDAS-style math with parentheses and exponents, switch to the scientific calculator.",
+            "Calculations use standard double-precision numbers and the result is rounded to 10 decimal places. That is more than enough for everyday money and measurement sums. For accounting work that needs exact cents across thousands of lines, use a spreadsheet or accounting software.",
         },
         {
           question: "Can I copy a result?",
           answer:
-            "Yes. Tap or click on the result display to select it, then copy with Cmd/Ctrl-C. The history panel also exposes individual entries for copy.",
+            "Yes. Select the number on the display and copy it with Cmd+C or Ctrl+C, or long-press it on a phone.",
         },
         {
           question: "Does the calculator work offline?",
           answer:
-            "Once the page is loaded, the calculator runs entirely in your browser — no internet connection is needed to compute, save history, or change themes. Bookmark the page for quick offline access.",
+            "Once the page has loaded, every calculation runs in your browser, so a dropped connection does not stop it working. Bookmark the page to come back quickly.",
         },
       ],
       related: ["scientific", "salary", "zakat"],
-      lastReviewed: "2026-01-01",
+      lastReviewed: "2026-12-21",
     },
-    
+
     ms: {
       intro:
-        "Kalkulator aritmetik asas — tambah, kurang, kali, bagi — dengan sokongan keyboard penuh dan sejarah lokal.",
+        "Kalkulator asas percuma untuk kiraan harian: tambah, tolak, darab, bahagi dan peratus, dengan sokongan papan kekunci, sejarah kiraan yang disimpan pada peranti anda sahaja, dan mod gelap. Ia sesuai untuk semakan pantas seperti membahagi bil makan, menjumlahkan resit atau mengira diskaun tanpa perlu membuka hamparan.",
       howItWorks: {
-        heading: "Tips menggunakan kalkulator asas",
+        heading: "Tip menggunakan kalkulator asas",
         paragraphs: [
-          "Gunakan keyboard: angka, +, −, *, /, Enter (=), dan Backspace.",
-          "Klik entri di panel sejarah untuk memanggilnya kembali.",
+          "Anda boleh menaip terus dengan papan kekunci. Kekunci nombor 0 hingga 9, operator +, −, * dan /, titik perpuluhan (koma juga diterima), Enter atau = untuk mengira, dan Backspace untuk memadam digit terakhir semuanya berfungsi. Kekunci Escape sama seperti C, iaitu memadam keseluruhan kiraan.",
+          "Apabila anda menekan =, kalkulator mengira keseluruhan baris yang ditaip mengikut susunan operasi biasa: darab dan bahagi dikira dahulu, kemudian tambah dan tolak. Jadi 2 + 3 × 4 = 14.",
+          "Kekunci % membahagi nombor pada paparan dengan 100. Untuk mengira 10% daripada RM200, masukkan 200 × 10 % dan tekan =, hasilnya 20.",
+          "Setiap kiraan yang selesai disimpan dalam panel sejarah, yang boleh dibuka melalui ikon jam di bahagian atas halaman. Sejarah disimpan dalam storan tempatan pelayar pada peranti ini, sehingga 100 entri terkini, dan anda boleh memadam satu entri atau mengosongkan semuanya.",
         ],
       },
+      formula: {
+        heading: "Cara kekunci berfungsi",
+        paragraphs: [
+          "+, −, × dan ÷ boleh digunakan untuk nombor bulat dan perpuluhan, dengan × dan ÷ dikira sebelum + dan −.",
+          "± menukar nombor pada paparan antara positif dan negatif.",
+          "Bahagi dengan sifar memaparkan Error. Tekan C atau mana-mana digit untuk mula semula.",
+          "Hasil dibundarkan kepada paling banyak 10 tempat perpuluhan, supaya baki kecil seperti 0.1 + 0.2 = 0.30000000000000004 tidak dipaparkan.",
+        ],
+      },
+      examples: [
+        {
+          title: "Contoh: bahagi bil makan dan kira diskaun",
+          given: ["Bil makan RM186.40 untuk 4 orang", "Harga baju RM120 dengan diskaun 15%"],
+          result:
+            "186.40 ÷ 4 = 46.6, jadi setiap orang membayar RM46.60. Untuk diskaun, 120 × 15 % = 18, maka harga selepas diskaun ialah 120 − 18 = RM102.",
+        },
+      ],
       faq: [
         {
-          question: "Apakah sejarah tersinkron lintas peranti?",
-          answer: "Tidak. Sejarah hanya disimpan di penyimpanan lokal browser ini.",
+          question: "Mengapa 2 + 3 × 4 memberi 14?",
+          answer:
+            "Kalkulator mengikut susunan operasi standard, jadi 3 × 4 dikira dahulu sebelum ditambah 2. Jika anda mahukan jawapan kiri ke kanan iaitu 20, tekan = selepas 2 + 3, kemudian darab hasilnya dengan 4.",
+        },
+        {
+          question: "Adakah sejarah kiraan disegerakkan antara peranti?",
+          answer:
+            "Tidak. Sejarah hanya disimpan dalam storan tempatan pelayar pada peranti ini. Tiada akaun diperlukan, dan entri akan hilang jika anda mengosongkan sejarah atau data pelayar.",
+        },
+        {
+          question: "Sejauh mana ketepatan kiraannya?",
+          answer:
+            "Kiraan menggunakan nombor ketepatan ganda standard dan hasilnya dibundarkan kepada 10 tempat perpuluhan. Ini lebih daripada cukup untuk kiraan wang dan ukuran harian. Untuk kerja perakaunan yang melibatkan ribuan baris, gunakan hamparan atau perisian perakaunan.",
+        },
+        {
+          question: "Bolehkah saya menyalin hasil kiraan?",
+          answer:
+            "Boleh. Pilih nombor pada paparan dan salin dengan Cmd+C atau Ctrl+C, atau tekan lama pada telefon.",
+        },
+        {
+          question: "Adakah kalkulator ini berfungsi tanpa internet?",
+          answer:
+            "Selepas halaman dimuatkan, semua kiraan dijalankan dalam pelayar anda, jadi ia terus berfungsi walaupun sambungan terputus. Tandakan halaman ini supaya mudah dibuka semula.",
         },
       ],
       related: ["scientific", "salary", "zakat"],
+      lastReviewed: "2026-12-21",
     },
     id: {
       intro:
-        "Kalkulator aritmatika dasar — tambah, kurang, kali, bagi — dengan dukungan keyboard penuh dan riwayat lokal.",
+        "Kalkulator dasar gratis untuk hitungan sehari-hari: tambah, kurang, kali, bagi, dan persen, dengan dukungan keyboard, riwayat hitungan yang disimpan hanya di perangkat Anda, dan mode gelap. Cocok untuk pengecekan cepat seperti membagi tagihan makan, menjumlahkan struk belanja, atau menghitung diskon tanpa membuka spreadsheet.",
       howItWorks: {
         heading: "Tips menggunakan kalkulator dasar",
         paragraphs: [
-          "Gunakan keyboard: angka, +, −, *, /, Enter (=), dan Backspace.",
-          "Klik entri di panel riwayat untuk memanggilnya kembali.",
+          "Anda bisa mengetik langsung dengan keyboard. Tombol angka 0 sampai 9, operator +, −, * dan /, titik desimal (koma juga diterima), Enter atau = untuk menghitung, dan Backspace untuk menghapus digit terakhir semuanya berfungsi. Tombol Escape sama dengan C, yaitu menghapus seluruh hitungan.",
+          "Saat Anda menekan =, kalkulator menghitung seluruh baris yang diketik dengan urutan operasi biasa: kali dan bagi lebih dulu, lalu tambah dan kurang. Jadi 2 + 3 × 4 = 14.",
+          "Tombol % membagi angka di layar dengan 100. Untuk menghitung 10% dari 200, masukkan 200 × 10 % lalu tekan =, hasilnya 20.",
+          "Setiap hitungan yang selesai disimpan di panel riwayat, yang dibuka lewat ikon jam di bagian atas halaman. Riwayat disimpan di penyimpanan lokal browser pada perangkat ini, hingga 100 entri terbaru, dan Anda bisa menghapus satu entri atau mengosongkan semuanya.",
         ],
       },
+      formula: {
+        heading: "Cara kerja tombol",
+        paragraphs: [
+          "+, −, × dan ÷ bisa dipakai untuk bilangan bulat dan desimal, dengan × dan ÷ dihitung sebelum + dan −.",
+          "± mengubah angka di layar antara positif dan negatif.",
+          "Pembagian dengan nol menampilkan Error. Tekan C atau angka apa saja untuk mulai lagi.",
+          "Hasil dibulatkan menjadi paling banyak 10 angka desimal, sehingga sisa kecil seperti 0.1 + 0.2 = 0.30000000000000004 tidak ditampilkan.",
+        ],
+      },
+      examples: [
+        {
+          title: "Contoh: membagi tagihan dan menghitung diskon",
+          given: ["Tagihan makan 186.40 untuk 4 orang", "Harga baju 120 dengan diskon 15%"],
+          result:
+            "186.40 ÷ 4 = 46.6, jadi tiap orang membayar 46.60. Untuk diskon, 120 × 15 % = 18, sehingga harga setelah diskon adalah 120 − 18 = 102.",
+        },
+      ],
       faq: [
         {
-          question: "Apakah riwayat tersinkron lintas perangkat?",
-          answer: "Tidak. Riwayat hanya disimpan di penyimpanan lokal browser ini.",
+          question: "Mengapa 2 + 3 × 4 hasilnya 14?",
+          answer:
+            "Kalkulator mengikuti urutan operasi standar, jadi 3 × 4 dihitung lebih dulu lalu ditambah 2. Jika Anda ingin hasil dari kiri ke kanan yaitu 20, tekan = setelah 2 + 3, lalu kalikan hasilnya dengan 4.",
+        },
+        {
+          question: "Apakah riwayat tersinkron antarperangkat?",
+          answer:
+            "Tidak. Riwayat hanya disimpan di penyimpanan lokal browser pada perangkat ini. Tidak perlu akun, dan entri akan hilang jika Anda mengosongkan riwayat atau data browser.",
+        },
+        {
+          question: "Seberapa akurat hitungannya?",
+          answer:
+            "Hitungan memakai angka presisi ganda standar dan hasilnya dibulatkan menjadi 10 angka desimal. Ini lebih dari cukup untuk hitungan uang dan ukuran sehari-hari. Untuk pekerjaan akuntansi dengan ribuan baris, gunakan spreadsheet atau software akuntansi.",
+        },
+        {
+          question: "Bisakah saya menyalin hasilnya?",
+          answer:
+            "Bisa. Pilih angka di layar lalu salin dengan Cmd+C atau Ctrl+C, atau tekan lama di ponsel.",
+        },
+        {
+          question: "Apakah kalkulator ini bisa dipakai tanpa internet?",
+          answer:
+            "Setelah halaman dimuat, semua hitungan berjalan di browser Anda, jadi tetap berfungsi walaupun koneksi terputus. Simpan halaman ini sebagai bookmark agar mudah dibuka lagi.",
         },
       ],
       related: ["scientific", "salary", "zakat"],
+      lastReviewed: "2026-12-21",
     },
   },
 
   scientific: {
     en: {
       intro:
-        "A free online scientific calculator covering trigonometry (sin, cos, tan and their inverses), logarithms (log, ln), exponents, factorials, roots, percentages, and the core mathematical constants π and e. Supports degree and radian modes, full operator precedence, and a calculation history for replay and copy.",
+        "A free online scientific calculator with trigonometry (sin, cos, tan and their inverses), logarithms (log and ln), powers, square roots, reciprocals, absolute value, factorials, percentages and the constants π and e. It has degree and radian modes, follows the standard order of operations with brackets, and keeps a history of your calculations on your device.",
       howItWorks: {
         heading: "Function reference",
         paragraphs: [
-          "Trigonometric functions (sin, cos, tan, sin⁻¹, cos⁻¹, tan⁻¹) accept either degrees or radians. Toggle the angle-mode switch before entering values — leaving it on the wrong mode is the most common source of unexpected results.",
-          "log denotes the base-10 logarithm; ln denotes the natural logarithm (base e). For other bases, use the change-of-base formula: log_b(x) = ln(x) / ln(b) = log(x) / log(b).",
-          "Operator precedence follows standard mathematics: parentheses bind tightest, then unary minus, then exponentiation (^), then multiplication and division, then addition and subtraction. When two operators share precedence, evaluation proceeds left to right.",
-          "Powers can be entered with the ^ operator (e.g. 2^10 = 1024) or via the dedicated x² and xʸ buttons. Square root, cube root, and arbitrary nth root are available as functions; nth root is computed as x^(1/n).",
-          "Constants π (≈ 3.14159265) and e (≈ 2.71828183) are available as buttons and can be used inside any expression. The factorial operator (!) accepts non-negative integers up to about 170 before overflowing to Infinity.",
+          "Trigonometric functions (sin, cos, tan, asin, acos, atan) work in degrees or radians. Pick DEG or RAD before you start: leaving the calculator on the wrong mode is the most common reason for an unexpected answer. To use a function, press it, enter the number, close the bracket with ) and press =. For example sin 30 ) = gives 0.5 in degree mode.",
+          "log is the base-10 logarithm and ln is the natural logarithm (base e). For any other base, use the change-of-base rule: log_b(x) = log(x) ÷ log(b).",
+          "x² squares the number on the display, 1/x gives its reciprocal, |x| its absolute value and n! its factorial. xʸ raises one number to the power of the next, so 2 xʸ 10 = gives 1024. √ works like the trig functions: press it, enter the number, then ) and =.",
+          "Brackets and the order of operations work as in school maths: brackets first, then powers, then multiplication and division, then addition and subtraction.",
+          "π (about 3.14159265) and e (about 2.71828183) are available as buttons. Every finished calculation is saved to the history panel in your browser's local storage, up to the latest 100 entries.",
         ],
       },
       formula: {
         heading: "Identities worth remembering",
         paragraphs: [
           "Pythagorean identity: sin²(θ) + cos²(θ) = 1.",
-          "Logarithm rules: log(ab) = log(a) + log(b);  log(aⁿ) = n × log(a);  log_b(x) = ln(x) / ln(b).",
-          "Exponent rules: aᵐ × aⁿ = aᵐ⁺ⁿ;  (aᵐ)ⁿ = aᵐⁿ;  a⁰ = 1 for any non-zero a.",
-          "Euler's identity: eⁱπ + 1 = 0 (the calculator does not handle complex numbers, but the identity is useful context for radian-mode work).",
+          "Logarithm rules: log(ab) = log(a) + log(b); log(aⁿ) = n × log(a); log_b(x) = ln(x) ÷ ln(b).",
+          "Exponent rules: aᵐ × aⁿ = aᵐ⁺ⁿ; (aᵐ)ⁿ = aᵐⁿ; a⁰ = 1 for any non-zero a.",
+          "Roots as powers: the nth root of x is x^(1/n), so the cube root of 27 is 27 xʸ ( 1 ÷ 3 ) = 3.",
         ],
       },
       faq: [
         {
           question: "Why do I get a different result for sin(30)?",
           answer:
-            "Check the angle mode. sin(30°) = 0.5 in degree mode, but sin(30 radians) ≈ −0.988 — and 30 radians is approximately 1719°, far past one full rotation.",
+            "Check the angle mode. sin(30°) = 0.5 in degree mode, but sin(30 radians) ≈ −0.988, because 30 radians is about 1719°.",
         },
         {
           question: "Does the calculator handle complex numbers?",
           answer:
-            "No. Only real-valued arithmetic is supported. Square roots and even-power roots of negative numbers return 'Error'. For complex math, use a CAS such as Wolfram Alpha, SymPy, or your scientific software of choice.",
+            "No. It works with real numbers only, so the square root or log of a negative number returns an error. For complex maths, use a computer algebra tool such as Wolfram Alpha or SymPy.",
         },
         {
           question: "How do I compute log base 2?",
           answer:
-            "Use the change-of-base formula: log₂(x) = ln(x) / ln(2) = log(x) / log(2). For example, log₂(8) = ln(8) / ln(2) = 2.0794 / 0.6931 = 3.",
+            "Use the change-of-base rule: log₂(x) = log(x) ÷ log(2). For example, log₂(8) = 0.9031 ÷ 0.3010 = 3.",
         },
         {
           question: "What is the largest factorial I can compute?",
           answer:
-            "JavaScript's number type can represent factorials up to 170! ≈ 7.26 × 10³⁰⁶. 171! overflows to Infinity. For arbitrary-precision factorials, use a BigInt library outside this calculator.",
+            "170! (about 7.26 × 10³⁰⁶) is the largest. Anything bigger is too large for the number format and shows as infinity. Factorials only work on whole numbers from 0 upwards.",
         },
         {
-          question: "Can I store intermediate results?",
+          question: "Can I reuse an earlier result?",
           answer:
-            "Yes — the M+, M−, MR, MC memory buttons store and recall a single value. The history panel additionally keeps a record of every completed expression; click any entry to load it back into the editor.",
+            "After you press =, the result stays on the display and the next operator you press continues from it. Earlier results are listed in the history panel, which you open from the clock icon at the top of the page.",
         },
         {
-          question: "How precise are trigonometric values?",
+          question: "How precise are the results?",
           answer:
-            "About 15 significant decimal digits, the IEEE-754 double-precision limit. Values such as sin(180°) round to a tiny non-zero number rather than exactly zero — this is normal floating-point behaviour and visible only in very small magnitudes.",
+            "Results are rounded to 10 decimal places. That is why sin(180°) shows 0 rather than a tiny leftover such as 1.2 × 10⁻¹⁶ from floating-point maths.",
         },
       ],
       related: ["normal", "salary", "zakat"],
-      lastReviewed: "2026-01-01",
+      lastReviewed: "2026-12-21",
     },
-    
+
     ms: {
       intro:
-        "Kalkulator saintifik dengan trigonometri, logaritma, eksponen, faktorial, dan konstanta matematik.",
+        "Kalkulator saintifik dalam talian percuma dengan fungsi trigonometri (sin, cos, tan dan songsangnya), logaritma (log dan ln), kuasa, punca kuasa dua, salingan, nilai mutlak, faktorial, peratus serta pemalar π dan e. Ia mempunyai mod darjah dan radian, mengikut susunan operasi standard dengan kurungan, dan menyimpan sejarah kiraan pada peranti anda. Sesuai untuk pelajar SPM, STPM dan universiti yang perlu menyemak jawapan Matematik Tambahan atau Fizik.",
       howItWorks: {
-        heading: "Referensi fungsi",
+        heading: "Rujukan fungsi",
         paragraphs: [
-          "Fungsi trigonometri menerima derajat atau radian — pilih mode terlebih dahulu.",
-          "log adalah basis 10; ln adalah logaritma natural.",
+          "Fungsi trigonometri (sin, cos, tan, asin, acos, atan) boleh digunakan dalam darjah atau radian. Pilih DEG atau RAD sebelum mula, kerana mod sudut yang salah ialah punca paling biasa jawapan tidak dijangka. Untuk menggunakan fungsi, tekan fungsi itu, masukkan nombor, tutup kurungan dengan ) dan tekan =. Contohnya sin 30 ) = memberi 0.5 dalam mod darjah.",
+          "log ialah logaritma asas 10 dan ln ialah logaritma asli (asas e). Untuk asas lain, gunakan petua tukar asas: log_b(x) = log(x) ÷ log(b).",
+          "x² menguasaduakan nombor pada paparan, 1/x memberi salingannya, |x| nilai mutlaknya dan n! faktorialnya. xʸ menaikkan satu nombor kepada kuasa nombor seterusnya, jadi 2 xʸ 10 = memberi 1024. √ digunakan seperti fungsi trigonometri: tekan √, masukkan nombor, kemudian ) dan =.",
+          "Kurungan dan susunan operasi mengikut matematik sekolah: kurungan dahulu, kemudian kuasa, diikuti darab dan bahagi, dan akhir sekali tambah dan tolak.",
+          "π (lebih kurang 3.14159265) dan e (lebih kurang 2.71828183) tersedia sebagai butang. Setiap kiraan yang selesai disimpan dalam panel sejarah di storan tempatan pelayar, sehingga 100 entri terkini.",
         ],
       },
+      formula: {
+        heading: "Identiti yang berguna",
+        paragraphs: [
+          "Identiti Pythagoras: sin²(θ) + kos²(θ) = 1.",
+          "Hukum logaritma: log(ab) = log(a) + log(b); log(aⁿ) = n × log(a); log_b(x) = ln(x) ÷ ln(b).",
+          "Hukum indeks: aᵐ × aⁿ = aᵐ⁺ⁿ; (aᵐ)ⁿ = aᵐⁿ; a⁰ = 1 bagi sebarang a bukan sifar.",
+          "Punca kuasa sebagai indeks: punca kuasa n bagi x ialah x^(1/n), jadi punca kuasa tiga bagi 27 ialah 27 xʸ ( 1 ÷ 3 ) = 3.",
+        ],
+      },
+      examples: [
+        {
+          title: "Contoh: tinggi bangunan menggunakan tan",
+          given: ["Jarak dari kaki bangunan: 50 m", "Sudut dongakan ke puncak: 35°", "Mod: DEG"],
+          result:
+            "Tinggi = 50 × tan(35°) = 50 × 0.7002 ≈ 35.01 m. Pada kalkulator: 50 × tan 35 ) =.",
+        },
+        {
+          title: "Contoh: faedah kompaun dengan xʸ",
+          given: ["Simpanan RM10,000", "Kadar 4% setahun, dikompaun tahunan", "Tempoh 5 tahun"],
+          result:
+            "Nilai akhir = 10000 × 1.04⁵. Pada kalkulator: 10000 × 1.04 xʸ 5 = memberi lebih kurang RM12,166.53.",
+        },
+      ],
       faq: [
         {
-          question: "Mengapa sin(30) berbeda?",
-          answer: "Periksa mode sudut. sin(30°) = 0,5; sin(30 rad) ≈ −0,988.",
+          question: "Mengapa sin(30) memberi jawapan berbeza?",
+          answer:
+            "Semak mod sudut. sin(30°) = 0.5 dalam mod darjah, tetapi sin(30 radian) ≈ −0.988, kerana 30 radian bersamaan lebih kurang 1719°.",
+        },
+        {
+          question: "Adakah kalkulator ini menyokong nombor kompleks?",
+          answer:
+            "Tidak. Ia hanya menggunakan nombor nyata, jadi punca kuasa dua atau logaritma bagi nombor negatif akan memberi ralat.",
+        },
+        {
+          question: "Bagaimana mengira log asas 2?",
+          answer:
+            "Gunakan petua tukar asas: log₂(x) = log(x) ÷ log(2). Contohnya, log₂(8) = 0.9031 ÷ 0.3010 = 3.",
+        },
+        {
+          question: "Berapakah faktorial terbesar yang boleh dikira?",
+          answer:
+            "170! (lebih kurang 7.26 × 10³⁰⁶) ialah yang terbesar. Nombor yang lebih besar dipaparkan sebagai infiniti. Faktorial hanya untuk nombor bulat 0 dan ke atas.",
+        },
+        {
+          question: "Bolehkah saya menggunakan semula jawapan sebelum ini?",
+          answer:
+            "Selepas menekan =, jawapan kekal pada paparan dan operator seterusnya akan meneruskan kiraan daripadanya. Jawapan terdahulu disenaraikan dalam panel sejarah yang dibuka melalui ikon jam di bahagian atas halaman.",
+        },
+        {
+          question: "Berapa tepat hasil kiraannya?",
+          answer:
+            "Hasil dibundarkan kepada 10 tempat perpuluhan. Sebab itu sin(180°) dipaparkan sebagai 0 dan bukan baki kecil seperti 1.2 × 10⁻¹⁶.",
         },
       ],
       related: ["normal", "salary", "zakat"],
+      lastReviewed: "2026-12-21",
     },
     id: {
       intro:
-        "Kalkulator saintifik dengan trigonometri, logaritma, eksponen, faktorial, dan konstanta matematika.",
+        "Kalkulator ilmiah online gratis dengan fungsi trigonometri (sin, cos, tan dan inversnya), logaritma (log dan ln), pangkat, akar kuadrat, kebalikan, nilai mutlak, faktorial, persen, serta konstanta π dan e. Tersedia mode derajat dan radian, mengikuti urutan operasi standar dengan kurung, dan menyimpan riwayat hitungan di perangkat Anda. Cocok untuk siswa dan mahasiswa yang ingin mengecek jawaban matematika atau fisika.",
       howItWorks: {
         heading: "Referensi fungsi",
         paragraphs: [
-          "Fungsi trigonometri menerima derajat atau radian — pilih mode terlebih dahulu.",
-          "log adalah basis 10; ln adalah logaritma natural.",
+          "Fungsi trigonometri (sin, cos, tan, asin, acos, atan) bisa dipakai dalam derajat atau radian. Pilih DEG atau RAD sebelum mulai, karena mode sudut yang salah adalah penyebab paling umum hasil yang tidak terduga. Untuk memakai fungsi, tekan fungsinya, masukkan angka, tutup kurung dengan ) lalu tekan =. Contohnya sin 30 ) = menghasilkan 0.5 dalam mode derajat.",
+          "log adalah logaritma basis 10 dan ln adalah logaritma natural (basis e). Untuk basis lain, gunakan aturan ganti basis: log_b(x) = log(x) ÷ log(b).",
+          "x² mengkuadratkan angka di layar, 1/x memberi kebalikannya, |x| nilai mutlaknya, dan n! faktorialnya. xʸ memangkatkan satu angka dengan angka berikutnya, jadi 2 xʸ 10 = menghasilkan 1024. √ dipakai seperti fungsi trigonometri: tekan √, masukkan angka, lalu ) dan =.",
+          "Kurung dan urutan operasi mengikuti matematika sekolah: kurung lebih dulu, lalu pangkat, kemudian kali dan bagi, dan terakhir tambah dan kurang.",
+          "π (sekitar 3.14159265) dan e (sekitar 2.71828183) tersedia sebagai tombol. Setiap hitungan yang selesai disimpan di panel riwayat pada penyimpanan lokal browser, hingga 100 entri terbaru.",
         ],
       },
+      formula: {
+        heading: "Identitas yang berguna",
+        paragraphs: [
+          "Identitas Pythagoras: sin²(θ) + cos²(θ) = 1.",
+          "Sifat logaritma: log(ab) = log(a) + log(b); log(aⁿ) = n × log(a); log_b(x) = ln(x) ÷ ln(b).",
+          "Sifat eksponen: aᵐ × aⁿ = aᵐ⁺ⁿ; (aᵐ)ⁿ = aᵐⁿ; a⁰ = 1 untuk setiap a yang bukan nol.",
+          "Akar sebagai pangkat: akar pangkat n dari x adalah x^(1/n), jadi akar pangkat tiga dari 27 adalah 27 xʸ ( 1 ÷ 3 ) = 3.",
+        ],
+      },
+      examples: [
+        {
+          title: "Contoh: tinggi gedung dengan tan",
+          given: ["Jarak dari kaki gedung: 50 m", "Sudut elevasi ke puncak: 35°", "Mode: DEG"],
+          result:
+            "Tinggi = 50 × tan(35°) = 50 × 0.7002 ≈ 35.01 m. Di kalkulator: 50 × tan 35 ) =.",
+        },
+        {
+          title: "Contoh: bunga majemuk dengan xʸ",
+          given: ["Tabungan 10.000", "Bunga 4% per tahun, dimajemukkan tahunan", "Jangka waktu 5 tahun"],
+          result:
+            "Nilai akhir = 10000 × 1.04⁵. Di kalkulator: 10000 × 1.04 xʸ 5 = menghasilkan sekitar 12.166,53.",
+        },
+      ],
       faq: [
         {
-          question: "Mengapa sin(30) berbeda?",
-          answer: "Periksa mode sudut. sin(30°) = 0,5; sin(30 rad) ≈ −0,988.",
+          question: "Mengapa sin(30) hasilnya berbeda?",
+          answer:
+            "Periksa mode sudut. sin(30°) = 0.5 dalam mode derajat, tetapi sin(30 radian) ≈ −0.988, karena 30 radian sama dengan sekitar 1719°.",
+        },
+        {
+          question: "Apakah kalkulator ini mendukung bilangan kompleks?",
+          answer:
+            "Tidak. Kalkulator hanya memakai bilangan real, jadi akar kuadrat atau logaritma dari bilangan negatif akan menghasilkan error.",
+        },
+        {
+          question: "Bagaimana menghitung log basis 2?",
+          answer:
+            "Gunakan aturan ganti basis: log₂(x) = log(x) ÷ log(2). Misalnya, log₂(8) = 0.9031 ÷ 0.3010 = 3.",
+        },
+        {
+          question: "Berapa faktorial terbesar yang bisa dihitung?",
+          answer:
+            "170! (sekitar 7.26 × 10³⁰⁶) adalah yang terbesar. Angka yang lebih besar ditampilkan sebagai tak hingga. Faktorial hanya untuk bilangan bulat 0 ke atas.",
+        },
+        {
+          question: "Bisakah saya memakai lagi hasil sebelumnya?",
+          answer:
+            "Setelah menekan =, hasil tetap di layar dan operator berikutnya akan melanjutkan hitungan dari situ. Hasil sebelumnya tercantum di panel riwayat yang dibuka lewat ikon jam di bagian atas halaman.",
+        },
+        {
+          question: "Seberapa presisi hasilnya?",
+          answer:
+            "Hasil dibulatkan menjadi 10 angka desimal. Karena itu sin(180°) ditampilkan 0, bukan sisa kecil seperti 1.2 × 10⁻¹⁶.",
         },
       ],
       related: ["normal", "salary", "zakat"],
+      lastReviewed: "2026-12-21",
     },
   },
 

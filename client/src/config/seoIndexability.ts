@@ -1,11 +1,39 @@
 import type { Locale } from "../lib/i18n";
-import type { RouteSeoEntry } from "./seo";
+import type { RouteSeoEntry, RouteSlug } from "./seo";
 import { blogArticles } from "./blog";
 import { calculatorContent } from "./content";
 import { companyPages, privacySections, termsSections } from "./legal";
 import { tools } from "./tools";
 
 export const MIN_INDEXABLE_WORDS = 300;
+
+/**
+ * Pages kept out of Google's index on purpose, whatever their word count.
+ * Each entry says why, so a later change doesn't unhide them by accident.
+ */
+export const NOINDEX_REASONS: Partial<Record<RouteSlug, Partial<Record<Locale, string>>>> = {
+  faraid: {
+    id: "Follows Malaysian Syariah court practice; Indonesia applies the Kompilasi Hukum Islam, so ranking it for Indonesian searchers would mislead them.",
+  },
+  zakat: {
+    id: "Uses the ringgit nisab of Malaysian state zakat bodies; Indonesian zakat follows BAZNAS rules in rupiah.",
+  },
+  wasiat: {
+    id: "Covers Malaysian wasiat enactments and trust companies, which don't apply in Indonesia.",
+  },
+  privacy: {
+    ms: "The policy text is English only, so this URL duplicates /en/privacy.",
+    id: "The policy text is English only, so this URL duplicates /en/privacy.",
+  },
+  terms: {
+    ms: "The terms text is English only, so this URL duplicates /en/terms.",
+    id: "The terms text is English only, so this URL duplicates /en/terms.",
+  },
+};
+
+export function noindexReason(route: RouteSeoEntry, locale: Locale): string | undefined {
+  return NOINDEX_REASONS[route.slug]?.[locale];
+}
 
 function words(text: string): number {
   return text.trim().split(/\s+/).filter(Boolean).length;
@@ -87,5 +115,6 @@ export function routeVisibleWordCount(route: RouteSeoEntry, locale: Locale): num
 export function isRouteIndexable(route: RouteSeoEntry, locale: Locale): boolean {
   // Currency pair pages are thin and auto-generated: keep them reachable but out of the index.
   if (route.slug.startsWith("fx-")) return false;
+  if (noindexReason(route, locale)) return false;
   return routeVisibleWordCount(route, locale) >= MIN_INDEXABLE_WORDS;
 }

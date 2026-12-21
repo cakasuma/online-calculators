@@ -4,6 +4,7 @@ import { useLocale } from "@/hooks/use-locale";
 import { CalculatorHero } from "@/components/CalculatorHero";
 import { recordServerEvent, track } from "@/lib/analytics";
 import type { TranslationKey } from "@/lib/i18n";
+import { openBracket, operandFor } from "@/lib/sciExpression";
 
 interface Props {
   onCalculate: (expression: string, result: string) => void;
@@ -128,7 +129,7 @@ export default function ScientificCalculator({ onCalculate }: Props) {
           setJustEvaluated(true);
           break;
         case "xʸ":
-          setExpression(expression + display + "**");
+          setExpression(expression + operandFor(expression, display) + "**");
           setDisplay("0");
           setJustEvaluated(false);
           break;
@@ -141,11 +142,11 @@ export default function ScientificCalculator({ onCalculate }: Props) {
           setJustEvaluated(true);
           break;
         case "(":
-          setExpression((ex) => ex + display + "(");
+          setExpression((ex) => openBracket(ex, display));
           setDisplay("0");
           break;
         case ")":
-          setExpression((ex) => ex + display + ")");
+          setExpression((ex) => ex + operandFor(ex, display) + ")");
           setDisplay("0");
           break;
         case "n!":
@@ -187,7 +188,7 @@ export default function ScientificCalculator({ onCalculate }: Props) {
         return;
       }
       if (key === "=") {
-        const expr = expression + display;
+        const expr = expression + operandFor(expression, display);
         const result = evaluate(expr);
         onCalculate(expr, result);
         track("calculator_complete", { calculator: "scientific", expression: expr, result, mode });
@@ -212,7 +213,7 @@ export default function ScientificCalculator({ onCalculate }: Props) {
           setDisplay("0");
           setJustEvaluated(false);
         } else {
-          setExpression(expression + display + key);
+          setExpression(expression + operandFor(expression, display) + key);
           setDisplay("0");
         }
         return;

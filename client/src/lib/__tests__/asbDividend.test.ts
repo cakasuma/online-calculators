@@ -5,6 +5,8 @@ import {
   LATEST_ASB,
   calculateAsbDistribution,
   minimumsFromPlan,
+  parseMonthlyMinimums,
+  serializeMonthlyMinimums,
 } from "../asbDividend";
 
 const flat = (v: number) => Array.from({ length: 12 }, () => v);
@@ -44,11 +46,12 @@ describe("calculateAsbDistribution", () => {
     expect(r.netDistribution).toBe(1500);
   });
 
-  it("caps months above the 300,000-unit limit", () => {
-    const r = calculateAsbDistribution({ monthlyMinimums: flat(400000), senPerUnit: 6 });
-    expect(r.cappedMonths).toBe(12);
-    expect(r.averageMinimumBalance).toBe(ASB_MAX_UNITS);
-    expect(r.netDistribution).toBe(18000);
+  it("still pays on holdings above the 300,000-unit purchase limit, and flags them", () => {
+    const r = calculateAsbDistribution({ monthlyMinimums: flat(320000), senPerUnit: 6 });
+    expect(r.monthsAboveLimit).toBe(12);
+    expect(r.averageMinimumBalance).toBe(320000);
+    expect(r.netDistribution).toBe(19200);
+    expect(calculateAsbDistribution({ monthlyMinimums: flat(ASB_MAX_UNITS), senPerUnit: 6 }).monthsAboveLimit).toBe(0);
   });
 
   it("treats missing, negative and non-numeric months as zero", () => {
@@ -71,5 +74,20 @@ describe("minimumsFromPlan", () => {
     expect(m[1]).toBe(1100);
     expect(m[11]).toBe(2100);
     expect(m).toHaveLength(12);
+  });
+});
+
+describe("monthly minimums in the URL", () => {
+  it("round-trips twelve balances, including zero months and sen", () => {
+    const months = [0, 0, 1000.5, 2000, 2000, 2000, 2500, 2500, 2500, 3000, 3000, 0];
+    const raw = serializeMonthlyMinimums(months);
+    expect(raw).toBe("0-0-1000.5-2000-2000-2000-2500-2500-2500-3000-3000-0");
+    expect(parseMonthlyMinimums(raw)).toEqual(months);
+  });
+
+  it("rejects values that aren't twelve non-negative amounts", () => {
+    expect(parseMonthlyMinimums("")).toBeNull();
+    expect(parseMonthlyMinimums("1-2-3")).toBeNull();
+    expect(parseMonthlyMinimums("a-0-0-0-0-0-0-0-0-0-0-0")).toBeNull();
   });
 });

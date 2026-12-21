@@ -256,7 +256,7 @@ export const calculatorContent: ContentMap = {
         paragraphs: [
           "ASNB looks at the lowest balance in your ASB account in each of the 12 months of the year, adds those 12 minimums together and divides by 12. That average minimum monthly balance is multiplied by the distribution rate.",
           "Money you add during a month only raises the minimum from the following month, because the month's lowest point is the balance before your deposit. A top-up in December therefore earns nothing for that year, and a withdrawal lowers the minimum for the month it happens in.",
-          "Holdings are capped at 300,000 units per person, so the calculator caps any month above that limit.",
+          "ASNB limits purchases to 300,000 units per person. The calculator still counts any balance above that, such as reinvested distributions, and flags those months.",
           "Class B unitholders, who chose the zakat al-mustaghallat option, have 2.57% of the distribution deducted as zakat, which works out to about 5.85 sen per unit for 2026. Class A receives the full 6.00 sen.",
           "The distribution is reinvested as additional units on 1 January, so it starts earning in the new year straight away.",
         ],
@@ -315,7 +315,7 @@ export const calculatorContent: ContentMap = {
         paragraphs: [
           "ASNB melihat baki paling rendah dalam akaun ASB anda bagi setiap bulan dalam setahun, menjumlahkan 12 baki minimum itu dan membahagikannya dengan 12. Purata baki minimum bulanan itu didarab dengan kadar agihan.",
           "Wang yang anda masukkan pada pertengahan bulan hanya menaikkan baki minimum mulai bulan berikutnya, kerana baki paling rendah bulan itu ialah baki sebelum simpanan dibuat. Simpanan pada bulan Disember tidak menambah dividen tahun itu, dan pengeluaran menurunkan baki minimum bagi bulan pengeluaran dibuat.",
-          "Had pelaburan ialah 300,000 unit seorang, jadi kalkulator ini mengehadkan mana-mana bulan yang melebihi had tersebut.",
+          "ASNB mengehadkan belian kepada 300,000 unit seorang. Kalkulator ini tetap mengira baki melebihi had itu, seperti agihan yang dilabur semula, dan menandakan bulan tersebut.",
           "Pemegang unit Kelas B, yang memilih kaedah zakat al-mustaghallat, dipotong 2.57% daripada agihan sebagai zakat, iaitu kira-kira 5.85 sen seunit bagi 2026. Kelas A menerima 6.00 sen sepenuhnya.",
           "Agihan dilaburkan semula sebagai unit tambahan pada 1 Januari, jadi ia terus menjana pulangan pada tahun baharu.",
         ],

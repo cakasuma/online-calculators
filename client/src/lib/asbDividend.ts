@@ -34,7 +34,8 @@ export const ASB_DISTRIBUTIONS: AsbDistribution[] = [
   {
     year: 2024,
     senPerUnit: 5.75,
-    source: "https://says.com/my/seismik/pnb-umum-dividen-asb-5-75-sen-seunit-untuk-tahun-2024-tertinggi-dalam-lima-tahun",
+    announced: "2024-12-24",
+    source: "https://www.pnb.com.my/sites/default/files/2024-12/ASB%20Dividend%20Press%20Release%202024.pdf",
   },
 ];
 
@@ -42,7 +43,11 @@ export const LATEST_ASB = ASB_DISTRIBUTIONS[0];
 
 /** Class B (zakat al-mustaghallat) deducts 2.57% of the distribution for zakat. */
 export const ASB_CLASS_B_ZAKAT_RATE = 0.0257;
-/** Maximum ASB holding per person, in units (RM). */
+/**
+ * Purchase limit per person, in units (RM). Holdings can sit above it (for
+ * example from reinvested distributions), and those units still earn, so the
+ * calculator flags such months but does not cap them.
+ */
 export const ASB_MAX_UNITS = 300_000;
 
 export interface AsbInputs {
@@ -55,8 +60,8 @@ export interface AsbInputs {
 
 export interface AsbResult {
   averageMinimumBalance: number;
-  /** Months whose minimum was above the 300,000-unit limit and were capped. */
-  cappedMonths: number;
+  /** Months whose minimum was above the 300,000-unit purchase limit (still counted in full). */
+  monthsAboveLimit: number;
   grossDistribution: number;
   zakatDeducted: number;
   netDistribution: number;
@@ -71,16 +76,15 @@ export function calculateAsbDistribution(input: AsbInputs): AsbResult {
     const v = input.monthlyMinimums[i];
     return Number.isFinite(v) && v > 0 ? v : 0;
   });
-  const cappedMonths = months.filter((v) => v > ASB_MAX_UNITS).length;
-  const capped = months.map((v) => Math.min(v, ASB_MAX_UNITS));
-  const averageMinimumBalance = capped.reduce((sum, v) => sum + v, 0) / 12;
+  const monthsAboveLimit = months.filter((v) => v > ASB_MAX_UNITS).length;
+  const averageMinimumBalance = months.reduce((sum, v) => sum + v, 0) / 12;
   const rate = Math.max(0, input.senPerUnit) / 100;
   const grossDistribution = round2(averageMinimumBalance * rate);
   const zakatDeducted = input.classB ? round2(grossDistribution * ASB_CLASS_B_ZAKAT_RATE) : 0;
   const netDistribution = round2(grossDistribution - zakatDeducted);
   return {
     averageMinimumBalance: round2(averageMinimumBalance),
-    cappedMonths,
+    monthsAboveLimit,
     grossDistribution,
     zakatDeducted,
     netDistribution,
@@ -98,4 +102,20 @@ export function minimumsFromPlan(openingBalance: number, monthlyTopUp: number): 
   const open = Math.max(0, openingBalance || 0);
   const topUp = Math.max(0, monthlyTopUp || 0);
   return Array.from({ length: 12 }, (_, k) => open + topUp * k);
+}
+
+/** Monthly minimums as a short URL value: twelve amounts joined by "-". */
+export function serializeMonthlyMinimums(minimums: number[]): string {
+  return Array.from({ length: 12 }, (_, i) => {
+    const v = minimums[i];
+    return Number.isFinite(v) && v > 0 ? String(Math.round(v * 100) / 100) : "0";
+  }).join("-");
+}
+
+/** Reads a value written by serializeMonthlyMinimums, or null if it isn't twelve valid amounts. */
+export function parseMonthlyMinimums(raw: string): number[] | null {
+  if (!raw) return null;
+  const parts = raw.split("-").map(Number);
+  if (parts.length !== 12 || parts.some((n) => !Number.isFinite(n) || n < 0)) return null;
+  return parts;
 }

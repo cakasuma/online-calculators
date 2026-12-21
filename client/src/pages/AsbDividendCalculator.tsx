@@ -9,13 +9,23 @@ import { PartnerOfferSlot } from "@/components/PartnerOfferSlot";
 import { recordServerEvent, track } from "@/lib/analytics";
 import {
   ASB_DISTRIBUTIONS,
-  ASB_MAX_UNITS,
   LATEST_ASB,
   calculateAsbDistribution,
   minimumsFromPlan,
+  parseMonthlyMinimums,
+  serializeMonthlyMinimums,
 } from "@/lib/asbDividend";
 import { formatRateDate } from "@/lib/fdBoardRates";
-import { boolField, buildShareUrl, enumField, mergeFromUrl, numberField, useUrlSync, type UrlSchema } from "@/lib/urlState";
+import {
+  boolField,
+  buildShareUrl,
+  enumField,
+  mergeFromUrl,
+  numberField,
+  stringField,
+  useUrlSync,
+  type UrlSchema,
+} from "@/lib/urlState";
 import type { Locale } from "@/lib/i18n";
 
 type Mode = "plan" | "monthly";
@@ -26,16 +36,20 @@ interface AsbState {
   topUp: number;
   year: number;
   classB: boolean;
+  /** Monthly mode only: the 12 minimums joined by "-", e.g. "1000-1000-0-…". */
+  months: string;
 }
 
-const DEFAULTS: AsbState = { mode: "plan", opening: 10000, topUp: 0, year: LATEST_ASB.year, classB: false };
+const DEFAULTS: AsbState = { mode: "plan", opening: 10000, topUp: 0, year: LATEST_ASB.year, classB: false, months: "" };
 
 const URL_SCHEMA: UrlSchema<AsbState> = {
   mode: enumField("mode", ["plan", "monthly"]),
-  opening: numberField("open"),
+  // RM0 at the start of the year is a real scenario (starting from scratch).
+  opening: numberField("open", { keepZero: true }),
   topUp: numberField("topup"),
   year: numberField("year"),
   classB: boolField("classb"),
+  months: stringField("m"),
 };
 
 const L = (en: string, ms: string, id: string): Record<Locale, string> => ({ en, ms, id });
@@ -75,10 +89,10 @@ const COPY = {
   perMonth: L("Works out to per month", "Bersamaan sebulan", "Setara per bulan"),
   effective: L("Effective rate on your average", "Kadar berkesan atas purata anda", "Tingkat efektif atas rata-rata Anda"),
   minimums: L("Monthly minimums used", "Baki minimum bulanan yang digunakan", "Saldo minimum bulanan yang dipakai"),
-  capped: L(
-    "Months above the 300,000-unit limit were capped at RM300,000.",
-    "Bulan yang melebihi had 300,000 unit dihadkan kepada RM300,000.",
-    "Bulan di atas batas 300.000 unit dibatasi RM300.000.",
+  aboveLimit: L(
+    "Some months are above 300,000 units, ASNB's purchase limit per person. Units above it, such as reinvested distributions, are counted in full here; check your statement.",
+    "Beberapa bulan melebihi 300,000 unit, iaitu had belian ASNB seorang. Unit melebihi had, seperti agihan yang dilabur semula, dikira sepenuhnya di sini; semak penyata anda.",
+    "Beberapa bulan di atas 300.000 unit, batas pembelian ASNB per orang. Unit di atasnya, seperti distribusi yang diinvestasikan ulang, dihitung penuh di sini; cek laporan Anda.",
   ),
   history: L("ASB distributions", "Agihan ASB", "Distribusi ASB"),
   source: L("source", "sumber", "sumber"),
@@ -141,7 +155,7 @@ export default function AsbDividendCalculator({ onCalculate }: Props = {}) {
   const [openingInput, setOpeningInput] = useState(toInput(initial.opening));
   const [topUpInput, setTopUpInput] = useState(toInput(initial.topUp));
   const [monthInputs, setMonthInputs] = useState<string[]>(() =>
-    minimumsFromPlan(initial.opening, initial.topUp).map(toInput),
+    (parseMonthlyMinimums(initial.months) ?? minimumsFromPlan(initial.opening, initial.topUp)).map(toInput),
   );
   const [year, setYear] = useState(
     ASB_DISTRIBUTIONS.some((d) => d.year === initial.year) ? initial.year : LATEST_ASB.year,
@@ -160,7 +174,17 @@ export default function AsbDividendCalculator({ onCalculate }: Props = {}) {
     [minimums, distribution.senPerUnit, classB],
   );
 
-  const urlState = useMemo<AsbState>(() => ({ mode, opening, topUp, year, classB }), [mode, opening, topUp, year, classB]);
+  const urlState = useMemo<AsbState>(
+    () => ({
+      mode,
+      opening,
+      topUp,
+      year,
+      classB,
+      months: mode === "monthly" ? serializeMonthlyMinimums(minimums) : "",
+    }),
+    [mode, opening, topUp, year, classB, minimums],
+  );
   useUrlSync(urlState, URL_SCHEMA);
 
   const isValid = result.averageMinimumBalance > 0;
@@ -181,7 +205,7 @@ export default function AsbDividendCalculator({ onCalculate }: Props = {}) {
       onCalculate?.(
         `ASB ${year} • ${distribution.senPerUnit.toFixed(2)} sen • ${money2(result.averageMinimumBalance)}`,
         money2(result.netDistribution),
-        mode === "plan" ? buildShareUrl(urlState, URL_SCHEMA) : undefined,
+        buildShareUrl(urlState, URL_SCHEMA),
       );
     }, 2500);
     return () => clearTimeout(id);
@@ -301,7 +325,7 @@ export default function AsbDividendCalculator({ onCalculate }: Props = {}) {
                     <span className="font-semibold tabular-nums text-right break-words">{value}</span>
                   </div>
                 ))}
-                {result.cappedMonths > 0 && <p className="text-xs text-muted-foreground">{c("capped")}</p>}
+                {result.monthsAboveLimit > 0 && <p className="text-xs text-muted-foreground">{c("aboveLimit")}</p>}
               </CardContent>
             </Card>
 
@@ -312,7 +336,7 @@ export default function AsbDividendCalculator({ onCalculate }: Props = {}) {
                   {minimums.map((v, i) => (
                     <div key={i} className="rounded-lg bg-muted/50 px-2 py-1.5">
                       <span className="block text-xs text-muted-foreground">{MONTHS[locale][i]}</span>
-                      <span className="tabular-nums">{money2(Math.min(v, ASB_MAX_UNITS))}</span>
+                      <span className="tabular-nums">{money2(v)}</span>
                     </div>
                   ))}
                 </div>

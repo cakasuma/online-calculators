@@ -1,7 +1,11 @@
+import { HOSTING, HOSTING_LABELS } from "./hosting";
+
 /** Owner: fill with a public support address once one has been established. */
 export const CONTACT_EMAIL = "amammustofa@gmail.com";
 export const OPERATOR_URL = "https://amammustofa.com";
 export const ISSUES_URL = "https://github.com/cakasuma/online-calculators/issues";
+
+const { analytics: ANALYTICS_NAME, host: HOST_NAME } = HOSTING_LABELS[HOSTING];
 
 export interface LegalSection {
   heading: string;
@@ -19,7 +23,7 @@ export const privacySections: LegalSection[] = [
   },
   {
     heading: "3. Analytics",
-    body: "We use Vercel Analytics to collect anonymous, aggregate statistics about page views and navigation patterns. Vercel Analytics does not use cookies, does not track individual users across sessions, and does not collect personally identifiable information. The data collected includes anonymised page URLs, referrer information, browser type, and country-level location. This data helps us understand which calculators are most used so we can improve them.",
+    body: `We use ${ANALYTICS_NAME} to collect anonymous, aggregate statistics about page views and navigation patterns. ${ANALYTICS_NAME} does not use cookies, does not track individual users across sessions, and does not collect personally identifiable information. The data collected includes anonymised page URLs, referrer information, browser type, and country-level location. This data helps us understand which calculators are most used so we can improve them.`,
   },
   {
     heading: "4. Advertising (Google AdSense)",
@@ -74,7 +78,7 @@ export const termsSections: LegalSection[] = [
   },
   {
     heading: "6. Third-Party Services",
-    body: "HelloKalku uses third-party services including Google AdSense for advertising, Vercel Analytics for anonymous usage statistics, and Vercel for hosting. Your interactions with those services are governed by their respective terms and privacy policies. We are not responsible for the practices of any third-party services.",
+    body: `HelloKalku uses third-party services including Google AdSense for advertising, ${ANALYTICS_NAME} for anonymous usage statistics, and ${HOST_NAME} for hosting. Your interactions with those services are governed by their respective terms and privacy policies. We are not responsible for the practices of any third-party services.`,
   },
   {
     heading: "7. Limitation of Liability",

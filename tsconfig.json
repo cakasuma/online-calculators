@@ -13,5 +13,5 @@
       "@/*": ["./client/src/*"]
     }
   },
-  "include": ["client/src", "server", "shared", "script", "api"]
+  "include": ["client/src", "server", "shared", "script", "api", "worker"]
 }

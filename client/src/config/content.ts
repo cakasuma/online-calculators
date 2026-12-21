@@ -8,6 +8,7 @@
 import type { Locale } from "@/lib/i18n";
 import type { RouteSlug } from "@/config/seo";
 import { buildCurrencyContent } from "./currencyPairs";
+import { boardRateContentTable } from "../lib/fdBoardRates";
 
 export interface ContentSection {
   heading: string;
@@ -170,6 +171,7 @@ export const calculatorContent: ContentMap = {
           "Early withdrawal interest = P × (r ÷ 2) × completed months ÷ 12, and zero before three completed months.",
         ],
       },
+      rateTable: boardRateContentTable("en"),
       examples: [
         {
           title: "RM10,000 at 3.5% p.a. for 12 months",
@@ -205,6 +207,7 @@ export const calculatorContent: ContentMap = {
           "Tiada apa berkompaun dalam satu tempoh. Jika anda membaharui, faedah digulung ke dalam pokok baharu dan memperoleh faedah pada kitaran seterusnya — jadi kompaun berlaku sekali setiap tempoh, bukan setiap bulan. Satu penempatan tunggal tidak memperoleh bonus kompaun langsung.",
         ],
       },
+      rateTable: boardRateContentTable("ms"),
       faq: [
         {
           question: "Adakah faedah simpanan tetap dikenakan cukai di Malaysia?",
@@ -229,6 +232,7 @@ export const calculatorContent: ContentMap = {
           "Tidak ada yang berbunga majemuk di dalam satu tenor. Jika Anda memperpanjang, bunga digulung ke pokok baru dan memperoleh bunga pada siklus berikutnya — jadi bunga majemuk terjadi sekali per tenor, bukan tiap bulan. Satu penempatan tunggal tidak memperoleh bonus majemuk sama sekali.",
         ],
       },
+      rateTable: boardRateContentTable("id"),
       faq: [
         {
           question: "Apakah bunga deposito kena pajak di Malaysia?",
@@ -241,6 +245,126 @@ export const calculatorContent: ContentMap = {
       ],
       related: ["epf", "salary", "tax"],
       lastReviewed: "2026-06-23",
+    },
+  },
+  asb: {
+    en: {
+      intro:
+        "Work out your Amanah Saham Bumiputera (ASB) income distribution for 2026. ASNB declared 6.00 sen per unit for the financial year ending 31 December 2026, announced on 17 December 2026 and up from 5.75 sen in 2025. Because an ASB unit is fixed at RM1, 6.00 sen per unit means 6% a year, but it is paid on your average minimum monthly balance, not on your year-end balance. Enter the lowest balance you held in each month, or your opening balance and a fixed monthly top-up, and the calculator shows the ringgit you will see credited as new units on 1 January 2027.",
+      howItWorks: {
+        heading: "How the ASB dividend calculator works",
+        paragraphs: [
+          "ASNB looks at the lowest balance in your ASB account in each of the 12 months of the year, adds those 12 minimums together and divides by 12. That average minimum monthly balance is multiplied by the distribution rate.",
+          "Money you add during a month only raises the minimum from the following month, because the month's lowest point is the balance before your deposit. A top-up in December therefore earns nothing for that year, and a withdrawal lowers the minimum for the month it happens in.",
+          "Holdings are capped at 300,000 units per person, so the calculator caps any month above that limit.",
+          "Class B unitholders, who chose the zakat al-mustaghallat option, have 2.57% of the distribution deducted as zakat, which works out to about 5.85 sen per unit for 2026. Class A receives the full 6.00 sen.",
+          "The distribution is reinvested as additional units on 1 January, so it starts earning in the new year straight away.",
+        ],
+      },
+      formula: {
+        heading: "ASB distribution formula",
+        paragraphs: [
+          "Average minimum balance = (minimum in January + minimum in February + … + minimum in December) ÷ 12.",
+          "Distribution = average minimum balance × sen per unit ÷ 100.",
+          "Class B net distribution = distribution × (1 − 0.0257).",
+        ],
+      },
+      examples: [
+        {
+          title: "RM10,000 held all year",
+          given: ["Every monthly minimum: RM10,000", "Rate: 6.00 sen per unit"],
+          result: "Average minimum balance RM10,000, so the 2026 distribution is RM600, credited as 600 new units on 1 January 2027.",
+        },
+        {
+          title: "RM20,000 on 1 January plus RM500 every month",
+          given: ["Opening balance: RM20,000", "Monthly top-up: RM500", "Rate: 6.00 sen per unit"],
+          result: "Monthly minimums run from RM20,000 in January to RM25,500 in December, an average of RM22,750, so the distribution is RM1,365. A Class B holder receives RM1,329.92 after RM35.08 zakat.",
+        },
+        {
+          title: "RM50,000 deposited in the middle of June",
+          given: ["Balance before the deposit: RM0", "Deposit: RM50,000 on 15 June", "Rate: 6.00 sen per unit"],
+          result: "June's minimum is still RM0, so only July to December count: 6 × RM50,000 ÷ 12 = RM25,000 average, a distribution of RM1,500 rather than the RM3,000 a full year would earn.",
+        },
+      ],
+      faq: [
+        {
+          question: "What is the ASB dividend for 2026?",
+          answer: "ASNB declared a total income distribution of 6.00 sen per unit for the financial year ending 31 December 2026, the highest in seven years. It was 5.75 sen in both 2024 and 2025.",
+        },
+        {
+          question: "When is the 2026 ASB dividend credited?",
+          answer: "It is credited automatically as additional units on 1 January 2027. You do not need to apply.",
+        },
+        {
+          question: "Why is my dividend lower than 6% of my balance?",
+          answer: "ASB pays on the average of your 12 monthly minimum balances. Money added late in the year, or a withdrawal during the year, lowers that average below your year-end balance.",
+        },
+        {
+          question: "Is the ASB dividend taxable?",
+          answer: "LHDN said in March 2026 that ASNB distributions, including ASB, are not taxable dividend income: they are outside the 2% dividend tax and do not need to be declared in your tax return.",
+        },
+      ],
+      related: ["fd", "epf", "zakat"],
+      lastReviewed: "2026-12-21",
+    },
+    ms: {
+      intro:
+        "Kira agihan pendapatan Amanah Saham Bumiputera (ASB) anda untuk tahun 2026. ASNB mengumumkan 6.00 sen seunit bagi tahun kewangan berakhir 31 Disember 2026 pada 17 Disember 2026, naik daripada 5.75 sen pada 2025. Oleh sebab harga seunit ASB tetap RM1, 6.00 sen seunit bermakna 6% setahun, tetapi ia dibayar atas purata baki minimum bulanan anda, bukan atas baki pada akhir tahun. Masukkan baki paling rendah anda bagi setiap bulan, atau baki awal tahun dan simpanan bulanan tetap, dan kalkulator ini menunjukkan jumlah ringgit yang akan dikreditkan sebagai unit baharu pada 1 Januari 2027.",
+      howItWorks: {
+        heading: "Cara kalkulator dividen ASB berfungsi",
+        paragraphs: [
+          "ASNB melihat baki paling rendah dalam akaun ASB anda bagi setiap bulan dalam setahun, menjumlahkan 12 baki minimum itu dan membahagikannya dengan 12. Purata baki minimum bulanan itu didarab dengan kadar agihan.",
+          "Wang yang anda masukkan pada pertengahan bulan hanya menaikkan baki minimum mulai bulan berikutnya, kerana baki paling rendah bulan itu ialah baki sebelum simpanan dibuat. Simpanan pada bulan Disember tidak menambah dividen tahun itu, dan pengeluaran menurunkan baki minimum bagi bulan pengeluaran dibuat.",
+          "Had pelaburan ialah 300,000 unit seorang, jadi kalkulator ini mengehadkan mana-mana bulan yang melebihi had tersebut.",
+          "Pemegang unit Kelas B, yang memilih kaedah zakat al-mustaghallat, dipotong 2.57% daripada agihan sebagai zakat, iaitu kira-kira 5.85 sen seunit bagi 2026. Kelas A menerima 6.00 sen sepenuhnya.",
+          "Agihan dilaburkan semula sebagai unit tambahan pada 1 Januari, jadi ia terus menjana pulangan pada tahun baharu.",
+        ],
+      },
+      formula: {
+        heading: "Formula agihan ASB",
+        paragraphs: [
+          "Purata baki minimum = (baki minimum Januari + baki minimum Februari + … + baki minimum Disember) ÷ 12.",
+          "Agihan = purata baki minimum × sen seunit ÷ 100.",
+          "Agihan bersih Kelas B = agihan × (1 − 0.0257).",
+        ],
+      },
+      examples: [
+        {
+          title: "RM10,000 disimpan sepanjang tahun",
+          given: ["Baki minimum setiap bulan: RM10,000", "Kadar: 6.00 sen seunit"],
+          result: "Purata baki minimum RM10,000, jadi agihan 2026 ialah RM600, dikreditkan sebagai 600 unit baharu pada 1 Januari 2027.",
+        },
+        {
+          title: "RM20,000 pada 1 Januari dan RM500 setiap bulan",
+          given: ["Baki awal: RM20,000", "Simpanan bulanan: RM500", "Kadar: 6.00 sen seunit"],
+          result: "Baki minimum bulanan bermula RM20,000 pada Januari hingga RM25,500 pada Disember, purata RM22,750, jadi agihan ialah RM1,365. Pemegang Kelas B menerima RM1,329.92 selepas zakat RM35.08.",
+        },
+        {
+          title: "RM50,000 dimasukkan pada pertengahan Jun",
+          given: ["Baki sebelum simpanan: RM0", "Simpanan: RM50,000 pada 15 Jun", "Kadar: 6.00 sen seunit"],
+          result: "Baki minimum Jun masih RM0, jadi hanya Julai hingga Disember dikira: 6 × RM50,000 ÷ 12 = purata RM25,000, agihan RM1,500 dan bukan RM3,000 seperti simpanan setahun penuh.",
+        },
+      ],
+      faq: [
+        {
+          question: "Berapakah dividen ASB 2026?",
+          answer: "ASNB mengumumkan jumlah agihan pendapatan 6.00 sen seunit bagi tahun kewangan berakhir 31 Disember 2026, tertinggi dalam tempoh tujuh tahun. Kadar bagi 2024 dan 2025 ialah 5.75 sen.",
+        },
+        {
+          question: "Bilakah dividen ASB 2026 dikreditkan?",
+          answer: "Ia dikreditkan secara automatik sebagai unit tambahan pada 1 Januari 2027. Anda tidak perlu memohon.",
+        },
+        {
+          question: "Kenapa dividen saya kurang daripada 6% baki saya?",
+          answer: "ASB membayar atas purata 12 baki minimum bulanan. Wang yang dimasukkan lewat dalam tahun itu, atau pengeluaran sepanjang tahun, menurunkan purata tersebut di bawah baki akhir tahun anda.",
+        },
+        {
+          question: "Adakah dividen ASB dikenakan cukai?",
+          answer: "LHDN menjelaskan pada Mac 2026 bahawa agihan ASNB, termasuk ASB, bukan pendapatan dividen bercukai: ia tidak tertakluk kepada cukai dividen 2% dan tidak perlu diisytiharkan dalam borang cukai anda.",
+        },
+      ],
+      related: ["fd", "epf", "zakat"],
+      lastReviewed: "2026-12-21",
     },
   },
   salary: {

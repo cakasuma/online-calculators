@@ -1670,6 +1670,18 @@ const translations = {
     id: "Nilai jatuh tempo dan bunga deposito, dengan bunga majemuk perpanjangan otomatis.",
   },
   "tools.fixed-deposit-calculator.badge": { en: "New", ms: "Baharu", id: "Baru" },
+  "nav.asb": { en: "ASB Dividend", ms: "Dividen ASB", id: "Dividen ASB" },
+  "tools.asb-dividend-calculator.name": {
+    en: "ASB Dividend Calculator 2026",
+    ms: "Kalkulator Dividen ASB 2026",
+    id: "Kalkulator Dividen ASB 2026",
+  },
+  "tools.asb-dividend-calculator.desc": {
+    en: "Your ASB distribution at 6.00 sen per unit, on your average minimum monthly balance.",
+    ms: "Agihan ASB anda pada 6.00 sen seunit, atas purata baki minimum bulanan.",
+    id: "Distribusi ASB Anda sebesar 6,00 sen per unit, dari rata-rata saldo minimum bulanan.",
+  },
+  "tools.asb-dividend-calculator.badge": { en: "New", ms: "Baharu", id: "Baru" },
 
   // ── Car loan calculator ──────────────────────────────────────────
   "carloan.title": { en: "Malaysia Car Loan Calculator", ms: "Kalkulator Pinjaman Kereta Malaysia", id: "Kalkulator Kredit Mobil Malaysia" },

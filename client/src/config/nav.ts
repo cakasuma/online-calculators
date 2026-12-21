@@ -4,6 +4,7 @@ import {
   Banknote,
   Calculator,
   Car,
+  Coins,
   FileText,
   FlaskConical,
   HeartPulse,
@@ -37,6 +38,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: "/housing-loan", labelKey: "nav.housing", icon: Landmark },
       { href: "/car-loan", labelKey: "nav.carloan", icon: Car },
       { href: "/fixed-deposit", labelKey: "nav.fd", icon: Banknote },
+      { href: "/asb-dividend", labelKey: "nav.asb", icon: Coins },
     ],
   },
   {

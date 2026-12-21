@@ -6,6 +6,8 @@ import { Switch } from "@/components/ui/switch";
 import { useLocale } from "@/hooks/use-locale";
 import { CalculatorHero, HeadlineResult, MobileResultBar } from "@/components/CalculatorHero";
 import { RelatedToolsCard } from "@/components/RelatedToolsCard";
+import { FdRatesTable } from "@/components/FdRatesTable";
+import { PartnerOfferSlot } from "@/components/PartnerOfferSlot";
 import { ShareButton } from "@/components/ShareButton";
 import { SaveButton } from "@/components/SaveButton";
 import { recordServerEvent, track } from "@/lib/analytics";
@@ -456,11 +458,24 @@ export default function FixedDepositCalculator({ onCalculate }: Props = {}) {
                   </CardContent>
                 </Card>
 
+                <PartnerOfferSlot slot="fd" />
+
                 <RelatedToolsCard currentHref="/fixed-deposit" />
               </>
             )}
           </div>
         </div>
+
+        <FdRatesTable
+          principal={parsed.principal}
+          onUseRate={(rate, months) => {
+            setRateInput(toInputString(rate));
+            setMonthsInput(String(months));
+            setCyclesInput("1");
+            setBreakEnabled(false);
+            resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+          }}
+        />
       </div>
     </div>
   );

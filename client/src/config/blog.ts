@@ -510,8 +510,8 @@ export const blogArticles: BlogArticle[] = [
         table: {
           headers: ["Nisab Basis", "Weight", "Approx. 2026 Value (RM)"],
           rows: [
-            ["Gold (85 grams)", "85g pure gold", "~RM24,650 – RM26,350"],
-            ["Silver (595 grams)", "595g silver", "~RM2,800 – RM3,200"],
+            ["Gold (85 grams)", "85g pure gold", "~RM40,000 – RM44,000"],
+            ["Silver (595 grams)", "595g silver", "~RM3,200 – RM3,700 (not used by state zakat bodies)"],
           ],
         },
         callout:

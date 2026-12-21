@@ -9,7 +9,10 @@
     "start": "NODE_ENV=production node dist/index.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "build:cf": "VITE_HOSTING=cloudflare VITE_CF_ANALYTICS_TOKEN=d65812fd212641aa9d492def1666eb37 tsx script/build.ts && tsx script/cloudflare-assets.ts",
+    "deploy:cf": "npm run build:cf && wrangler deploy",
+    "db:cf:migrate": "wrangler d1 migrations apply hellokalku --remote"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",
@@ -91,6 +94,7 @@
     "tsx": "^4.19.1",
     "typescript": "^5.6.3",
     "vite": "^5.4.14",
-    "vitest": "^4.1.9"
+    "vitest": "^4.1.9",
+    "wrangler": "^4.176.0"
   }
 }

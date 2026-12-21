@@ -167,12 +167,14 @@ const URL_SCHEMA: UrlSchema<IncomeTaxInputs> = {
   supportingEquipment: numberField("equip"),
   lifeInsurance: numberField("life"),
   educationMedicalInsurance: numberField("edumedins"),
-  epf: numberField("epf"),
+  // keepZero: these default to non-zero, so an explicit 0 must survive in the URL
+  // (otherwise a shared/reloaded link silently reverts to the default claim).
+  epf: numberField("epf", { keepZero: true }),
   socsoEis: numberField("socso"),
   prs: numberField("prs"),
   sspn: numberField("sspn"),
   educationFees: numberField("edu"),
-  lifestyle: numberField("style"),
+  lifestyle: numberField("style", { keepZero: true }),
   sports: numberField("sport"),
   childcare: numberField("care"),
   breastfeeding: numberField("bf"),
@@ -264,6 +266,7 @@ export default function IncomeTaxCalculator({ onCalculate }: Props = {}) {
   const isValid = parsed.annualIncome > 0;
   const hasCalculated = true;
   const result = useMemo(() => calculateIncomeTax(parsed), [parsed]);
+  const lifestyleClaimed = result.reliefLines.find((l) => l.key === "lifestyle")?.claimed ?? 0;
   const showResults = hasCalculated && isValid;
   const firstRun = useRef(true);
   useEffect(() => {
@@ -648,6 +651,25 @@ export default function IncomeTaxCalculator({ onCalculate }: Props = {}) {
                     </Card>
                   ))}
                 </div>
+
+                {lifestyleClaimed > 0 && (
+                  <div
+                    className="flex items-start gap-2 rounded-xl border border-sky-200 bg-sky-50 p-3 text-sm text-sky-900 dark:border-sky-900/50 dark:bg-sky-950/20 dark:text-sky-200"
+                    data-testid="lifestyle-assumption"
+                  >
+                    <Info className="mt-0.5 h-4 w-4 flex-shrink-0" />
+                    <div className="min-w-0 space-y-1.5">
+                      <p>{t("tax.assumption.lifestyle").replace("{amount}", money0(lifestyleClaimed))}</p>
+                      <button
+                        type="button"
+                        onClick={() => setField("lifestyle")("0")}
+                        className="font-medium underline underline-offset-2 hover:no-underline"
+                      >
+                        {t("tax.assumption.lifestyle.remove")}
+                      </button>
+                    </div>
+                  </div>
+                )}
 
                 <Card className="rounded-xl shadow-sm min-w-0">
                   <CardContent className="p-4 sm:p-6 min-w-0">

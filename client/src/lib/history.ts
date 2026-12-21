@@ -67,3 +67,44 @@ export function deleteHistoryEntry(id: string): void {
     // noop
   }
 }
+
+/** Router-relative page for each calculator, used when an entry has no saved URL. */
+export const CALCULATOR_PATHS: Record<HistoryEntry["calculator"], string> = {
+  salary: "/salary",
+  tax: "/income-tax",
+  epf: "/epf-retirement",
+  housing: "/housing-loan",
+  carloan: "/car-loan",
+  fd: "/fixed-deposit",
+  faraid: "/faraid",
+  zakat: "/zakat",
+  normal: "/normal",
+  scientific: "/scientific",
+  bmi: "/bmi",
+  currency: "/currency-converter",
+};
+
+const LOCALE_PREFIX = /^\/(en|ms|id)(?=\/|$)/;
+
+/**
+ * Turn a history entry into a path for the app's wouter <Link>.
+ *
+ * Entries store the *absolute* share URL (`https://host/en/salary?m=6500`),
+ * but the router is mounted with `base="/<locale>"`, so a <Link> must be given
+ * a path relative to that base. Passing the absolute URL through produces
+ * `/en/https://host/en/salary…`, which falls through to the 404 page. This
+ * strips the origin and locale prefix and keeps the query string, so the
+ * calculator reopens with the saved inputs and in the user's current locale.
+ */
+export function historyEntryPath(entry: Pick<HistoryEntry, "calculator" | "url">): string {
+  if (entry.url) {
+    try {
+      const u = new URL(entry.url, "http://placeholder.invalid");
+      const path = u.pathname.replace(LOCALE_PREFIX, "") || "/";
+      return `${path}${u.search}${u.hash}`;
+    } catch {
+      // fall through to the calculator's plain page
+    }
+  }
+  return CALCULATOR_PATHS[entry.calculator] ?? "/";
+}

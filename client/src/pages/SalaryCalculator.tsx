@@ -25,6 +25,7 @@ import {
 import { downloadSalaryPdf } from "@/lib/pdf/salaryPdf";
 import { calculateSalary, FOREIGN_EPF_RATE } from "@/lib/malaysianPayroll";
 import { RatesVerified } from "@/components/RatesVerified";
+import { salaryToTaxParams } from "@/lib/salaryTaxHandoff";
 import { WhatNext } from "@/components/WhatNext";
 
 type ResidentStatus = "resident" | "non-resident";
@@ -560,11 +561,7 @@ export default function SalaryCalculator({ onCalculate }: Props = {}) {
               items={[
                 {
                   target: "income-tax",
-                  href: `/income-tax?${new URLSearchParams({
-                    income: String(Math.round(result.annualGross)),
-                    epf: String(Math.round(Math.min(result.annualEpf, 4000))),
-                    socso: String(Math.round(Math.min(result.annualSocso + result.annualEis, 350))),
-                  }).toString()}`,
+                  href: `/income-tax?${salaryToTaxParams(result, parsedInput.otherRelief).toString()}`,
                   title: t("whatnext.salary.tax.title"),
                   description: t("whatnext.salary.tax.desc"),
                 },

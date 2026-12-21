@@ -25,7 +25,7 @@
     { "source": "/contact", "destination": "/en/contact", "permanent": true }
   ],
   "rewrites": [
-    { "source": "/((?!404$)(?!.*\\.).*)", "destination": "/404" }
+    { "source": "/((?!404$)(?!api/)(?!.*\\.).*)", "destination": "/404" }
   ],
   "headers": [
     {

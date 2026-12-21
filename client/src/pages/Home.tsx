@@ -6,6 +6,7 @@ import { tools } from "@/config/tools";
 import { blogArticles } from "@/config/blog";
 import { useLocale } from "@/hooks/use-locale";
 import { useHistory } from "@/hooks/use-history";
+import { CALCULATOR_PATHS, historyEntryPath } from "@/lib/history";
 import { calculateSalary } from "@/lib/malaysianPayroll";
 import { track } from "@/lib/analytics";
 import type { TranslationKey } from "@/lib/i18n";
@@ -51,19 +52,6 @@ const GUIDE_THUMBNAILS: Record<string, { icon: LucideIcon; gradient: string; ico
 };
 
 const FEATURED_ARTICLES = blogArticles.slice(0, 6);
-
-const CALC_HREF: Record<string, string> = {
-  salary: "/salary",
-  epf: "/epf-retirement",
-  housing: "/housing-loan",
-  tax: "/income-tax",
-  bmi: "/bmi",
-  normal: "/normal",
-  scientific: "/scientific",
-  faraid: "/faraid",
-  zakat: "/zakat",
-  wasiat: "/wasiat",
-};
 
 const money = (n: number) =>
   `RM ${new Intl.NumberFormat("en-MY", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n)}`;
@@ -228,8 +216,8 @@ export default function HomePage() {
             </div>
             <div className="grid gap-3 sm:grid-cols-3">
               {recentEntries.map((entry) => {
-                const href = entry.url || CALC_HREF[entry.calculator] || "/";
-                const tool = tools.find((tt) => tt.href === CALC_HREF[entry.calculator]);
+                const href = historyEntryPath(entry);
+                const tool = tools.find((tt) => tt.href === CALCULATOR_PATHS[entry.calculator]);
                 return (
                   <Link key={entry.id} href={href}>
                     <span className="group flex items-start gap-3 rounded-xl border bg-card p-3 cursor-pointer hover:border-primary/30 hover:shadow-sm transition-all">

@@ -50,7 +50,9 @@ export interface CalculatorContent {
   lastReviewed?: string;
 }
 
-type ContentMap = Partial<Record<RouteSlug, Record<Locale, CalculatorContent>>>;
+// A locale may be missing (the Indonesian ASB page has none): pages without
+// content render the calculator alone, and the SEO gate keeps them noindex.
+type ContentMap = Partial<Record<RouteSlug, Partial<Record<Locale, CalculatorContent>>>>;
 
 export const calculatorContent: ContentMap = {
   ...buildCurrencyContent(),

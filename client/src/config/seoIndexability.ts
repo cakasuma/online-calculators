@@ -21,6 +21,9 @@ export const NOINDEX_REASONS: Partial<Record<RouteSlug, Partial<Record<Locale, s
   wasiat: {
     id: "Covers Malaysian wasiat enactments and trust companies, which don't apply in Indonesia.",
   },
+  asb: {
+    id: "ASB is open only to Malaysian Bumiputera investors, so an Indonesian page has no audience to rank for.",
+  },
   privacy: {
     ms: "The policy text is English only, so this URL duplicates /en/privacy.",
     id: "The policy text is English only, so this URL duplicates /en/privacy.",

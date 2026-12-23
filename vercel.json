@@ -22,7 +22,8 @@
     { "source": "/privacy", "destination": "/en/privacy", "permanent": true },
     { "source": "/terms", "destination": "/en/terms", "permanent": true },
     { "source": "/about", "destination": "/en/about", "permanent": true },
-    { "source": "/contact", "destination": "/en/contact", "permanent": true }
+    { "source": "/contact", "destination": "/en/contact", "permanent": true },
+    { "source": "/:locale(ms|id)/blog/:slug", "destination": "/en/blog/:slug", "permanent": true }
   ],
   "rewrites": [
     { "source": "/((?!404$)(?!api/)(?!.*\\.).*)", "destination": "/404" }

@@ -137,11 +137,8 @@ function buildJsonLd(route: RouteSeoEntry, locale: Locale, content: CalculatorCo
       "@type": "WebSite",
       name: "HelloKalku",
       url: SITE_ORIGIN,
-      potentialAction: {
-        "@type": "SearchAction",
-        target: `${SITE_ORIGIN}/${locale}?q={search_term_string}`,
-        "query-input": "required name=search_term_string",
-      },
+      // No SearchAction: the site has no ?q= search, and Google crawled the
+      // literal template URL (/en?q={search_term_string}) as a page.
     });
   } else {
     blocks.unshift({

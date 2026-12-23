@@ -20,8 +20,16 @@ describe("vercel.json -> Cloudflare _redirects/_headers", () => {
     expect(out).toContain("/ /en 308\n");
     expect(out).toContain("/salary /en/salary 308\n");
     expect(out).not.toContain("www.");
-    const pathRedirects = vercel.redirects.filter((r: { has?: unknown[] }) => !r.has?.length).length;
+    const pathRedirects = vercel.redirects
+      .filter((r: { has?: unknown[] }) => !r.has?.length)
+      .reduce((n: number, r: { source: string }) => n + vercelPatternToCloudflare(r.source).length, 0);
     expect(out.trim().split("\n")).toHaveLength(pathRedirects);
+  });
+
+  it("sends Malay and Indonesian guide URLs to the English article", () => {
+    const out = buildRedirects(vercel);
+    expect(out).toContain("/ms/blog/:slug /en/blog/:slug 308\n");
+    expect(out).toContain("/id/blog/:slug /en/blog/:slug 308\n");
   });
 
   it("carries the noindex and embed headers", () => {

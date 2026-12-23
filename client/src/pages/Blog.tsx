@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link } from "wouter";
+import { BlogArticleLink } from "@/components/BlogArticleLink";
 import { blogArticles } from "@/config/blog";
 import { Search } from "lucide-react";
 
@@ -73,7 +73,7 @@ export default function Blog() {
           <ul className="max-w-[760px] divide-y">
             {filtered.map((article) => (
               <li key={article.slug}>
-                <Link href={`/blog/${article.slug}`} className="group block py-5 first:pt-0">
+                <BlogArticleLink slug={article.slug} className="group block py-5 first:pt-0">
                   <span className="block text-sm text-muted-foreground">
                     {article.categoryLabel} · {article.readingTime} min read · <time dateTime={article.publishedDate}>{fmtDate(article.publishedDate)}</time>
                   </span>
@@ -83,7 +83,7 @@ export default function Blog() {
                   <span className="block mt-1.5 text-base text-muted-foreground leading-relaxed line-clamp-2">
                     {article.description}
                   </span>
-                </Link>
+                </BlogArticleLink>
               </li>
             ))}
           </ul>

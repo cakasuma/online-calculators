@@ -4,6 +4,7 @@ import { useLocale } from "@/hooks/use-locale";
 import { CalculatorHero } from "@/components/CalculatorHero";
 import { recordServerEvent, track } from "@/lib/analytics";
 import type { TranslationKey } from "@/lib/i18n";
+import { openBracket, operandFor } from "@/lib/sciExpression";
 
 interface Props {
   onCalculate: (expression: string, result: string) => void;
@@ -66,6 +67,8 @@ export default function ScientificCalculator({ onCalculate }: Props) {
   const [expression, setExpression] = useState("");
   const [mode, setMode] = useState<Mode>("deg");
   const [justEvaluated, setJustEvaluated] = useState(false);
+  // True while the display's "0" is only a placeholder, not a number the user typed.
+  const [placeholder, setPlaceholder] = useState(true);
 
   function toRad(deg: number) {
     return (deg * Math.PI) / 180;
@@ -121,40 +124,49 @@ export default function ScientificCalculator({ onCalculate }: Props) {
       switch (fn) {
         case "x²":
           setDisplay((d) => String(parseFloat(d) ** 2));
+          setPlaceholder(false);
           setJustEvaluated(true);
           break;
         case "1/x":
           setDisplay((d) => String(1 / parseFloat(d)));
+          setPlaceholder(false);
           setJustEvaluated(true);
           break;
         case "xʸ":
-          setExpression(expression + display + "**");
+          setExpression(expression + operandFor(expression, display, placeholder) + "**");
           setDisplay("0");
+          setPlaceholder(true);
           setJustEvaluated(false);
           break;
         case "π":
           setDisplay(String(Math.PI));
+          setPlaceholder(false);
           setJustEvaluated(true);
           break;
         case "e":
           setDisplay(String(Math.E));
+          setPlaceholder(false);
           setJustEvaluated(true);
           break;
         case "(":
-          setExpression((ex) => ex + display + "(");
+          setExpression((ex) => openBracket(ex, display, placeholder));
           setDisplay("0");
+          setPlaceholder(true);
           break;
         case ")":
-          setExpression((ex) => ex + display + ")");
+          setExpression((ex) => ex + operandFor(ex, display, placeholder) + ")");
           setDisplay("0");
+          setPlaceholder(true);
           break;
         case "n!":
           setDisplay((d) => String(factorial(parseFloat(d))));
+          setPlaceholder(false);
           setJustEvaluated(true);
           break;
         case "|": {
           const abs = Math.abs(parseFloat(display));
           setDisplay(String(abs));
+          setPlaceholder(false);
           setJustEvaluated(true);
           break;
         }
@@ -165,7 +177,7 @@ export default function ScientificCalculator({ onCalculate }: Props) {
           break;
       }
     },
-    [display, expression]
+    [display, expression, placeholder]
   );
 
   const handleKey = useCallback(
@@ -173,6 +185,7 @@ export default function ScientificCalculator({ onCalculate }: Props) {
       if (key === "C") {
         setDisplay("0");
         setExpression("");
+        setPlaceholder(true);
         setJustEvaluated(false);
         return;
       }
@@ -180,6 +193,7 @@ export default function ScientificCalculator({ onCalculate }: Props) {
         if (justEvaluated) {
           setDisplay("0");
           setExpression("");
+          setPlaceholder(true);
           setJustEvaluated(false);
         } else {
           setDisplay((d) => (d.length > 1 ? d.slice(0, -1) : "0"));
@@ -187,13 +201,14 @@ export default function ScientificCalculator({ onCalculate }: Props) {
         return;
       }
       if (key === "=") {
-        const expr = expression + display;
+        const expr = expression + operandFor(expression, display, placeholder);
         const result = evaluate(expr);
         onCalculate(expr, result);
         track("calculator_complete", { calculator: "scientific", expression: expr, result, mode });
         recordServerEvent({ calculator: "scientific", event: "calculator_complete", payload: { expression: expr, result, mode } });
         setExpression("");
         setDisplay(result);
+        setPlaceholder(false);
         setJustEvaluated(true);
         return;
       }
@@ -212,11 +227,13 @@ export default function ScientificCalculator({ onCalculate }: Props) {
           setDisplay("0");
           setJustEvaluated(false);
         } else {
-          setExpression(expression + display + key);
+          setExpression(expression + operandFor(expression, display, placeholder) + key);
           setDisplay("0");
         }
+        setPlaceholder(true);
         return;
       }
+      setPlaceholder(false);
       if (justEvaluated) {
         setDisplay(key === "." ? "0." : key);
         setExpression("");
@@ -229,7 +246,7 @@ export default function ScientificCalculator({ onCalculate }: Props) {
       }
       setDisplay((d) => (d === "0" ? key : d + key));
     },
-    [display, expression, justEvaluated, onCalculate, mode]
+    [display, expression, justEvaluated, onCalculate, mode, placeholder]
   );
 
   useEffect(() => {

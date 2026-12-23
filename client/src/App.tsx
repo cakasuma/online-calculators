@@ -186,10 +186,16 @@ function Layout() {
 
     const canonical = canonicalUrl(locale, route.path);
     setLinkTag("canonical", canonical);
-    for (const alt of SUPPORTED_LOCALES) {
-      setLinkTag("alternate", canonicalUrl(alt, route.path), alt);
+    // Match the prerendered HTML and the sitemap: only indexable locales are
+    // listed as alternates, so hreflang never points at a noindex page.
+    document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
+    const indexableLocales = SUPPORTED_LOCALES.filter((alt) => isRouteIndexable(route, alt));
+    for (const alt of indexableLocales) {
+      setLinkTag("alternate", canonicalUrl(alt, route.path), alt === "ms" ? "ms-MY" : alt === "id" ? "id-ID" : "en");
     }
-    setLinkTag("alternate", canonicalUrl("en", route.path), "x-default");
+    if (indexableLocales.includes("en")) {
+      setLinkTag("alternate", canonicalUrl("en", route.path), "x-default");
+    }
 
     setMetaTag("property", "og:title", copy.title);
     setMetaTag("property", "og:description", copy.description);

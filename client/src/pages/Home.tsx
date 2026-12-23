@@ -5,6 +5,7 @@ import { RatesVerified } from "@/components/RatesVerified";
 import { tools } from "@/config/tools";
 import { blogArticles } from "@/config/blog";
 import { useLocale } from "@/hooks/use-locale";
+import { BlogArticleLink } from "@/components/BlogArticleLink";
 import { useHistory } from "@/hooks/use-history";
 import { CALCULATOR_PATHS, historyEntryPath } from "@/lib/history";
 import { calculateSalary } from "@/lib/malaysianPayroll";
@@ -299,7 +300,7 @@ export default function HomePage() {
             const thumb = GUIDE_THUMBNAILS[article.categoryLabel];
             const ThumbIcon = thumb?.icon ?? BookOpen;
             return (
-              <Link key={article.slug} href={`/blog/${article.slug}`}>
+              <BlogArticleLink key={article.slug} slug={article.slug}>
                 <article className="hk-card group flex flex-col rounded-[14px] border border-border bg-card hover:border-primary/40 cursor-pointer h-full overflow-hidden">
                   <div className={`relative flex items-center justify-center h-[148px] bg-gradient-to-br ${thumb?.gradient ?? "from-muted/60 to-transparent"} overflow-hidden`}>
                     <ThumbIcon className={`absolute w-28 h-28 ${thumb?.iconColor ?? "text-muted-foreground"} ${thumb?.pattern ?? "opacity-[0.07]"} -rotate-6 translate-x-8`} aria-hidden="true" />
@@ -325,7 +326,7 @@ export default function HomePage() {
                     </p>
                   </div>
                 </article>
-              </Link>
+              </BlogArticleLink>
             );
           })}
         </div>

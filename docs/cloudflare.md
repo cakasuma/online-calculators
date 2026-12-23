@@ -9,6 +9,11 @@ HelloKalku runs as one Cloudflare Worker named `hellokalku`:
 - **Storage** is a D1 (SQLite) database `hellokalku`
   (id `34737026-e5f9-4b15-ba77-3f7040db4f48`) with the `leads` and
   `calculation_events` tables from `worker/migrations/`.
+- **PR previews** (Workers Builds runs `npx wrangler preview` on each branch)
+  use a separate D1 database `hellokalku-preview`
+  (id `bac363a7-207e-4ce6-8ef4-dc9d150e03d0`), set in the `previews` block of
+  `wrangler.jsonc`, so test sign-ups on a preview never reach the live data.
+  After adding a migration, apply it to both databases.
 - **Analytics** is Cloudflare Web Analytics (cookie-free beacon), injected by
   `<SiteAnalytics />` when the build has `VITE_HOSTING=cloudflare`.
 

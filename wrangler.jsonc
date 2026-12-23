@@ -29,5 +29,17 @@
       "migrations_dir": "./worker/migrations"
     }
   ],
+  // PR previews (`npx wrangler preview`, run by Workers Builds on each branch)
+  // use their own D1 database, so test sign-ups never reach the live one.
+  "previews": {
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "hellokalku-preview",
+        "database_id": "bac363a7-207e-4ce6-8ef4-dc9d150e03d0",
+        "migrations_dir": "./worker/migrations"
+      }
+    ]
+  },
   "observability": { "enabled": true }
 }

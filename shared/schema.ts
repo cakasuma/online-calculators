@@ -28,6 +28,7 @@ export const CALCULATOR_KEYS = [
   "bmi",
   "carloan",
   "fd",
+  "asb",
   "currency",
 ] as const;
 

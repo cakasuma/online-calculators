@@ -17,6 +17,7 @@ export type RouteSlug =
   | "tax"
   | "carloan"
   | "fd"
+  | "asb"
   | "bmi"
   | "currency"
   /** Per-pair currency converter pages, e.g. "fx-usd-myr". */
@@ -274,6 +275,39 @@ export const routes: RouteSeoEntry[] = [
           "Hitung bunga dan nilai jatuh tempo deposito Malaysia, dan lihat berapa lebih yang Anda peroleh jika diperpanjang otomatis dan majemuk. Bunga deposito bebas pajak untuk individu.",
         heading: "Kalkulator deposito Malaysia",
         tagline: "Bunga FD, nilai jatuh tempo, dan bunga majemuk perpanjangan otomatis.",
+      },
+    },
+  },
+  {
+    slug: "asb",
+    path: "/asb-dividend",
+    prerender: true,
+    sitemap: { priority: 0.85, changefreq: "monthly" },
+    copy: {
+      en: {
+        title: "ASB Dividend Calculator 2026 (6.00 sen per unit) | HelloKalku",
+        description:
+          "Work out your ASB dividend for 2026 at 6.00 sen per unit, paid on your average minimum monthly balance and credited on 1 January 2027. Includes Class B zakat and monthly top-ups.",
+        keywords:
+          "asb dividend calculator, asb dividend 2026, asb 6 sen, amanah saham bumiputera dividend, asb calculator malaysia, dividen asb 2026",
+        heading: "ASB dividend calculator 2026",
+        tagline: "Your 2026 distribution at 6.00 sen per unit, on your average minimum monthly balance.",
+      },
+      ms: {
+        title: "Kalkulator Dividen ASB 2026 (6.00 Sen Seunit) | HelloKalku",
+        description:
+          "Kira dividen ASB 2026 anda pada 6.00 sen seunit, berdasarkan purata baki minimum bulanan dan dikreditkan pada 1 Januari 2027. Termasuk zakat Kelas B dan simpanan bulanan.",
+        keywords:
+          "kalkulator dividen asb, dividen asb 2026, kira dividen asb, asb 6 sen, agihan pendapatan asb, baki minimum bulanan asb",
+        heading: "Kalkulator dividen ASB 2026",
+        tagline: "Agihan 2026 anda pada 6.00 sen seunit, atas purata baki minimum bulanan.",
+      },
+      id: {
+        title: "Kalkulator Dividen ASB 2026 (6,00 Sen per Unit) | HelloKalku",
+        description:
+          "Hitung dividen ASB Malaysia tahun 2026 sebesar 6,00 sen per unit, dari rata-rata saldo minimum bulanan, dikreditkan 1 Januari 2027.",
+        heading: "Kalkulator dividen ASB 2026",
+        tagline: "Distribusi 2026 sebesar 6,00 sen per unit dari rata-rata saldo minimum bulanan.",
       },
     },
   },

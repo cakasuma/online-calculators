@@ -67,3 +67,28 @@ describe("Malay copy", () => {
     for (const key of keys) expect(t(key, "ms")).not.toMatch(indonesianOnly);
   });
 });
+
+describe("Malay faraid and wasiat copy", () => {
+  const indonesianOnly = /\b(bahwa|karena|Tanggal|pengacara|perencana|bersertifikat|Daftar Periksa|Persentase|KTP|Lanjutkan|kakek|berbeda|sepadan|Kolom|angka)\b/;
+  const keys: TranslationKey[] = [
+    "faraid.faq.title",
+    "faraid.faq.awl.a",
+    "faraid.faq.hajb.a",
+    "faraid.undistributedNote",
+    "faraid.shareResults",
+    "tooltip.fullBrothers",
+    "tooltip.paternalBrothers",
+    "validation.required",
+    "validation.positiveNumber",
+    "wasiat.disclaimer",
+    "wasiat.step3.title",
+    "wasiat.form.ic",
+    "wasiat.form.date",
+    "wasiat.form.bequests.type.percentage",
+    "wasiat.lawyer.solicitor",
+    "wasiat.next",
+  ];
+  it("reads as Malay rather than Indonesian", () => {
+    for (const key of keys) expect(t(key, "ms")).not.toMatch(indonesianOnly);
+  });
+});

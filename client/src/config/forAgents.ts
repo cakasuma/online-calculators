@@ -102,7 +102,7 @@ const en: ForAgentsCopy = {
     {
       question: "How do I pay for the partner plan?",
       answer:
-        "Send the form below. We reply on WhatsApp or email with the details and set up your name and WhatsApp button once you've paid. There is no contract.",
+        "Send the form above. We reply on WhatsApp or email with the details and set up your name and WhatsApp button once you've paid. There is no contract.",
     },
   ],
   demoHeading: "Try it: this is what your visitors see",
@@ -200,7 +200,7 @@ const ms: ForAgentsCopy = {
     {
       question: "Bagaimana saya bayar pelan rakan kongsi?",
       answer:
-        "Hantar borang di bawah. Kami balas melalui WhatsApp atau e-mel dengan butiran dan pasangkan nama serta butang WhatsApp anda selepas bayaran. Tiada kontrak.",
+        "Hantar borang di atas. Kami balas melalui WhatsApp atau e-mel dengan butiran dan pasangkan nama serta butang WhatsApp anda selepas bayaran. Tiada kontrak.",
     },
   ],
   demoHeading: "Cuba sendiri: inilah yang pelawat anda nampak",

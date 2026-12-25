@@ -13,7 +13,10 @@
  *    that unsubscribed (both kept in D1, see migrations/0002_email.sql);
  *  - at most 3 welcomes per IP per hour (per isolate, best effort) on top of
  *    the 20/min request limit in apiCore;
- *  - a rolling 24-hour cap per kind, under Resend's free 100/day.
+ *  - rolling 24-hour caps (see DAILY_CAP), under Resend's free 100/day.
+ * Each send first reserves its email_log row in one atomic INSERT ... SELECT,
+ * so overlapping sign-ups can't both pass the checks; a failed send removes
+ * its reservation.
  *
  * Secrets (set with `wrangler secret put`, never in code or wrangler.jsonc):
  *   RESEND_API_KEY      sending-only key limited to mail.hellokalku.com
@@ -53,7 +56,11 @@ const RESEND_URL = "https://api.resend.com/emails";
 
 export const WELCOME_REPEAT_MS = 30 * 24 * 60 * 60 * 1000;
 export const DAY_MS = 24 * 60 * 60 * 1000;
-export const DAILY_CAP: Record<"welcome" | "notify", number> = { welcome: 80, notify: 40 };
+/**
+ * Rolling 24-hour caps. Together they stay under Resend's free 100/day, and
+ * welcomes can never use up the room owner alerts need.
+ */
+export const DAILY_CAP: Record<"welcome" | "notify" | "total", number> = { welcome: 70, notify: 30, total: 90 };
 const IP_WINDOW_MS = 60 * 60 * 1000;
 const IP_MAX_WELCOMES = 3;
 
@@ -375,11 +382,7 @@ async function countSince(db: D1DatabaseLike, sql: string, ...values: unknown[])
   return Number(row?.n ?? 0);
 }
 
-async function sendViaResend(
-  env: EmailEnv,
-  payload: Record<string, unknown>,
-  idempotencyKey: string,
-): Promise<{ ok: true; id?: string } | { ok: false; status: number }> {
+async function sendViaResend(env: EmailEnv, payload: Record<string, unknown>, idempotencyKey: string): Promise<SendResult> {
   const res = await fetch(RESEND_URL, {
     method: "POST",
     headers: {
@@ -394,11 +397,50 @@ async function sendViaResend(
   return { ok: true, id: body.id };
 }
 
-async function logSend(db: D1DatabaseLike, email: string, kind: string, leadId: number, resendId?: string) {
-  await db
-    .prepare("INSERT INTO email_log (email, kind, lead_id, resend_id, created_at) VALUES (?, ?, ?, ?, ?)")
-    .bind(email, kind, leadId, resendId ?? null, Date.now())
-    .first();
+/**
+ * Atomically reserves an email_log row for a send, only if the caps (and, for
+ * a welcome, the one-per-address rule) still allow it. Returns the row id, or
+ * null when the send must not happen.
+ */
+async function reserveSend(db: D1DatabaseLike, email: string, kind: "welcome" | "notify", leadId: number, now: number): Promise<number | null> {
+  const dayAgo = now - DAY_MS;
+  const onePerAddress = kind === "welcome" ? "AND NOT EXISTS (SELECT 1 FROM email_log WHERE email = ? AND kind = 'welcome' AND created_at >= ?)" : "";
+  const values: unknown[] = [email, kind, leadId, now, dayAgo, DAILY_CAP.total, kind, dayAgo, DAILY_CAP[kind]];
+  if (kind === "welcome") values.push(email, now - WELCOME_REPEAT_MS);
+  const row = await db
+    .prepare(
+      `INSERT INTO email_log (email, kind, lead_id, created_at)
+       SELECT ?, ?, ?, ?
+       WHERE (SELECT count(*) FROM email_log WHERE created_at >= ?) < ?
+         AND (SELECT count(*) FROM email_log WHERE kind = ? AND created_at >= ?) < ?
+         ${onePerAddress}
+       RETURNING id`,
+    )
+    .bind(...values)
+    .first<{ id: number }>();
+  return row ? Number(row.id) : null;
+}
+
+type SendResult = { ok: true; id?: string } | { ok: false; status: number };
+
+/**
+ * Reserves, sends, then keeps the reservation (with Resend's id) on success
+ * or removes it if the send failed or threw. Returns null when the
+ * reservation was refused.
+ */
+async function sendReserved(db: D1DatabaseLike, reserve: () => Promise<number | null>, send: () => Promise<SendResult>): Promise<SendResult | null> {
+  const id = await reserve();
+  if (id === null) return null;
+  let sent: SendResult;
+  try {
+    sent = await send();
+  } catch (err) {
+    await db.prepare("DELETE FROM email_log WHERE id = ?").bind(id).first();
+    throw err;
+  }
+  if (sent.ok) await db.prepare("UPDATE email_log SET resend_id = ? WHERE id = ?").bind(sent.id ?? null, id).first();
+  else await db.prepare("DELETE FROM email_log WHERE id = ?").bind(id).first();
+  return sent;
 }
 
 export type SendOutcome = { welcome: string; notify: string };
@@ -422,30 +464,32 @@ export async function sendSignupEmails(lead: SignupLead, env: EmailEnv, db: D1Da
     if (unsubscribed) out.welcome = "unsubscribed";
     else if ((await countSince(db, "SELECT count(*) AS n FROM email_log WHERE email = ? AND kind = 'welcome' AND created_at >= ?", email, now - WELCOME_REPEAT_MS)) > 0)
       out.welcome = "already-welcomed";
-    else if ((await countSince(db, "SELECT count(*) AS n FROM email_log WHERE kind = 'welcome' AND created_at >= ?", now - DAY_MS)) >= DAILY_CAP.welcome)
-      out.welcome = "daily-cap";
     else if (!ipAllowsWelcome(ip, now)) out.welcome = "ip-limit";
     else {
       const lang = langOf(lead.locale);
       const unsub = await unsubscribeUrl(email, lang, env);
       const msg = buildWelcome(lead, unsub);
-      const sent = await sendViaResend(
-        env,
-        {
-          from,
-          to: [email],
-          subject: msg.subject,
-          text: msg.text,
-          html: msg.html,
-          headers: { "List-Unsubscribe": `<${unsub}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
-          tags: [{ name: "kind", value: "welcome" }],
-        },
-        `welcome-${lead.id}`,
+      const sent = await sendReserved(
+        db,
+        () => reserveSend(db, email, "welcome", lead.id, now),
+        () =>
+          sendViaResend(
+            env,
+            {
+              from,
+              to: [email],
+              subject: msg.subject,
+              text: msg.text,
+              html: msg.html,
+              headers: { "List-Unsubscribe": `<${unsub}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
+              tags: [{ name: "kind", value: "welcome" }],
+            },
+            `welcome-${lead.id}`,
+          ),
       );
-      if (sent.ok) {
-        await logSend(db, email, "welcome", lead.id, sent.id);
-        out.welcome = "sent";
-      } else {
+      if (sent === null) out.welcome = "limit";
+      else if (sent.ok) out.welcome = "sent";
+      else {
         console.error(`[email] welcome send failed with HTTP ${sent.status}`);
         out.welcome = `error-${sent.status}`;
       }
@@ -457,22 +501,20 @@ export async function sendSignupEmails(lead: SignupLead, env: EmailEnv, db: D1Da
 
   if (NOTIFY_INTENTS.has(lead.intent) && env.LEAD_NOTIFY_EMAIL) {
     try {
-      if ((await countSince(db, "SELECT count(*) AS n FROM email_log WHERE kind = 'notify' AND created_at >= ?", now - DAY_MS)) >= DAILY_CAP.notify) {
-        out.notify = "daily-cap";
-      } else {
-        const msg = buildNotify(lead);
-        const sent = await sendViaResend(
+      const to = env.LEAD_NOTIFY_EMAIL;
+      const msg = buildNotify(lead);
+      const sent = await sendReserved(db, () => reserveSend(db, normalizeEmail(to), "notify", lead.id, now), () =>
+        sendViaResend(
           env,
-          { from, to: [env.LEAD_NOTIFY_EMAIL], reply_to: email, subject: msg.subject, text: msg.text, tags: [{ name: "kind", value: "notify" }] },
+          { from, to: [to], reply_to: email, subject: msg.subject, text: msg.text, tags: [{ name: "kind", value: "notify" }] },
           `notify-${lead.id}`,
-        );
-        if (sent.ok) {
-          await logSend(db, env.LEAD_NOTIFY_EMAIL, "notify", lead.id, sent.id);
-          out.notify = "sent";
-        } else {
-          console.error(`[email] lead alert failed with HTTP ${sent.status}`);
-          out.notify = `error-${sent.status}`;
-        }
+        ),
+      );
+      if (sent === null) out.notify = "daily-cap";
+      else if (sent.ok) out.notify = "sent";
+      else {
+        console.error(`[email] lead alert failed with HTTP ${sent.status}`);
+        out.notify = `error-${sent.status}`;
       }
     } catch (err) {
       console.error("[email] lead alert failed", err);

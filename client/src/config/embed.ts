@@ -57,6 +57,15 @@ export interface EmbedPartner {
  */
 export const EMBED_PARTNERS: Record<string, EmbedPartner> = {};
 
+/**
+ * Shown on /for-agents so agents can see the partner version. It has no
+ * number on purpose: the button is drawn but goes nowhere.
+ */
+export const DEMO_PARTNER: Record<EmbedLocale, EmbedPartner> = {
+  en: { name: "Sample Agent" },
+  ms: { name: "Ejen Contoh" },
+};
+
 /** A ref code is 2–40 letters, digits or dashes; anything else is dropped. */
 export function sanitizeRef(raw: unknown): string | undefined {
   if (typeof raw !== "string") return undefined;

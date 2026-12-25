@@ -14,6 +14,7 @@ export interface ForAgentsCopy {
   steps: string[];
   faq: { question: string; answer: string }[];
   demoHeading: string;
+  demoNote: string;
   snippetHeading: string;
   snippetHelp: string;
   copy: string;
@@ -105,6 +106,7 @@ const en: ForAgentsCopy = {
     },
   ],
   demoHeading: "Try it: this is what your visitors see",
+  demoNote: "Shown with the partner plan: your name and a WhatsApp button. The free version has neither.",
   snippetHeading: "Free embed code",
   snippetHelp: "Pick a calculator and a language, then copy the code.",
   copy: "Copy code",
@@ -202,6 +204,7 @@ const ms: ForAgentsCopy = {
     },
   ],
   demoHeading: "Cuba sendiri: inilah yang pelawat anda nampak",
+  demoNote: "Dipaparkan dengan pelan rakan kongsi: nama anda dan butang WhatsApp. Versi percuma tiada kedua-duanya.",
   snippetHeading: "Kod embed percuma",
   snippetHelp: "Pilih kalkulator dan bahasa, kemudian salin kod.",
   copy: "Salin kod",

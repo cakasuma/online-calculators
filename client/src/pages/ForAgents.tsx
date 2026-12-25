@@ -112,11 +112,12 @@ export default function ForAgents() {
         </div>
         <div className="space-y-3 md:sticky md:top-20">
           <p className="text-sm font-semibold">{copy.demoHeading}</p>
+          <p className="text-xs text-muted-foreground">{copy.demoNote}</p>
           <WidgetPicker value={demoWidget} onChange={setDemoWidget} lang={lang} />
           {/* Same-origin on purpose, so previews show this branch's embed. */}
           <iframe
             key={`${demoWidget}-${lang}`}
-            src={`/embed/${demoWidget}?lang=${lang}`}
+            src={`/embed/${demoWidget}?lang=${lang}&demo=partner`}
             title={EMBED_WIDGETS[demoWidget].title[lang]}
             className="w-full border-0 rounded-xl"
             style={{ height: demoWidget === "home-loan" ? 640 : 520 }}

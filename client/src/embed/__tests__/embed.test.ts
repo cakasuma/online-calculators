@@ -109,3 +109,12 @@ describe("ASB embed", () => {
     expect(r.endBalance).toBe(16_000);
   });
 });
+
+describe("embed location", () => {
+  it("reads the widget, ref, language and demo flag", async () => {
+    const { parseEmbedLocation } = await import("../EmbedApp");
+    expect(parseEmbedLocation("/embed/home-loan", "?ref=Aina&lang=en")).toEqual({ widget: "home-loan", ref: "aina", lang: "en", demo: false });
+    expect(parseEmbedLocation("/embed/asb/", "?demo=partner")).toEqual({ widget: "asb", ref: undefined, lang: "ms", demo: true });
+    expect(parseEmbedLocation("/embed/salary", "")).toMatchObject({ widget: undefined });
+  });
+});

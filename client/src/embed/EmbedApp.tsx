@@ -12,6 +12,7 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { recordServerEvent } from "@/lib/analytics";
 import {
+  DEMO_PARTNER,
   EMBED_WIDGETS,
   embedLocale,
   isEmbedWidget,
@@ -129,7 +130,18 @@ function Row({ label, value, note }: { label: string; value: string; note?: stri
   );
 }
 
-function WhatsappButton({ partner, text, copy, onClick }: { partner?: EmbedPartner; text: string; copy: Copy; onClick: () => void }) {
+const whatsappClass = "flex items-center justify-center gap-2 w-full rounded-md bg-[#25D366] text-white text-sm font-semibold h-10";
+
+function WhatsappButton({ partner, text, copy, onClick, demo }: { partner?: EmbedPartner; text: string; copy: Copy; onClick: () => void; demo?: boolean }) {
+  if (demo && partner) {
+    // The /for-agents preview: show the partner button without a real number behind it.
+    return (
+      <span role="img" aria-label={copy.whatsapp(partner.name)} className={`${whatsappClass} cursor-default`}>
+        <MessageCircle className="w-4 h-4" />
+        {copy.whatsapp(partner.name)}
+      </span>
+    );
+  }
   if (!partner?.whatsapp) return null;
   const href = whatsappUrl(partner.whatsapp, text);
   if (!href) return null;
@@ -139,7 +151,7 @@ function WhatsappButton({ partner, text, copy, onClick }: { partner?: EmbedPartn
       target="_blank"
       rel="noopener noreferrer"
       onClick={onClick}
-      className="flex items-center justify-center gap-2 w-full rounded-md bg-[#25D366] text-white text-sm font-semibold h-10 hover:opacity-90"
+      className={`${whatsappClass} hover:opacity-90`}
     >
       <MessageCircle className="w-4 h-4" />
       {copy.whatsapp(partner.name)}
@@ -147,7 +159,7 @@ function WhatsappButton({ partner, text, copy, onClick }: { partner?: EmbedPartn
   );
 }
 
-function HomeLoanWidget({ copy, lang, partner, onUse, onWhatsapp }: WidgetProps) {
+function HomeLoanWidget({ copy, lang, partner, demo, onUse, onWhatsapp }: WidgetProps) {
   const [input, setInput] = useState<HomeLoanEmbedInput>(HOME_LOAN_EMBED_DEFAULTS);
   const result = useMemo(() => homeLoanEmbed(input), [input]);
   const set = (patch: Partial<HomeLoanEmbedInput>) => {
@@ -176,12 +188,12 @@ function HomeLoanWidget({ copy, lang, partner, onUse, onWhatsapp }: WidgetProps)
         <Row label={copy.upfront} value={formatRM(result.upfrontCash)} note={result.firstHomeExempt ? `${copy.upfrontNote} ${copy.exempt}` : copy.upfrontNote} />
         <Row label={copy.income} value={formatRM(result.incomeNeeded)} note={copy.incomeNote} />
       </div>
-      <WhatsappButton partner={partner} text={homeLoanWhatsappText(input, result, lang)} copy={copy} onClick={onWhatsapp} />
+      <WhatsappButton partner={partner} demo={demo} text={homeLoanWhatsappText(input, result, lang)} copy={copy} onClick={onWhatsapp} />
     </>
   );
 }
 
-function AsbWidget({ copy, lang, partner, onUse, onWhatsapp }: WidgetProps) {
+function AsbWidget({ copy, lang, partner, demo, onUse, onWhatsapp }: WidgetProps) {
   const [input, setInput] = useState<AsbEmbedInput>(ASB_EMBED_DEFAULTS);
   const result = useMemo(() => asbEmbed(input), [input]);
   const set = (patch: Partial<AsbEmbedInput>) => {
@@ -205,7 +217,7 @@ function AsbWidget({ copy, lang, partner, onUse, onWhatsapp }: WidgetProps) {
         <Row label={copy.endBalance} value={formatRM(result.endBalance)} />
       </div>
       <p className="text-[11px] text-muted-foreground leading-snug">{copy.asbNote}</p>
-      <WhatsappButton partner={partner} text={asbWhatsappText(input, result, lang)} copy={copy} onClick={onWhatsapp} />
+      <WhatsappButton partner={partner} demo={demo} text={asbWhatsappText(input, result, lang)} copy={copy} onClick={onWhatsapp} />
     </>
   );
 }
@@ -214,6 +226,7 @@ interface WidgetProps {
   copy: Copy;
   lang: EmbedLocale;
   partner?: EmbedPartner;
+  demo?: boolean;
   onUse: () => void;
   onWhatsapp: () => void;
 }
@@ -228,20 +241,21 @@ function hostPage(): string {
   }
 }
 
-export function parseEmbedLocation(pathname: string, search: string): { widget?: EmbedWidget; ref?: string; lang: EmbedLocale } {
+export function parseEmbedLocation(pathname: string, search: string): { widget?: EmbedWidget; ref?: string; lang: EmbedLocale; demo: boolean } {
   const slug = pathname.replace(/^\/embed\/?/, "").replace(/\/+$/, "");
   const params = new URLSearchParams(search);
   return {
     widget: isEmbedWidget(slug) ? slug : undefined,
     ref: sanitizeRef(params.get("ref")),
     lang: embedLocale(params.get("lang")),
+    demo: params.get("demo") === "partner",
   };
 }
 
 export default function EmbedApp() {
-  const { widget, ref, lang } = useMemo(() => parseEmbedLocation(window.location.pathname, window.location.search), []);
+  const { widget, ref, lang, demo } = useMemo(() => parseEmbedLocation(window.location.pathname, window.location.search), []);
   const copy = COPY[lang];
-  const partner = partnerFor(ref);
+  const partner = demo ? DEMO_PARTNER[lang] : partnerFor(ref);
   const rootRef = useRef<HTMLDivElement>(null);
   const usedRef = useRef(false);
   const host = useMemo(hostPage, []);
@@ -252,9 +266,9 @@ export default function EmbedApp() {
   }, [lang, widget]);
 
   useEffect(() => {
-    if (!widget) return;
+    if (!widget || demo) return;
     recordServerEvent({ calculator: EMBED_WIDGETS[widget].calculator, event: "embed_view", payload: { widget, ref: ref ?? null, host } });
-  }, [widget, ref, host]);
+  }, [widget, ref, host, demo]);
 
   // Tell embed.js how tall the calculator is, so the frame never scrolls.
   useEffect(() => {
@@ -273,12 +287,12 @@ export default function EmbedApp() {
 
   const calculator = EMBED_WIDGETS[widget].calculator;
   const onUse = () => {
-    if (usedRef.current) return;
+    if (demo || usedRef.current) return;
     usedRef.current = true;
     recordServerEvent({ calculator, event: "embed_use", payload: { widget, ref: ref ?? null, host } });
   };
   const onWhatsapp = () => recordServerEvent({ calculator, event: "embed_whatsapp", payload: { widget, ref: ref ?? null, host } });
-  const props: WidgetProps = { copy, lang, partner, onUse, onWhatsapp };
+  const props: WidgetProps = { copy, lang, partner, demo, onUse, onWhatsapp };
 
   return (
     <div ref={rootRef} className="bg-background text-foreground">

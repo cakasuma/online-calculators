@@ -104,6 +104,27 @@ describe("welcome email", () => {
     expect(sent).toHaveLength(0);
   });
 
+  it("sends one welcome when two sign-ups for the same address overlap", async () => {
+    await Promise.all([signup(lead, "1.1.1.1"), signup({ ...lead, email: "reader@example.com" }, "2.2.2.2")]);
+    expect(sent.filter((s) => s.body.to[0] === "reader@example.com")).toHaveLength(1);
+    expect(await env.DB.prepare("SELECT count(*) AS n FROM email_log WHERE kind = 'welcome'").first()).toEqual({ n: 1 });
+  });
+
+  it("stops at the combined daily cap so alerts and welcomes stay under 100", async () => {
+    const now = Date.now();
+    for (let i = 0; i < DAILY_CAP.total; i++) env.DB.exec(`INSERT INTO email_log (email, kind, created_at) VALUES ('o@e.com', 'notify', ${now})`);
+    await signup(lead);
+    expect(sent).toHaveLength(0);
+    expect(DAILY_CAP.total).toBeLessThan(100);
+    expect(DAILY_CAP.welcome).toBeLessThan(DAILY_CAP.total);
+  });
+
+  it("frees the reservation when the send throws, so a retry can welcome them", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => { throw new Error("network down"); }));
+    expect((await signup(lead)).status).toBe(201);
+    expect(await env.DB.prepare("SELECT count(*) AS n FROM email_log").first()).toEqual({ n: 0 });
+  });
+
   it("keeps the sign-up when Resend fails, and logs nothing", async () => {
     resendStatus = 500;
     expect((await signup(lead)).status).toBe(201);

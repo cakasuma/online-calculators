@@ -189,7 +189,8 @@ interface Props {
 }
 
 export default function IncomeTaxCalculator({ onCalculate }: Props = {}) {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
+  const maxWord = locale === "en" ? "max" : "maks";
   const [initial] = useState<IncomeTaxInputs>(() =>
     mergeFromUrl<IncomeTaxInputs>(INCOME_TAX_DEFAULTS, URL_SCHEMA),
   );
@@ -475,7 +476,7 @@ export default function IncomeTaxCalculator({ onCalculate }: Props = {}) {
                       label={t("tax.inputs.epf")}
                       value={num.epf}
                       onChange={setField("epf")}
-                      placeholder="max 4,000"
+                      placeholder={`${maxWord} 4,000`}
                       hint={t("tax.inputs.epf.hint")}
                     />
                     <NumberField
@@ -515,7 +516,7 @@ export default function IncomeTaxCalculator({ onCalculate }: Props = {}) {
                       label={t("tax.inputs.lifestyle")}
                       value={num.lifestyle}
                       onChange={setField("lifestyle")}
-                      placeholder="max 2,500"
+                      placeholder={`${maxWord} 2,500`}
                       hint={t("tax.inputs.lifestyle.hint")}
                     />
                     <NumberField

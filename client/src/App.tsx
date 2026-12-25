@@ -74,6 +74,7 @@ const TermsOfUse = lazy(() => import("@/pages/TermsOfUse"));
 const Blog = lazy(() => import("@/pages/Blog"));
 const BlogArticle = lazy(() => import("@/pages/BlogArticle"));
 const CompanyPage = lazy(() => import("@/pages/CompanyPage"));
+const ForAgents = lazy(() => import("@/pages/ForAgents"));
 import NotFound from "@/pages/not-found";
 import { CONTACT_EMAIL } from "@/config/legal";
 
@@ -84,6 +85,7 @@ type FooterLink = { labelKey?: TranslationKey; label?: string; href: string };
 // "Learn" column is defined here.
 const FOOTER_LEARN_LINKS: FooterLink[] = [
   { labelKey: "nav.allGuides", href: "/blog" },
+  { labelKey: "footer.agents", href: "/for-agents" },
   { labelKey: "footer.about", href: "/about" },
   { labelKey: "footer.contact", href: "/contact" },
   { labelKey: "footer.privacy", href: "/privacy" },
@@ -470,6 +472,7 @@ function Layout() {
           </Route>
           <Route path="/privacy"><PageContainer><PrivacyPolicy /></PageContainer></Route>
           <Route path="/terms"><PageContainer><TermsOfUse /></PageContainer></Route>
+          <Route path="/for-agents"><PageContainer><ForAgents /></PageContainer></Route>
           <Route path="/about"><PageContainer><CompanyPage page="about" /></PageContainer></Route>
           <Route path="/contact"><PageContainer><CompanyPage page="contact" /></PageContainer></Route>
           <Route><PageContainer><NotFound /></PageContainer></Route>

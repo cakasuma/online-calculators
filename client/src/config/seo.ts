@@ -34,7 +34,9 @@ export type RouteSlug =
   | "privacy"
   | "terms"
   | "about"
-  | "contact";
+  | "contact"
+  /** /for-agents: embeddable calculators sold to agents and planners. */
+  | "agents";
 
 export interface RouteSeoCopy {
   title: string;
@@ -679,6 +681,29 @@ export const routes: RouteSeoEntry[] = [
         description:
           "Syarat penggunaan HelloKalku, cakupan layanan, penafian, dan tanggung jawab pengguna.",
         heading: "Syarat penggunaan",
+      },
+    },
+  },
+  {
+    slug: "agents",
+    path: "/for-agents",
+    prerender: true,
+    sitemap: { priority: 0.6, changefreq: "monthly" },
+    copy: {
+      en: {
+        title: "Free Home Loan and ASB Calculator for Your Website | HelloKalku",
+        description: "Embed a Malaysian home loan or ASB dividend calculator on your listing page or blog for free. Partner plan RM49 a month adds your name and a WhatsApp button.",
+        heading: "Free home loan and ASB calculators for your website",
+      },
+      ms: {
+        title: "Kalkulator Pinjaman Rumah dan ASB Percuma untuk Laman Web Ejen | HelloKalku",
+        description: "Pasang kalkulator pinjaman rumah atau dividen ASB di laman listing atau blog anda secara percuma. Pelan rakan kongsi RM49 sebulan tambah nama dan butang WhatsApp anda.",
+        heading: "Kalkulator pinjaman rumah dan ASB percuma untuk laman web anda",
+      },
+      id: {
+        title: "Free Home Loan and ASB Calculator for Your Website | HelloKalku",
+        description: "Embed a Malaysian home loan or ASB dividend calculator on your listing page or blog for free.",
+        heading: "Free home loan and ASB calculators for your website",
       },
     },
   },

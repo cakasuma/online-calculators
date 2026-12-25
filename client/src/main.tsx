@@ -1,7 +1,13 @@
 import { createRoot } from "react-dom/client";
+import { lazy, Suspense } from "react";
 import App from "./App";
 import { SUPPORTED_LOCALES, DEFAULT_LOCALE } from "./lib/i18n";
 import "./index.css";
+
+// /embed/<widget> is the calculator agents put on their own sites. It skips
+// the locale redirect and the site shell entirely.
+const isEmbed = window.location.pathname.startsWith("/embed/");
+const EmbedApp = lazy(() => import("./embed/EmbedApp"));
 
 // Normalize the URL so the first path segment is a supported locale.
 // Examples:
@@ -11,6 +17,7 @@ import "./index.css";
 //   /ms/zakat?x=1  -> unchanged
 //   /id/zakat?x=1  -> unchanged
 (function initLocalePath() {
+  if (isEmbed) return;
   // Source from the shared i18n module so this stays in sync as locales are added.
   const SUPPORTED: readonly string[] = SUPPORTED_LOCALES;
 
@@ -51,9 +58,17 @@ import "./index.css";
   window.history.replaceState({}, "", `/${locale}${rest}` + window.location.search);
 })();
 
-createRoot(document.getElementById("root")!).render(<App />);
+createRoot(document.getElementById("root")!).render(
+  isEmbed ? (
+    <Suspense fallback={null}>
+      <EmbedApp />
+    </Suspense>
+  ) : (
+    <App />
+  ),
+);
 
-if ("serviceWorker" in navigator && import.meta.env.PROD) {
+if (!isEmbed && "serviceWorker" in navigator && import.meta.env.PROD) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("/sw.js").catch(() => {});
   });

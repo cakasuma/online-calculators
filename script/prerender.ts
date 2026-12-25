@@ -19,6 +19,8 @@ import { CONTACT_EMAIL, ISSUES_URL, OPERATOR_URL, companyPages, privacySections,
 import { tools } from "../client/src/config/tools";
 import { RATES_VERIFIED_DATE, RATE_SOURCES } from "../client/src/lib/sources";
 import { isRouteIndexable, routeVisibleWordCount } from "../client/src/config/seoIndexability";
+import { EMBED_WIDGETS, EMBED_WIDGET_KEYS } from "../client/src/config/embed";
+import { forAgentsCopy } from "../client/src/config/forAgents";
 import type { Locale } from "../client/src/lib/i18n";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -290,6 +292,18 @@ function renderContentBody(route: RouteSeoEntry, content: CalculatorContent | un
   }
   if (route.slug === "privacy") return renderLegalSections(privacySections, locale);
   if (route.slug === "terms") return renderLegalSections(termsSections, locale);
+  if (route.slug === "agents") {
+    const page = forAgentsCopy[locale];
+    return `
+      <article>
+        <h1>${escapeHtml(page.title)}</h1>
+        <p>${escapeHtml(page.lead)}</p>
+        ${page.sections.map((s) => `<h2>${escapeHtml(s.heading)}</h2>${s.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}`).join("\n        ")}
+        ${page.plans.map((plan) => `<h2>${escapeHtml(plan.name)}: ${escapeHtml(plan.price)}</h2><ul>${plan.points.map((pt) => `<li>${escapeHtml(pt)}</li>`).join("")}</ul>`).join("\n        ")}
+        <ol>${page.steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
+        ${page.faq.map((f) => `<h3>${escapeHtml(f.question)}</h3><p>${escapeHtml(f.answer)}</p>`).join("\n        ")}
+      </article>`;
+  }
   if (route.slug === "about" || route.slug === "contact") {
     const page = companyPages[route.slug][locale];
     return `
@@ -518,6 +532,33 @@ function writeNotFound(shell: string) {
   fs.writeFileSync(path.join(OUT_DIR, "404.html"), html.replace('<div id="root"></div>', `<div id="root"></div><div id="prerender-fallback" data-prerender-fallback="not-found">${body}</div>`), "utf8");
 }
 
+/**
+ * /embed/<widget>/index.html: the bare SPA shell, kept out of search results.
+ * main.tsx sees the /embed/ path and renders the embed calculator alone.
+ */
+function embedShell(shell: string, title: string): string {
+  return shell
+    .replace(/<html\s+lang="[^"]*"/, '<html lang="ms"')
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(title)} | HelloKalku</title>`)
+    .replace(/<meta name="description"[^>]*\/?\s*>/g, "")
+    .replace(/<meta name="keywords"[^>]*\/?\s*>/g, "")
+    .replace(/<meta name="robots"[^>]*\/?\s*>/g, "")
+    .replace(/<link rel="canonical"[^>]*\/?\s*>/g, "")
+    .replace(/<meta property="og:[^>]*\/?\s*>/g, "")
+    .replace(/<meta name="twitter:[^>]*\/?\s*>/g, "")
+    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "")
+    .replace("</head>", `<meta name="robots" content="noindex,follow" />
+  </head>`);
+}
+
+function writeEmbedPages(shell: string) {
+  for (const widget of EMBED_WIDGET_KEYS) {
+    const dir = path.join(OUT_DIR, "embed", widget);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, "index.html"), embedShell(shell, EMBED_WIDGETS[widget].title.ms), "utf8");
+  }
+}
+
 function writeSitemap() {
   const today = new Date().toISOString().slice(0, 10);
   const urls: string[] = [];
@@ -593,10 +634,11 @@ function main() {
 
   writeBlogArticles(shell);
   writeNotFound(shell);
+  writeEmbedPages(shell);
   writeSitemap();
   writeRobots();
 
-  console.log(`[prerender] wrote ${count} route pages + ${blogArticles.length} blog articles + 404.html, sitemap.xml + robots.txt`);
+  console.log(`[prerender] wrote ${count} route pages + ${blogArticles.length} blog articles + ${EMBED_WIDGET_KEYS.length} embed pages + 404.html, sitemap.xml + robots.txt`);
 }
 
 main();

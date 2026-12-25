@@ -4,6 +4,7 @@ import { blogArticles } from "./blog";
 import { calculatorContent } from "./content";
 import { companyPages, privacySections, termsSections } from "./legal";
 import { tools } from "./tools";
+import { forAgentsCopy, forAgentsText } from "./forAgents";
 
 export const MIN_INDEXABLE_WORDS = 300;
 
@@ -32,6 +33,9 @@ export const NOINDEX_REASONS: Partial<Record<RouteSlug, Partial<Record<Locale, s
   },
   savings: {
     id: "Its return presets are Malaysian FD board rates and ASB, which Indonesian savers can't use; the page has no Indonesian long-form copy.",
+  },
+  agents: {
+    id: "Sells calculators for Malaysian property and takaful agents; the Indonesian URL would only repeat the English copy.",
   },
   privacy: {
     ms: "The policy text is English only, so this URL duplicates /en/privacy.",
@@ -91,6 +95,9 @@ export function routeVisibleWordCount(route: RouteSeoEntry, locale: Locale): num
       ? "HelloKalku is committed to protecting your privacy. We do not store your calculator inputs with your identity, use anonymous analytics, and may show Google AdSense ads."
       : "Please read these Terms of Use carefully before using HelloKalku. By using this site you agree to these terms.";
     return words([route.slug, intro, ...sections.flatMap((section) => [section.heading, section.body]), common].join(" "));
+  }
+  if (route.slug === "agents") {
+    return words([...forAgentsText(forAgentsCopy[locale]), common].join(" "));
   }
   if (route.slug === "about" || route.slug === "contact") {
     return words([

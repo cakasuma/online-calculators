@@ -41,6 +41,8 @@ export const LEAD_INTENTS = [
   "partner",
   "newsletter",
   "report",
+  /** Interest in the paid embed plan, from /for-agents. */
+  "embed",
 ] as const;
 
 export const leads = pgTable(

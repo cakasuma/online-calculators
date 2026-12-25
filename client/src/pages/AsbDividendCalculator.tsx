@@ -6,6 +6,7 @@ import { useLocale } from "@/hooks/use-locale";
 import { CalculatorHero, HeadlineResult, MobileResultBar } from "@/components/CalculatorHero";
 import { RelatedToolsCard } from "@/components/RelatedToolsCard";
 import { PartnerOfferSlot } from "@/components/PartnerOfferSlot";
+import { SeasonalSignup } from "@/components/SeasonalSignup";
 import { recordServerEvent, track } from "@/lib/analytics";
 import {
   ASB_DISTRIBUTIONS,
@@ -344,6 +345,8 @@ export default function AsbDividendCalculator({ onCalculate }: Props = {}) {
             </Card>
 
             <PartnerOfferSlot slot="asb" />
+
+            <SeasonalSignup page="asb" />
 
             <Card className="rounded-xl shadow-sm min-w-0">
               <CardContent className="p-4 sm:p-6 min-w-0">

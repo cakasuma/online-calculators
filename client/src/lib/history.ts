@@ -112,3 +112,14 @@ export function historyEntryPath(entry: Pick<HistoryEntry, "calculator" | "url">
   }
   return CALCULATOR_PATHS[entry.calculator] ?? "/";
 }
+
+/** Drops entries that open the same page as an earlier one, keeping the newest first. */
+export function uniqueByPath<T extends Pick<HistoryEntry, "calculator" | "url">>(entries: T[]): T[] {
+  const seen = new Set<string>();
+  return entries.filter((entry) => {
+    const path = historyEntryPath(entry);
+    if (seen.has(path)) return false;
+    seen.add(path);
+    return true;
+  });
+}

@@ -7,6 +7,7 @@ import { useLocale } from "@/hooks/use-locale";
 import { CalculatorHero, HeadlineResult, MobileResultBar } from "@/components/CalculatorHero";
 import { RelatedToolsCard } from "@/components/RelatedToolsCard";
 import { PartnerOfferSlot } from "@/components/PartnerOfferSlot";
+import { SeasonalSignup } from "@/components/SeasonalSignup";
 import { recordServerEvent, track } from "@/lib/analytics";
 import {
   DEFAULT_RELIEFS_ALREADY,
@@ -32,6 +33,8 @@ interface YearEndState {
   spouse: boolean;
 }
 
+
+const MAX_LABEL: Record<Locale, string> = { en: "max", ms: "maks", id: "maks." };
 const DEFAULTS: YearEndState = {
   income: 72_000,
   already: DEFAULT_RELIEFS_ALREADY,
@@ -332,7 +335,7 @@ export default function YearEndTaxRelief({ onCalculate }: Props = {}) {
                       key={key}
                       label={ITEM_COPY[key].label[locale]}
                       hint={ITEM_COPY[key].hint[locale]}
-                      cap={`max ${money(cap)}`}
+                      cap={`${MAX_LABEL[locale]} ${money(cap)}`}
                       value={itemInputs[key]}
                       onChange={(v) => setItemInputs((prev) => ({ ...prev, [key]: v }))}
                     />
@@ -381,6 +384,8 @@ export default function YearEndTaxRelief({ onCalculate }: Props = {}) {
             </Card>
 
             <PartnerOfferSlot slot="taxrelief" />
+
+            <SeasonalSignup page="yearend" />
 
             <Card className="rounded-xl shadow-sm min-w-0">
               <CardContent className="flex flex-wrap gap-3 p-4 sm:p-6">

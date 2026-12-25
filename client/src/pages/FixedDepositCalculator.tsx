@@ -8,6 +8,7 @@ import { CalculatorHero, HeadlineResult, MobileResultBar } from "@/components/Ca
 import { RelatedToolsCard } from "@/components/RelatedToolsCard";
 import { FdRatesTable } from "@/components/FdRatesTable";
 import { PartnerOfferSlot } from "@/components/PartnerOfferSlot";
+import { SeasonalSignup } from "@/components/SeasonalSignup";
 import { ShareButton } from "@/components/ShareButton";
 import { SaveButton } from "@/components/SaveButton";
 import { recordServerEvent, track } from "@/lib/analytics";
@@ -459,6 +460,8 @@ export default function FixedDepositCalculator({ onCalculate }: Props = {}) {
                 </Card>
 
                 <PartnerOfferSlot slot="fd" />
+
+                <SeasonalSignup page="fd" />
 
                 <RelatedToolsCard currentHref="/fixed-deposit" />
               </>

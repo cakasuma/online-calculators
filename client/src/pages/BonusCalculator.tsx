@@ -6,6 +6,7 @@ import { useLocale } from "@/hooks/use-locale";
 import { CalculatorHero, HeadlineResult, MobileResultBar } from "@/components/CalculatorHero";
 import { RelatedToolsCard } from "@/components/RelatedToolsCard";
 import { PartnerOfferSlot } from "@/components/PartnerOfferSlot";
+import { SeasonalSignup } from "@/components/SeasonalSignup";
 import { recordServerEvent, track } from "@/lib/analytics";
 import { calculateBonus } from "@/lib/bonus2027";
 import { buildShareUrl, mergeFromUrl, numberField, useUrlSync, type UrlSchema } from "@/lib/urlState";
@@ -207,6 +208,8 @@ export default function BonusCalculator({ onCalculate }: Props = {}) {
             </Card>
 
             <PartnerOfferSlot slot="bonus" />
+
+            <SeasonalSignup page="bonus" />
 
             <Card className="rounded-xl shadow-sm min-w-0">
               <CardContent className="flex flex-wrap gap-3 p-4 sm:p-6">

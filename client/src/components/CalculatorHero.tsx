@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode, type RefObject } from "react";
 import { useLocale } from "@/hooks/use-locale";
+import type { TranslationKey } from "@/lib/i18n";
 import { Link } from "wouter";
 import { ChevronDown, ChevronRight } from "lucide-react";
 
@@ -19,17 +20,27 @@ interface CalculatorHeroProps {
  * description, and (on desktop) the headline answer. Flat and light so the
  * form is the first thing that carries weight on the page.
  */
+// Breadcrumb categories are passed as English names; show them in the page's language.
+const CATEGORY_KEYS: Record<string, TranslationKey> = {
+  Finance: "nav.groupFinance",
+  Math: "nav.groupMath",
+  Health: "nav.groupHealth",
+  "Islamic & Planning": "nav.groupIslamic",
+};
+
 export function CalculatorHero({ category, title, subtitle, badges, result }: CalculatorHeroProps) {
+  const { t } = useLocale();
+  const categoryLabel = category ? (CATEGORY_KEYS[category] ? t(CATEGORY_KEYS[category]) : category) : undefined;
   return (
     <section className="hk-pagehead print:hidden">
       <div className={`hk-container py-6 md:py-10 grid items-end gap-5 md:gap-8 ${result ? "md:grid-cols-[minmax(0,1fr)_340px]" : ""}`}>
         <div className="min-w-0">
           <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-sm text-muted-foreground mb-3">
-            <Link href="/" className="hover:text-foreground transition-colors">Home</Link>
-            {category && (
+            <Link href="/" className="hover:text-foreground transition-colors">{t("nav.home")}</Link>
+            {categoryLabel && (
               <>
                 <ChevronRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>{category}</span>
+                <span>{categoryLabel}</span>
               </>
             )}
           </nav>

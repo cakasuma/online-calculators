@@ -12,7 +12,7 @@
 
 import type { Locale } from "@/lib/i18n";
 
-export type PartnerSlot = "fd" | "asb" | "taxrelief" | "savings";
+export type PartnerSlot = "fd" | "asb" | "taxrelief" | "savings" | "bonus";
 
 export interface PartnerOffer {
   id: string;
@@ -34,6 +34,8 @@ export const PARTNER_OFFERS: Record<PartnerSlot, PartnerOffer[]> = {
   taxrelief: [],
   // Planned: the same savings account offer as the FD slot (UOB, RM35 per new account).
   savings: [],
+  // Planned: the same savings account offer, for "where to park the bonus".
+  bonus: [],
 };
 
 export function offersFor(slot: PartnerSlot): PartnerOffer[] {

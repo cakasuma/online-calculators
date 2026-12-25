@@ -499,6 +499,144 @@ export const calculatorContent: ContentMap = {
       lastReviewed: "2026-12-25",
     },
   },
+  bonus: {
+    en: {
+      intro:
+        "Work out how much of your bonus you actually keep. A bonus paid in 2027 is generally taxed as 2027 income, so it falls under the Budget 2027 schedule: personal relief rises from RM9,000 to RM12,000, the RM70,001 to RM100,000 band drops from 19% to 18%, and the RM100,001 to RM150,000 band drops from 25% to 24%. Enter your monthly salary and the bonus, and the calculator takes off 11% EPF and the extra income tax the bonus adds for the year, which your employer collects as PCB. Bonuses don't attract SOCSO, EIS or Lindung 24 Jam, so those don't come off.",
+      howItWorks: {
+        heading: "How the bonus calculator works",
+        paragraphs: [
+          "First it works out your tax for 2027 on salary alone: twelve months of salary, less RM12,000 personal relief, EPF relief up to RM4,000, SOCSO and EIS relief up to RM350 and any other reliefs you enter. Then it works out the tax again with the bonus added. The difference is the extra tax the bonus costs you.",
+          "EPF is taken from the bonus at your rate, 11% for most employees under 60. If your salary's EPF already uses up the RM4,000 EPF relief, which happens at about RM3,030 a month, the EPF on the bonus doesn't lower your tax any further.",
+          "A bonus is taxed at the top rate your income reaches, not at your average rate. That is why a two-month bonus can lose a bigger share to tax than your salary does. Your employer deducts this as PCB, mostly in the bonus month, and your e-Filing in 2028 settles the exact figure.",
+          "The figures use the Budget 2027 schedule passed by the Dewan Rakyat on 30 November 2026. LHDN publishes the 2027 PCB tables separately, so the amount on your payslip may differ by a few ringgit.",
+        ],
+      },
+      rateTable: {
+        heading: "Income tax bands for 2027 (YA 2027)",
+        columns: ["Chargeable income", "Rate"],
+        rows: [
+          ["First RM5,000", "0%"],
+          ["RM5,001 to RM20,000", "1%"],
+          ["RM20,001 to RM35,000", "3%"],
+          ["RM35,001 to RM50,000", "6%"],
+          ["RM50,001 to RM70,000", "11%"],
+          ["RM70,001 to RM100,000", "18% (19% in 2026)"],
+          ["RM100,001 to RM150,000", "24% (25% in 2026)"],
+          ["RM150,001 to RM400,000", "25%"],
+          ["RM400,001 to RM600,000", "26%"],
+          ["RM600,001 to RM1,000,000", "28%"],
+          ["Above RM1,000,000", "30% (above RM2 million in 2026)"],
+        ],
+        note: "Budget 2027 schedule for resident individuals, as passed by the Dewan Rakyat on 30 November 2026. A RM400 rebate still applies at RM35,000 chargeable income or less.",
+      },
+      examples: [
+        {
+          title: "RM5,000 salary, two-month bonus",
+          given: ["Monthly salary: RM5,000", "Bonus: RM10,000", "EPF: 11%"],
+          result: "EPF takes RM1,100 and the extra tax for the year is RM782.50, so you keep RM8,117.50, about 81% of the bonus.",
+        },
+        {
+          title: "RM8,000 salary, two-month bonus",
+          given: ["Monthly salary: RM8,000", "Bonus: RM16,000", "EPF: 11%"],
+          result: "EPF takes RM1,760 and the extra tax is RM2,880, leaving RM11,360. The top of the bonus is taxed at 18%, which was 19% in 2026.",
+        },
+        {
+          title: "RM3,000 salary, one-month bonus",
+          given: ["Monthly salary: RM3,000", "Bonus: RM3,000", "EPF: 11%"],
+          result: "Income stays low enough that the RM400 rebate cancels the tax, so only EPF of RM330 comes off and you keep RM2,670.",
+        },
+      ],
+      faq: [
+        {
+          question: "Is SOCSO or EIS deducted from my bonus?",
+          answer: "No. SOCSO, EIS and Lindung 24 Jam are charged on monthly wages, and an annual bonus is not counted as wages for them. EPF is deducted from the bonus.",
+        },
+        {
+          question: "Why was so much PCB taken from my bonus?",
+          answer: "Your employer works out the tax on your whole year with the bonus added and takes most of the difference in the bonus month. Because the bonus sits at your top tax band, its share of tax is higher than on your regular salary.",
+        },
+        {
+          question: "Does my employer pay EPF on my bonus too?",
+          answer: "Yes. The employer's share is 13% if the month's wages, bonus included, are RM5,000 or less, and 12% above that. It goes to your EPF account, not your pocket, so it is not part of the take-home figure.",
+        },
+        {
+          question: "Can I lower the tax on my bonus?",
+          answer: "Reliefs you claim for 2027, such as PRS, SSPN, lifestyle and medical insurance, lower the tax on your top band, which is where the bonus sits. Enter them as other reliefs to see the effect.",
+        },
+      ],
+      related: ["salary", "tax", "savings"],
+      lastReviewed: "2026-12-25",
+    },
+    ms: {
+      intro:
+        "Kira berapa banyak bonus yang benar-benar anda bawa pulang. Bonus yang dibayar pada 2027 secara amnya dikira sebagai pendapatan 2027, jadi ia tertakluk kepada jadual Belanjawan 2027: pelepasan individu naik daripada RM9,000 kepada RM12,000, kadar bagi RM70,001 hingga RM100,000 turun daripada 19% kepada 18%, dan kadar bagi RM100,001 hingga RM150,000 turun daripada 25% kepada 24%. Masukkan gaji bulanan dan jumlah bonus, dan kalkulator ini menolak KWSP 11% serta cukai tambahan yang dibawa oleh bonus untuk tahun itu, yang dipotong majikan sebagai PCB. Bonus tidak dikenakan PERKESO, SIP atau Lindung 24 Jam, jadi potongan itu tidak terlibat.",
+      howItWorks: {
+        heading: "Cara kalkulator bonus berfungsi",
+        paragraphs: [
+          "Mula-mula ia mengira cukai 2027 anda atas gaji sahaja: gaji dua belas bulan, ditolak pelepasan individu RM12,000, pelepasan KWSP sehingga RM4,000, pelepasan PERKESO dan SIP sehingga RM350 serta pelepasan lain yang anda masukkan. Kemudian ia mengira cukai sekali lagi dengan bonus ditambah. Bezanya ialah cukai tambahan akibat bonus.",
+          "KWSP dipotong daripada bonus mengikut kadar anda, 11% bagi kebanyakan pekerja bawah 60 tahun. Jika KWSP daripada gaji sudah memenuhi pelepasan KWSP RM4,000, iaitu pada gaji kira-kira RM3,030 sebulan, KWSP atas bonus tidak lagi mengurangkan cukai anda.",
+          "Bonus dikenakan cukai pada kadar tertinggi yang dicapai pendapatan anda, bukan pada kadar purata. Sebab itu bonus dua bulan boleh kehilangan bahagian cukai yang lebih besar berbanding gaji biasa. Majikan memotongnya sebagai PCB, kebanyakannya pada bulan bonus, dan e-Filing anda pada 2028 menentukan angka sebenar.",
+          "Angka ini menggunakan jadual Belanjawan 2027 yang diluluskan Dewan Rakyat pada 30 November 2026. LHDN menerbitkan jadual PCB 2027 secara berasingan, jadi jumlah dalam slip gaji mungkin berbeza beberapa ringgit.",
+        ],
+      },
+      rateTable: {
+        heading: "Kadar cukai pendapatan 2027 (TT 2027)",
+        columns: ["Pendapatan bercukai", "Kadar"],
+        rows: [
+          ["RM5,000 pertama", "0%"],
+          ["RM5,001 hingga RM20,000", "1%"],
+          ["RM20,001 hingga RM35,000", "3%"],
+          ["RM35,001 hingga RM50,000", "6%"],
+          ["RM50,001 hingga RM70,000", "11%"],
+          ["RM70,001 hingga RM100,000", "18% (19% pada 2026)"],
+          ["RM100,001 hingga RM150,000", "24% (25% pada 2026)"],
+          ["RM150,001 hingga RM400,000", "25%"],
+          ["RM400,001 hingga RM600,000", "26%"],
+          ["RM600,001 hingga RM1,000,000", "28%"],
+          ["Melebihi RM1,000,000", "30% (melebihi RM2 juta pada 2026)"],
+        ],
+        note: "Jadual Belanjawan 2027 bagi individu pemastautin, seperti diluluskan Dewan Rakyat pada 30 November 2026. Rebat RM400 masih terpakai bagi pendapatan bercukai RM35,000 atau kurang.",
+      },
+      examples: [
+        {
+          title: "Gaji RM5,000, bonus dua bulan",
+          given: ["Gaji bulanan: RM5,000", "Bonus: RM10,000", "KWSP: 11%"],
+          result: "KWSP memotong RM1,100 dan cukai tambahan setahun ialah RM782.50, jadi anda membawa pulang RM8,117.50, kira-kira 81% daripada bonus.",
+        },
+        {
+          title: "Gaji RM8,000, bonus dua bulan",
+          given: ["Gaji bulanan: RM8,000", "Bonus: RM16,000", "KWSP: 11%"],
+          result: "KWSP memotong RM1,760 dan cukai tambahan ialah RM2,880, berbaki RM11,360. Bahagian atas bonus dikenakan 18%, berbanding 19% pada 2026.",
+        },
+        {
+          title: "Gaji RM3,000, bonus sebulan",
+          given: ["Gaji bulanan: RM3,000", "Bonus: RM3,000", "KWSP: 11%"],
+          result: "Pendapatan cukup rendah sehingga rebat RM400 menghapuskan cukai, jadi hanya KWSP RM330 dipotong dan anda membawa pulang RM2,670.",
+        },
+      ],
+      faq: [
+        {
+          question: "Adakah PERKESO atau SIP dipotong daripada bonus?",
+          answer: "Tidak. PERKESO, SIP dan Lindung 24 Jam dikenakan atas gaji bulanan, dan bonus tahunan tidak dikira sebagai gaji bagi caruman itu. KWSP dipotong daripada bonus.",
+        },
+        {
+          question: "Kenapa PCB atas bonus saya begitu tinggi?",
+          answer: "Majikan mengira cukai setahun penuh dengan bonus ditambah dan memotong sebahagian besar perbezaannya pada bulan bonus. Oleh sebab bonus berada pada kadar cukai tertinggi anda, bahagian cukainya lebih tinggi berbanding gaji biasa.",
+        },
+        {
+          question: "Adakah majikan juga mencarum KWSP atas bonus?",
+          answer: "Ya. Caruman majikan ialah 13% jika gaji bulan itu, termasuk bonus, RM5,000 atau kurang, dan 12% jika melebihi. Ia masuk ke akaun KWSP anda, bukan ke poket, jadi tidak termasuk dalam angka bawa pulang.",
+        },
+        {
+          question: "Bolehkah saya kurangkan cukai atas bonus?",
+          answer: "Pelepasan yang anda tuntut bagi 2027, seperti PRS, SSPN, gaya hidup dan insurans perubatan, mengurangkan cukai pada kadar tertinggi anda, iaitu tempat bonus berada. Masukkannya sebagai pelepasan lain untuk melihat kesannya.",
+        },
+      ],
+      related: ["salary", "tax", "savings"],
+      lastReviewed: "2026-12-25",
+    },
+  },
   savings: {
     en: {
       intro:

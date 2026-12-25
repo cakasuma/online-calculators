@@ -8,6 +8,7 @@ import {
   Coins,
   FileText,
   FlaskConical,
+  Gift,
   HeartPulse,
   Home,
   Landmark,
@@ -109,6 +110,15 @@ export const tools: ToolMeta[] = [
     badge: "New",
   },
   {
+    slug: "bonus-calculator",
+    href: "/bonus",
+    name: "Bonus Calculator 2027",
+    description: "What your 2027 bonus leaves you after EPF and tax, on the Budget 2027 rates.",
+    category: "Finance",
+    icon: Gift,
+    badge: "New",
+  },
+  {
     slug: "year-end-tax-relief",
     href: "/year-end-tax-relief",
     name: "Last-Minute Tax Relief Planner",
@@ -190,6 +200,7 @@ export const tools: ToolMeta[] = [
 
 export const navTools = [
   "/salary",
+  "/bonus",
   "/income-tax",
   "/epf-retirement",
   "/year-end-tax-relief",

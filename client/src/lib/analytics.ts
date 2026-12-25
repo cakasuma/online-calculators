@@ -52,7 +52,7 @@ export function track(event: string, props?: Record<string, unknown>): void {
 }
 
 export interface ServerEvent {
-  calculator: "faraid" | "wasiat" | "zakat" | "salary" | "normal" | "scientific" | "epf" | "housing" | "tax" | "bmi" | "carloan" | "fd" | "asb" | "yearend" | "savings" | "currency";
+  calculator: "faraid" | "wasiat" | "zakat" | "salary" | "normal" | "scientific" | "epf" | "housing" | "tax" | "bmi" | "carloan" | "fd" | "asb" | "yearend" | "savings" | "bonus" | "currency";
   event: string;
   payload?: Record<string, unknown>;
 }

@@ -1,6 +1,6 @@
 export interface HistoryEntry {
   id: string;
-  calculator: "normal" | "scientific" | "faraid" | "salary" | "zakat" | "epf" | "housing" | "tax" | "bmi" | "carloan" | "fd" | "asb" | "yearend" | "savings" | "currency";
+  calculator: "normal" | "scientific" | "faraid" | "salary" | "zakat" | "epf" | "housing" | "tax" | "bmi" | "carloan" | "fd" | "asb" | "yearend" | "savings" | "bonus" | "currency";
   expression: string;
   result: string;
   timestamp: number;
@@ -79,6 +79,7 @@ export const CALCULATOR_PATHS: Record<HistoryEntry["calculator"], string> = {
   asb: "/asb-dividend",
   yearend: "/year-end-tax-relief",
   savings: "/savings-goal",
+  bonus: "/bonus",
   faraid: "/faraid",
   zakat: "/zakat",
   normal: "/normal",

@@ -20,6 +20,7 @@ export type RouteSlug =
   | "asb"
   | "yearend"
   | "savings"
+  | "bonus"
   | "bmi"
   | "currency"
   /** Per-pair currency converter pages, e.g. "fx-usd-myr". */
@@ -342,6 +343,38 @@ export const routes: RouteSeoEntry[] = [
         description: "Keringanan pajak Malaysia YA 2026 yang masih bisa dipakai sebelum 31 Desember 2026.",
         heading: "Keringanan pajak Malaysia sebelum 31 Desember",
         tagline: "Apa yang masih bisa dibayar tahun ini untuk mengurangi pajak YA 2026.",
+      },
+    },
+  },
+  {
+    slug: "bonus",
+    path: "/bonus",
+    prerender: true,
+    sitemap: { priority: 0.85, changefreq: "monthly" },
+    copy: {
+      en: {
+        title: "Bonus Calculator Malaysia 2027: Take-Home After EPF and PCB | HelloKalku",
+        description:
+          "Work out how much of your 2027 bonus you keep after 11% EPF and the extra income tax, on the Budget 2027 rates with the new RM12,000 personal relief. No SOCSO or EIS on bonuses.",
+        keywords:
+          "bonus calculator malaysia, bonus tax calculator malaysia, pcb on bonus, bonus after epf and tax, bonus 2027 malaysia, how much tax on bonus malaysia",
+        heading: "Bonus calculator 2027",
+        tagline: "What your bonus leaves you after EPF and tax, on the Budget 2027 rates.",
+      },
+      ms: {
+        title: "Kalkulator Bonus 2027: Bonus Bersih Selepas KWSP dan PCB | HelloKalku",
+        description:
+          "Kira berapa bonus 2027 yang anda bawa pulang selepas KWSP 11% dan cukai tambahan, mengikut kadar Belanjawan 2027 dengan pelepasan individu baharu RM12,000. Bonus tidak dikenakan PERKESO atau SIP.",
+        keywords:
+          "kalkulator bonus, kira bonus bersih, potongan pcb bonus, cukai atas bonus, bonus 2027, kwsp atas bonus, berapa cukai bonus",
+        heading: "Kalkulator bonus 2027",
+        tagline: "Berapa bonus yang tinggal selepas KWSP dan cukai, mengikut kadar Belanjawan 2027.",
+      },
+      id: {
+        title: "Kalkulator Bonus Malaysia 2027 | HelloKalku",
+        description: "Sisa bonus 2027 setelah EPF dan pajak Malaysia, dengan tarif Budget 2027.",
+        heading: "Kalkulator bonus Malaysia 2027",
+        tagline: "Sisa bonus Anda setelah EPF dan pajak, dengan tarif Budget 2027 Malaysia.",
       },
     },
   },

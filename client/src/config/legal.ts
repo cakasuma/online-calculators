@@ -31,7 +31,7 @@ export const privacySections: LegalSection[] = [
   },
   {
     heading: "5. Optional Lead Capture Forms",
-    body: "Some calculator pages include optional email collection forms (for example, a newsletter sign-up or a request for a free consultation). These forms are clearly labelled and entirely voluntary. If you submit your email address, it is used only for the stated purpose and is never sold to third parties. You can unsubscribe from any email we send using the unsubscribe link in that email.",
+    body: "Some calculator pages include optional email collection forms (for example, a newsletter sign-up or a request for a free consultation). These forms are clearly labelled and entirely voluntary. If you submit your email address, it is used only for the stated purpose and is never sold to third parties. We send these emails through our email provider, Resend, which handles your address only to deliver them. You can unsubscribe from any email we send using the unsubscribe link in that email.",
   },
   {
     heading: "6. Cookies and Local Storage",

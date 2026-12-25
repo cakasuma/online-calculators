@@ -18,10 +18,17 @@ import {
   type HandlerResult,
 } from "../server/apiCore.js";
 import { D1Storage, type D1DatabaseLike } from "../server/d1Storage.js";
+import { insertLeadSchema } from "../shared/schema.js";
+import { handleUnsubscribe, sendSignupEmails, type EmailEnv } from "./email.js";
 
-export interface Env {
+export interface Env extends EmailEnv {
   DB: D1DatabaseLike;
   ASSETS: { fetch(request: Request): Promise<Response> };
+}
+
+/** The part of Cloudflare's ExecutionContext we use; absent in unit tests. */
+export interface Ctx {
+  waitUntil(promise: Promise<unknown>): void;
 }
 
 function toResponse(r: HandlerResult): Response {
@@ -46,13 +53,28 @@ function clientIp(request: Request): string | undefined {
 const json = (status: number, body: unknown, headers: Record<string, string> = {}) =>
   toResponse({ status, body, headers });
 
-type Route = { method: string; run: (request: Request, store: D1Storage) => Promise<HandlerResult> };
+type Route = {
+  method: string;
+  run: (request: Request, store: D1Storage, env: Env, ctx?: Ctx) => Promise<HandlerResult>;
+};
 
 const ROUTES: Record<string, Route> = {
   "/api/leads": {
     method: "POST",
-    run: async (req, store) =>
-      handleCreateLead({ body: await readJson(req), ip: clientIp(req), userAgent: req.headers.get("user-agent") }, store),
+    run: async (req, store, env, ctx) => {
+      const body = await readJson(req);
+      const ip = clientIp(req);
+      const result = await handleCreateLead({ body, ip, userAgent: req.headers.get("user-agent") }, store);
+      const id = (result.body as { id?: unknown } | undefined)?.id;
+      const parsed = insertLeadSchema.safeParse(body);
+      if (result.status === 201 && typeof id === "number" && parsed.success) {
+        // Send after responding, so the form never waits on (or fails with) email.
+        const sending = sendSignupEmails({ ...parsed.data, id }, env, env.DB, ip);
+        if (ctx) ctx.waitUntil(sending);
+        else await sending;
+      }
+      return result;
+    },
   },
   "/api/events": {
     method: "POST",
@@ -68,20 +90,22 @@ const ROUTES: Record<string, Route> = {
   },
 };
 
-export async function handleApi(request: Request, env: Env): Promise<Response> {
+export async function handleApi(request: Request, env: Env, ctx?: Ctx): Promise<Response> {
   const { pathname } = new URL(request.url);
-  const route = ROUTES[pathname.replace(/\/+$/, "")];
+  const path = pathname.replace(/\/+$/, "");
+  if (path === "/api/unsubscribe") return handleUnsubscribe(request, env, env.DB);
+  const route = ROUTES[path];
   if (!route) return json(404, { error: "Not found" });
   if (request.method !== route.method) {
     return json(405, { error: "Method not allowed" }, { Allow: route.method });
   }
-  return toResponse(await route.run(request, new D1Storage(env.DB)));
+  return toResponse(await route.run(request, new D1Storage(env.DB), env, ctx));
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx?: Ctx): Promise<Response> {
     const { pathname } = new URL(request.url);
-    if (pathname === "/api" || pathname.startsWith("/api/")) return handleApi(request, env);
+    if (pathname === "/api" || pathname.startsWith("/api/")) return handleApi(request, env, ctx);
     // Anything else that reaches the Worker is a path with no matching file;
     // hand it back to the assets layer, which serves 404.html with a 404.
     return env.ASSETS.fetch(request);

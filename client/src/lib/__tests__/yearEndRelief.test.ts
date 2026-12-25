@@ -69,6 +69,18 @@ describe("calculateYearEndSaving", () => {
     expect(r.savedByReliefs).toBe(75);
   });
 
+  it("doubles the rebate to RM800 with spouse relief, matching the income tax engine", () => {
+    // RM53,000 income, RM17,000 reliefs (personal, EPF, spouse), RM1,000 lifestyle.
+    const input = { annualIncome: 53_000, reliefsAlready: 17_000, extras: { lifestyle: 1_000 }, zakat: 0 };
+    const single = calculateYearEndSaving(input);
+    expect(single.taxBefore).toBe(660);
+    expect(single.taxAfter).toBe(200);
+    const withSpouse = calculateYearEndSaving({ ...input, spouseRebate: true });
+    expect(withSpouse.taxBefore).toBe(660);
+    expect(withSpouse.taxAfter).toBe(0);
+    expect(withSpouse.totalSaved).toBe(660);
+  });
+
   it("never refunds zakat beyond the tax due", () => {
     const r = calculateYearEndSaving({ ...base, annualIncome: 30_000, zakat: 1_000 });
     expect(r.taxBefore).toBe(0);

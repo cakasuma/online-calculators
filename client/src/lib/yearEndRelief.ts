@@ -53,6 +53,11 @@ export interface YearEndInputs {
   extras: Partial<Record<YearEndItemKey, number>>;
   /** Zakat paid before 31 December: a rebate off the tax itself. */
   zakat: number;
+  /**
+   * True when you claim spouse relief for a spouse with no income. The RM400
+   * rebate then doubles to RM800, as in the income tax engine.
+   */
+  spouseRebate?: boolean;
 }
 
 export interface YearEndLine {
@@ -82,10 +87,14 @@ export interface YearEndResult {
 const positive = (n: number) => (Number.isFinite(n) && n > 0 ? n : 0);
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
-/** Tax after the RM400 individual rebate, which applies at RM35,000 chargeable income or less. */
-function taxAfterIndividualRebate(chargeable: number): number {
+/**
+ * Tax after the individual rebate, which applies at RM35,000 chargeable income
+ * or less: RM400, or RM800 with spouse relief (same rule as calculateIncomeTax).
+ */
+function taxAfterIndividualRebate(chargeable: number, spouseRebate: boolean): number {
   const tax = progressiveTax(chargeable);
-  const rebate = chargeable <= INDIVIDUAL_REBATE.threshold ? Math.min(INDIVIDUAL_REBATE.amount, tax) : 0;
+  const amount = INDIVIDUAL_REBATE.amount * (spouseRebate ? 2 : 1);
+  const rebate = chargeable <= INDIVIDUAL_REBATE.threshold ? Math.min(amount, tax) : 0;
   return Math.max(0, tax - rebate);
 }
 
@@ -110,8 +119,9 @@ export function calculateYearEndSaving(input: YearEndInputs): YearEndResult {
   const chargeableBefore = Math.max(0, income - already);
   const chargeableAfter = Math.max(0, chargeableBefore - extraRelief);
 
-  const taxBefore = taxAfterIndividualRebate(chargeableBefore);
-  const taxAfterReliefs = taxAfterIndividualRebate(chargeableAfter);
+  const spouseRebate = input.spouseRebate === true;
+  const taxBefore = taxAfterIndividualRebate(chargeableBefore, spouseRebate);
+  const taxAfterReliefs = taxAfterIndividualRebate(chargeableAfter, spouseRebate);
   // Zakat cancels tax ringgit for ringgit but never produces a refund.
   const zakatRebate = Math.min(positive(input.zakat), taxAfterReliefs);
   const taxAfter = taxAfterReliefs - zakatRebate;

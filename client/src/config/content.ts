@@ -378,7 +378,7 @@ export const calculatorContent: ContentMap = {
         paragraphs: [
           "The planner takes your 2026 income, subtracts the reliefs you already claim (RM9,000 personal relief and RM4,000 EPF by default) and works out your tax on LHDN's YA 2026 bands. It then subtracts the extra reliefs you plan to pay for, each capped at its YA 2026 limit, and works out the tax again. The difference is what you save.",
           "A relief saves you your top tax rate on each ringgit. At RM72,000 a year your top band is 11%, so RM1,000 of lifestyle spending saves RM110. At RM120,000 the top band is 25%, so the same RM1,000 saves RM250. Below RM5,000 of chargeable income there is no tax to save.",
-          "If your chargeable income is RM35,000 or less you also get the RM400 individual rebate, which the planner keeps in both sums. Zakat paid to your state zakat body is a rebate, not a relief: it cuts your tax by the full amount, but it never produces a refund.",
+          "If your chargeable income is RM35,000 or less you also get the RM400 individual rebate, or RM800 if you claim spouse relief, which the planner keeps in both sums. Zakat paid to your state zakat body is a rebate, not a relief: it cuts your tax by the full amount, but it never produces a refund.",
           "Only spend on things you would buy anyway. Relief makes a purchase cheaper by your tax rate; it does not make it free. Keep every receipt in your own name for seven years, because LHDN can ask for them.",
         ],
       },
@@ -442,7 +442,7 @@ export const calculatorContent: ContentMap = {
         paragraphs: [
           "Perancang ini mengambil pendapatan 2026 anda, menolak pelepasan yang sudah dituntut (pelepasan individu RM9,000 dan KWSP RM4,000 secara lalai) dan mengira cukai mengikut kadar LHDN bagi TT 2026. Kemudian ia menolak pelepasan tambahan yang ingin anda bayar, setiap satu dihadkan pada had TT 2026, dan mengira cukai sekali lagi. Bezanya ialah jumlah yang dijimatkan.",
           "Pelepasan menjimatkan kadar cukai tertinggi anda bagi setiap ringgit. Pada RM72,000 setahun, kadar tertinggi anda ialah 11%, jadi perbelanjaan gaya hidup RM1,000 menjimatkan RM110. Pada RM120,000 kadar tertinggi ialah 25%, jadi RM1,000 yang sama menjimatkan RM250. Di bawah RM5,000 pendapatan bercukai, tiada cukai untuk dijimatkan.",
-          "Jika pendapatan bercukai anda RM35,000 atau kurang, anda juga mendapat rebat individu RM400, yang dikekalkan dalam kedua-dua kiraan. Zakat kepada pusat zakat negeri ialah rebat, bukan pelepasan: ia mengurangkan cukai sepenuhnya, tetapi tidak menghasilkan bayaran balik.",
+          "Jika pendapatan bercukai anda RM35,000 atau kurang, anda juga mendapat rebat individu RM400, atau RM800 jika anda menuntut pelepasan pasangan, yang dikekalkan dalam kedua-dua kiraan. Zakat kepada pusat zakat negeri ialah rebat, bukan pelepasan: ia mengurangkan cukai sepenuhnya, tetapi tidak menghasilkan bayaran balik.",
           "Belanja hanya untuk barang yang memang anda perlukan. Pelepasan menjadikan sesuatu pembelian lebih murah mengikut kadar cukai anda, bukan percuma. Simpan setiap resit atas nama anda selama tujuh tahun, kerana LHDN boleh memintanya.",
         ],
       },

@@ -2,6 +2,7 @@ import { CalendarClock, Landmark, Receipt, TrendingDown } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "wouter";
 import { Card, CardContent } from "@/components/ui/card";
+import { Switch } from "@/components/ui/switch";
 import { useLocale } from "@/hooks/use-locale";
 import { CalculatorHero, HeadlineResult, MobileResultBar } from "@/components/CalculatorHero";
 import { RelatedToolsCard } from "@/components/RelatedToolsCard";
@@ -14,7 +15,7 @@ import {
   daysLeftInTaxYear,
   type YearEndItemKey,
 } from "@/lib/yearEndRelief";
-import { buildShareUrl, mergeFromUrl, numberField, useUrlSync, type UrlSchema } from "@/lib/urlState";
+import { boolField, buildShareUrl, mergeFromUrl, numberField, useUrlSync, type UrlSchema } from "@/lib/urlState";
 import type { Locale } from "@/lib/i18n";
 
 interface YearEndState {
@@ -28,6 +29,7 @@ interface YearEndState {
   sspn: number;
   evCharging: number;
   zakat: number;
+  spouse: boolean;
 }
 
 const DEFAULTS: YearEndState = {
@@ -41,6 +43,7 @@ const DEFAULTS: YearEndState = {
   sspn: 0,
   evCharging: 0,
   zakat: 0,
+  spouse: false,
 };
 
 const URL_SCHEMA: UrlSchema<YearEndState> = {
@@ -54,6 +57,7 @@ const URL_SCHEMA: UrlSchema<YearEndState> = {
   sspn: numberField("sspn"),
   evCharging: numberField("ev"),
   zakat: numberField("zakat"),
+  spouse: boolField("spouse"),
 };
 
 const L = (en: string, ms: string, id: string): Record<Locale, string> => ({ en, ms, id });
@@ -91,6 +95,11 @@ const COPY = {
     "Pay on or before 31 December 2026 and keep the receipt in your name. If you already used part of a relief this year, enter only the room left.",
     "Bayar pada atau sebelum 31 Disember 2026 dan simpan resit atas nama anda. Jika sebahagian pelepasan sudah digunakan tahun ini, masukkan baki had sahaja.",
     "Bayar paling lambat 31 Desember 2026 dan simpan kwitansi atas nama Anda.",
+  ),
+  spouse: L(
+    "I claim spouse relief (spouse has no income)",
+    "Saya tuntut pelepasan pasangan (pasangan tiada pendapatan)",
+    "Saya klaim keringanan pasangan (pasangan tanpa penghasilan)",
   ),
   zakat: L("Zakat paid before 31 December", "Zakat dibayar sebelum 31 Disember", "Zakat dibayar sebelum 31 Desember"),
   zakatHint: L(
@@ -240,6 +249,7 @@ export default function YearEndTaxRelief({ onCalculate }: Props = {}) {
     evCharging: toInput(initial.evCharging),
   }));
   const [zakatInput, setZakatInput] = useState(toInput(initial.zakat));
+  const [spouse, setSpouse] = useState(initial.spouse);
   const [days] = useState(() => daysLeftInTaxYear(new Date()));
 
   const extras = useMemo(
@@ -251,11 +261,14 @@ export default function YearEndTaxRelief({ onCalculate }: Props = {}) {
   const already = parseAmount(alreadyInput);
   const zakat = parseAmount(zakatInput);
   const result = useMemo(
-    () => calculateYearEndSaving({ annualIncome: income, reliefsAlready: already, extras, zakat }),
-    [income, already, extras, zakat],
+    () => calculateYearEndSaving({ annualIncome: income, reliefsAlready: already, extras, zakat, spouseRebate: spouse }),
+    [income, already, extras, zakat, spouse],
   );
 
-  const urlState = useMemo<YearEndState>(() => ({ income, already, zakat, ...extras }), [income, already, zakat, extras]);
+  const urlState = useMemo<YearEndState>(
+    () => ({ income, already, zakat, spouse, ...extras }),
+    [income, already, zakat, spouse, extras],
+  );
   useUrlSync(urlState, URL_SCHEMA);
 
   const isValid = income > 0;
@@ -304,6 +317,10 @@ export default function YearEndTaxRelief({ onCalculate }: Props = {}) {
                   <AmountField label={c("income")} value={incomeInput} onChange={setIncomeInput} />
                   <AmountField label={c("already")} value={alreadyInput} onChange={setAlreadyInput} hint={c("alreadyHint")} />
                 </div>
+                <label className="flex items-center justify-between gap-3 rounded-xl bg-muted/40 px-4 py-3">
+                  <span className="text-sm font-medium">{c("spouse")}</span>
+                  <Switch checked={spouse} onCheckedChange={setSpouse} />
+                </label>
               </section>
 
               <section className="space-y-4">

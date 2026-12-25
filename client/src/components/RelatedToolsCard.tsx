@@ -6,7 +6,8 @@ import { tools } from "@/config/tools";
 import type { TranslationKey } from "@/lib/i18n";
 
 const RELATED: Record<string, string[]> = {
-  "/salary":         ["/income-tax", "/epf-retirement"],
+  "/salary":         ["/bonus", "/income-tax"],
+  "/bonus":          ["/salary", "/savings-goal"],
   "/epf-retirement": ["/salary", "/fixed-deposit"],
   "/housing-loan":   ["/salary", "/car-loan"],
   "/income-tax":     ["/year-end-tax-relief", "/salary"],

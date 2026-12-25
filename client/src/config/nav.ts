@@ -8,6 +8,7 @@ import {
   Coins,
   FileText,
   FlaskConical,
+  Gift,
   HeartPulse,
   Landmark,
   PiggyBank,
@@ -30,6 +31,7 @@ export const NAV_GROUPS: NavGroup[] = [
     labelKey: "nav.groupTakeHome",
     items: [
       { href: "/salary", labelKey: "nav.salary", icon: Wallet },
+      { href: "/bonus", labelKey: "nav.bonus", icon: Gift },
       { href: "/income-tax", labelKey: "nav.tax", icon: Receipt },
       { href: "/epf-retirement", labelKey: "nav.epf", icon: PiggyBank },
       { href: "/year-end-tax-relief", labelKey: "nav.yearend", icon: CalendarClock },

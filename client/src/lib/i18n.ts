@@ -1694,6 +1694,14 @@ const translations = {
     id: "Apa yang masih bisa dibayar sebelum 31 Desember untuk mengurangi pajak Malaysia YA 2026.",
   },
   "tools.year-end-tax-relief.badge": { en: "New", ms: "Baharu", id: "Baru" },
+  "nav.bonus": { en: "Bonus", ms: "Bonus", id: "Bonus" },
+  "tools.bonus-calculator.name": { en: "Bonus Calculator 2027", ms: "Kalkulator Bonus 2027", id: "Kalkulator Bonus 2027" },
+  "tools.bonus-calculator.desc": {
+    en: "What your 2027 bonus leaves you after EPF and tax, on the Budget 2027 rates.",
+    ms: "Berapa bonus 2027 yang tinggal selepas KWSP dan cukai, mengikut kadar Belanjawan 2027.",
+    id: "Sisa bonus 2027 setelah EPF dan pajak, dengan tarif Budget 2027 Malaysia.",
+  },
+  "tools.bonus-calculator.badge": { en: "New", ms: "Baharu", id: "Baru" },
   "nav.savings": { en: "Savings Goal", ms: "Matlamat Simpanan", id: "Target Tabungan" },
   "tools.savings-goal-calculator.name": {
     en: "New Year Savings Goal Calculator",

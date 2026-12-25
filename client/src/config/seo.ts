@@ -18,6 +18,8 @@ export type RouteSlug =
   | "carloan"
   | "fd"
   | "asb"
+  | "yearend"
+  | "savings"
   | "bmi"
   | "currency"
   /** Per-pair currency converter pages, e.g. "fx-usd-myr". */
@@ -308,6 +310,70 @@ export const routes: RouteSeoEntry[] = [
           "Hitung dividen ASB Malaysia tahun 2026 sebesar 6,00 sen per unit, dari rata-rata saldo minimum bulanan, dikreditkan 1 Januari 2027.",
         heading: "Kalkulator dividen ASB 2026",
         tagline: "Distribusi 2026 sebesar 6,00 sen per unit dari rata-rata saldo minimum bulanan.",
+      },
+    },
+  },
+  {
+    slug: "yearend",
+    path: "/year-end-tax-relief",
+    prerender: true,
+    sitemap: { priority: 0.85, changefreq: "monthly" },
+    copy: {
+      en: {
+        title: "Last-Minute Tax Relief Malaysia 2026: What to Pay Before 31 Dec | HelloKalku",
+        description:
+          "Seven YA 2026 reliefs you can still use before 31 December 2026: lifestyle, sports, domestic tourism, medical check-up, PRS, SSPN and EV charger, plus zakat. See how much tax each one saves you.",
+        keywords:
+          "tax relief before 31 december, last minute tax relief malaysia, ya 2026 tax relief, lhdn tax relief 2026, lifestyle relief 2500, prs tax relief, sspn tax relief, domestic tourism tax relief",
+        heading: "Last-minute tax relief before 31 December",
+        tagline: "What you can still pay this year to cut your YA 2026 tax, and how much it saves.",
+      },
+      ms: {
+        title: "Pelepasan Cukai Saat Akhir 2026: Apa Perlu Dibayar Sebelum 31 Dis | HelloKalku",
+        description:
+          "Tujuh pelepasan cukai TT 2026 yang masih boleh digunakan sebelum 31 Disember 2026: gaya hidup, sukan, pelancongan domestik, pemeriksaan kesihatan, PRS, SSPN dan pengecas EV, serta zakat. Lihat berapa cukai yang dijimatkan.",
+        keywords:
+          "pelepasan cukai sebelum 31 disember, pelepasan cukai 2026, pelepasan cukai lhdn ta 2026, pelepasan gaya hidup 2500, pelepasan cukai prs, pelepasan cukai sspn, rebat zakat cukai",
+        heading: "Pelepasan cukai saat akhir sebelum 31 Disember",
+        tagline: "Apa yang masih boleh dibayar tahun ini untuk mengurangkan cukai TT 2026, dan berapa yang dijimatkan.",
+      },
+      id: {
+        title: "Keringanan Pajak Malaysia Sebelum 31 Desember 2026 | HelloKalku",
+        description: "Keringanan pajak Malaysia YA 2026 yang masih bisa dipakai sebelum 31 Desember 2026.",
+        heading: "Keringanan pajak Malaysia sebelum 31 Desember",
+        tagline: "Apa yang masih bisa dibayar tahun ini untuk mengurangi pajak YA 2026.",
+      },
+    },
+  },
+  {
+    slug: "savings",
+    path: "/savings-goal",
+    prerender: true,
+    sitemap: { priority: 0.8, changefreq: "monthly" },
+    copy: {
+      en: {
+        title: "Savings Goal Calculator Malaysia 2027: How Much to Save a Month | HelloKalku",
+        description:
+          "Set a New Year savings goal for 2027 and see the monthly amount that reaches it, with returns from a fixed deposit at today's bank board rates or ASB at the 2026 rate of 6.00 sen.",
+        keywords:
+          "savings goal calculator malaysia, how much to save per month, new year savings goal 2027, savings plan calculator, fd savings calculator, asb savings plan",
+        heading: "New Year savings goal calculator",
+        tagline: "How much to put away each month to reach your 2027 goal, with FD or ASB returns.",
+      },
+      ms: {
+        title: "Kalkulator Matlamat Simpanan 2027: Berapa Perlu Simpan Sebulan | HelloKalku",
+        description:
+          "Tetapkan matlamat simpanan Tahun Baharu 2027 dan lihat jumlah bulanan untuk mencapainya, dengan pulangan simpanan tetap pada kadar papan bank terkini atau ASB pada kadar 2026, 6.00 sen.",
+        keywords:
+          "kalkulator simpanan, berapa perlu simpan sebulan, matlamat simpanan 2027, azam tahun baru simpanan, kalkulator simpanan tetap, simpanan asb bulanan",
+        heading: "Kalkulator matlamat simpanan Tahun Baharu",
+        tagline: "Berapa perlu disimpan setiap bulan untuk capai matlamat 2027, dengan pulangan FD atau ASB.",
+      },
+      id: {
+        title: "Kalkulator Target Tabungan Tahun Baru 2027 | HelloKalku",
+        description: "Berapa yang perlu ditabung tiap bulan untuk mencapai target 2027.",
+        heading: "Kalkulator target tabungan tahun baru",
+        tagline: "Berapa yang perlu ditabung tiap bulan untuk mencapai target 2027.",
       },
     },
   },

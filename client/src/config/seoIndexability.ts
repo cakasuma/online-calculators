@@ -24,6 +24,12 @@ export const NOINDEX_REASONS: Partial<Record<RouteSlug, Partial<Record<Locale, s
   asb: {
     id: "ASB is open only to Malaysian Bumiputera investors, so an Indonesian page has no audience to rank for.",
   },
+  yearend: {
+    id: "Covers Malaysian LHDN reliefs for YA 2026; Indonesian taxpayers follow DJP rules, so the page has no Indonesian audience.",
+  },
+  savings: {
+    id: "Its return presets are Malaysian FD board rates and ASB, which Indonesian savers can't use; the page has no Indonesian long-form copy.",
+  },
   privacy: {
     ms: "The policy text is English only, so this URL duplicates /en/privacy.",
     id: "The policy text is English only, so this URL duplicates /en/privacy.",

@@ -1,4 +1,4 @@
-import { Clock, Trash2, Calculator, FlaskConical, Scale, Wallet, Star, ExternalLink, Bookmark, FileText, PiggyBank, Home, Receipt, HeartPulse, Car, Landmark, ArrowLeftRight, Coins } from "lucide-react";
+import { Clock, Trash2, Calculator, FlaskConical, Scale, Wallet, Star, ExternalLink, Bookmark, FileText, PiggyBank, Home, Receipt, HeartPulse, Car, Landmark, ArrowLeftRight, Coins, CalendarClock, Target } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import type { HistoryEntry } from "@/lib/history";
@@ -23,6 +23,8 @@ const calcIcon: Record<AnyCalculator, typeof Calculator> = {
   carloan: Car,
   fd: Landmark,
   asb: Coins,
+  yearend: CalendarClock,
+  savings: Target,
   currency: ArrowLeftRight,
 };
 
@@ -40,6 +42,8 @@ const calcLabelKey: Record<AnyCalculator, TranslationKey> = {
   carloan: "nav.carloan",
   fd: "nav.fd",
   asb: "nav.asb",
+  yearend: "nav.yearend",
+  savings: "nav.savings",
   currency: "nav.currency",
 };
 

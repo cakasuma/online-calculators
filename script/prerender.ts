@@ -21,7 +21,7 @@ import { RATES_VERIFIED_DATE, RATE_SOURCES } from "../client/src/lib/sources";
 import { isRouteIndexable, routeVisibleWordCount } from "../client/src/config/seoIndexability";
 import { EMBED_WIDGETS, EMBED_WIDGET_KEYS } from "../client/src/config/embed";
 import { forAgentsCopy } from "../client/src/config/forAgents";
-import type { Locale } from "../client/src/lib/i18n";
+import { t, type Locale, type TranslationKey } from "../client/src/lib/i18n";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
@@ -189,42 +189,200 @@ function buildJsonLd(route: RouteSeoEntry, locale: Locale, content: CalculatorCo
     .join("\n");
 }
 
-const TOOL_LINK_GROUPS: { heading: string; hrefs: string[] }[] = [
-  { heading: "Take-home pay, tax and EPF", hrefs: ["/salary", "/income-tax", "/epf-retirement"] },
-  { heading: "Loans and savings", hrefs: ["/housing-loan", "/car-loan", "/fixed-deposit"] },
-  { heading: "Islamic finance", hrefs: ["/zakat", "/faraid", "/wasiat"] },
-  { heading: "More tools", hrefs: ["/normal", "/scientific", "/bmi", "/currency-converter"] },
+// Crawler text for the shared tool links and the homepage, per locale, so a
+// Malay or Indonesian page doesn't read as English to search engines.
+const SHARED_COPY: Record<Locale, {
+  groups: [string, string, string, string, string];
+  guides: string;
+  guidesNote: string;
+  about: string;
+  aboutLinks: [string, string, string, string];
+  languages: string;
+  operator: string;
+  navLabel: string;
+}> = {
+  en: {
+    groups: ["Take-home pay, tax and EPF", "This season", "Loans and savings", "Islamic finance", "More tools"],
+    guides: "Guides",
+    guidesNote: "",
+    about: "About HelloKalku",
+    aboutLinks: ["About", "Contact", "Privacy policy", "Terms of use"],
+    languages: "Languages",
+    operator: "Site operator",
+    navLabel: "Calculators and site information",
+  },
+  ms: {
+    groups: ["Gaji bersih, cukai dan EPF", "Musim ini", "Pinjaman dan simpanan", "Kewangan Islam", "Alat lain"],
+    guides: "Panduan",
+    guidesNote: " (dalam bahasa Inggeris)",
+    about: "Tentang HelloKalku",
+    aboutLinks: ["Tentang", "Hubungi", "Dasar privasi", "Syarat penggunaan"],
+    languages: "Bahasa",
+    operator: "Pengendali laman",
+    navLabel: "Kalkulator dan maklumat laman",
+  },
+  id: {
+    groups: ["Gaji bersih, pajak dan EPF", "Musim ini", "Pinjaman dan tabungan", "Keuangan Islam", "Alat lain"],
+    guides: "Panduan",
+    guidesNote: " (dalam bahasa Inggris)",
+    about: "Tentang HelloKalku",
+    aboutLinks: ["Tentang", "Kontak", "Kebijakan privasi", "Syarat penggunaan"],
+    languages: "Bahasa",
+    operator: "Pengelola situs",
+    navLabel: "Kalkulator dan informasi situs",
+  },
+};
+
+const TOOL_LINK_HREFS: string[][] = [
+  ["/salary", "/income-tax", "/epf-retirement", "/bonus"],
+  ["/year-end-tax-relief", "/savings-goal", "/asb-dividend"],
+  ["/housing-loan", "/car-loan", "/fixed-deposit"],
+  ["/zakat", "/faraid", "/wasiat"],
+  ["/normal", "/scientific", "/bmi", "/currency-converter"],
 ];
 
+function toolText(tool: (typeof tools)[number], locale: Locale): { name: string; desc: string } {
+  const name = t(`tools.${tool.slug}.name` as TranslationKey, locale);
+  const desc = t(`tools.${tool.slug}.desc` as TranslationKey, locale);
+  return {
+    name: name.startsWith("tools.") ? tool.name : name,
+    desc: desc.startsWith("tools.") ? tool.description : desc,
+  };
+}
+
+function toolsFor(hrefs: string[]) {
+  return hrefs
+    .map((href) => tools.find((tool) => tool.href === href))
+    .filter((tool): tool is (typeof tools)[number] => Boolean(tool));
+}
+
 function renderToolGroups(locale: Locale): string {
-  return TOOL_LINK_GROUPS.map((group) => {
-    const links = group.hrefs
-      .map((href) => tools.find((tool) => tool.href === href))
-      .filter((tool): tool is (typeof tools)[number] => Boolean(tool))
+  const copy = SHARED_COPY[locale];
+  return TOOL_LINK_HREFS.map((hrefs, i) => {
+    const links = toolsFor(hrefs)
       .map((tool) => `
-        <li><a href="/${locale}${tool.href}">${escapeHtml(tool.name)}</a></li>`)
+        <li><a href="/${locale}${tool.href}">${escapeHtml(toolText(tool, locale).name)}</a></li>`)
       .join("");
-    return `<h2>${group.heading}</h2><ul>${links}</ul>`;
+    return `<h2>${escapeHtml(copy.groups[i])}</h2><ul>${links}</ul>`;
   }).join("\n        ");
 }
 
 function renderSharedLinks(locale: Locale): string {
+  const copy = SHARED_COPY[locale];
   const blogLinks = blogArticles.map((article) => `
         <li><a href="/en/blog/${article.slug}">${escapeHtml(article.title)}</a></li>`).join("");
   const localeLinks = LOCALES.map((alt) => {
     const label = alt === "ms" ? "Bahasa Malaysia" : alt === "id" ? "Bahasa Indonesia" : "English";
     return `<a href="/${alt}/">${label}</a>`;
   }).join(" · ");
+  const [about, contact, privacy, terms] = copy.aboutLinks;
 
   return `
-      <nav aria-label="Calculators and site information">
+      <nav aria-label="${escapeHtml(copy.navLabel)}">
         ${renderToolGroups(locale)}
-        <h2>Guides</h2><ul>${blogLinks}</ul>
-        <h2>About HelloKalku</h2>
-        <p><a href="/${locale}/about">About</a> · <a href="/${locale}/contact">Contact</a> · <a href="/${locale}/privacy">Privacy policy</a> · <a href="/${locale}/terms">Terms of use</a></p>
-        <p>Languages: ${localeLinks}</p>
-        <p>Site operator: <a href="${OPERATOR_URL}">amammustofa.com</a>${CONTACT_EMAIL ? ` · <a href="mailto:${escapeHtml(CONTACT_EMAIL)}">${escapeHtml(CONTACT_EMAIL)}</a>` : ""}</p>
+        <h2>${escapeHtml(copy.guides)}${escapeHtml(copy.guidesNote)}</h2><ul>${blogLinks}</ul>
+        <h2>${escapeHtml(copy.about)}</h2>
+        <p><a href="/${locale}/about">${escapeHtml(about)}</a> · <a href="/${locale}/contact">${escapeHtml(contact)}</a> · <a href="/${locale}/privacy">${escapeHtml(privacy)}</a> · <a href="/${locale}/terms">${escapeHtml(terms)}</a> · <a href="/${locale}/for-agents">${escapeHtml(t("footer.agents", locale))}</a></p>
+        <p>${escapeHtml(copy.languages)}: ${localeLinks}</p>
+        <p>${escapeHtml(copy.operator)}: <a href="${OPERATOR_URL}">amammustofa.com</a>${CONTACT_EMAIL ? ` · <a href="mailto:${escapeHtml(CONTACT_EMAIL)}">${escapeHtml(CONTACT_EMAIL)}</a>` : ""}</p>
       </nav>`;
+}
+
+const HOME_COPY: Record<Locale, {
+  intro: string;
+  stepsHeading: string;
+  steps: [string, string, string];
+  rates: (date: string) => string;
+  sources: string;
+  builtBy: string;
+  methodology: string;
+  seasonHeading: string;
+  seasonIntro: string;
+  moneyHeading: string;
+  guidesHeading: string;
+}> = {
+  en: {
+    intro: "HelloKalku provides free, private tools for practical decisions and learning in Malaysia.",
+    stepsHeading: "From payslip to plan, in three steps",
+    steps: [
+      "monthly pay after EPF, SOCSO, EIS, the new SKBBK deduction and PCB, with a foreign-worker mode and employer cost view.",
+      "add reliefs to see your tax for the year and your monthly PCB.",
+      "project your balance against the Basic Savings target.",
+    ],
+    rates: (date) => `Rates were last checked on ${date}.`,
+    sources: "Sources",
+    builtBy: "Built by Mustofa Amami, see our",
+    methodology: "methodology",
+    seasonHeading: "This season",
+    seasonIntro: "Money decisions with a deadline: tax reliefs you can still claim before 31 December, your 2027 bonus after EPF and tax, a New Year savings goal, and the ASB dividend.",
+    moneyHeading: "Loans, savings and Islamic finance",
+    guidesHeading: "Learn how the numbers work",
+  },
+  ms: {
+    intro: "HelloKalku menyediakan kalkulator percuma dan peribadi untuk keputusan kewangan harian di Malaysia. Semua pengiraan berlaku dalam pelayar anda.",
+    stepsHeading: "Dari slip gaji ke pelan, dalam tiga langkah",
+    steps: [
+      "gaji bulanan selepas EPF, SOCSO, SIP, potongan baharu SKBBK dan PCB, dengan mod pekerja asing dan kos majikan.",
+      "tambah pelepasan untuk melihat cukai tahun ini dan PCB bulanan anda.",
+      "unjurkan baki anda berbanding sasaran Simpanan Asas.",
+    ],
+    rates: (date) => `Kadar terakhir disemak pada ${date}.`,
+    sources: "Sumber",
+    builtBy: "Dibina oleh Mustofa Amami, lihat",
+    methodology: "kaedah kami",
+    seasonHeading: "Musim ini",
+    seasonIntro: "Keputusan wang yang ada tarikh akhir: pelepasan cukai yang masih boleh dituntut sebelum 31 Disember, bonus 2027 anda selepas EPF dan cukai, matlamat simpanan Tahun Baharu, dan dividen ASB.",
+    moneyHeading: "Pinjaman, simpanan dan kewangan Islam",
+    guidesHeading: "Fahami cara angka dikira (panduan dalam bahasa Inggeris)",
+  },
+  id: {
+    intro: "HelloKalku menyediakan kalkulator gratis dan privat untuk keputusan keuangan sehari-hari di Malaysia. Semua perhitungan berjalan di browser Anda.",
+    stepsHeading: "Dari slip gaji ke rencana, dalam tiga langkah",
+    steps: [
+      "gaji bulanan setelah EPF, SOCSO, EIS, potongan baru SKBBK dan PCB, dengan mode pekerja asing dan biaya pemberi kerja.",
+      "tambahkan keringanan untuk melihat pajak tahun ini dan PCB bulanan Anda.",
+      "proyeksikan saldo Anda terhadap target Simpanan Dasar.",
+    ],
+    rates: (date) => `Tarif terakhir diperiksa pada ${date}.`,
+    sources: "Sumber",
+    builtBy: "Dibuat oleh Mustofa Amami, lihat",
+    methodology: "metodologi kami",
+    seasonHeading: "Musim ini",
+    seasonIntro: "Keputusan uang yang punya tenggat: keringanan pajak sebelum 31 Desember, bonus 2027 setelah EPF dan pajak, target tabungan Tahun Baru, dan dividen ASB.",
+    moneyHeading: "Pinjaman, tabungan dan keuangan Islam",
+    guidesHeading: "Pelajari cara angka dihitung (panduan dalam bahasa Inggris)",
+  },
+};
+
+function renderHome(locale: Locale, copy: { heading?: string; tagline?: string }): string {
+  const home = HOME_COPY[locale];
+  const line = (tool: (typeof tools)[number]) => {
+    const text = toolText(tool, locale);
+    return `<li><a href="/${locale}${tool.href}">${escapeHtml(text.name)}</a>: ${escapeHtml(text.desc)}</li>`;
+  };
+  const [salary, tax, epf] = toolsFor(["/salary", "/income-tax", "/epf-retirement"]);
+  const step = (tool: (typeof tools)[number] | undefined, desc: string) =>
+    tool ? `<li><a href="/${locale}${tool.href}">${escapeHtml(toolText(tool, locale).name)}</a>: ${escapeHtml(desc)}</li>` : "";
+  return `
+      <article>
+        <h1>${escapeHtml(copy.heading ?? "")}</h1>
+        <p>${escapeHtml(copy.tagline ?? "")} ${escapeHtml(home.intro)}</p>
+        <h2>${escapeHtml(home.seasonHeading)}</h2>
+        <p>${escapeHtml(home.seasonIntro)}</p>
+        <ul>${toolsFor(["/year-end-tax-relief", "/bonus", "/savings-goal", "/asb-dividend"]).map(line).join("")}</ul>
+        <h2>${escapeHtml(home.stepsHeading)}</h2>
+        <ol>
+          ${step(salary, home.steps[0])}
+          ${step(tax, home.steps[1])}
+          ${step(epf, home.steps[2])}
+        </ol>
+        <p>${escapeHtml(home.rates(RATES_VERIFIED_DATE))} ${escapeHtml(home.sources)}: <a href="${RATE_SOURCES.kwsp.url}">KWSP</a>, <a href="${RATE_SOURCES.perkeso.url}">PERKESO</a>, <a href="${RATE_SOURCES.lhdn.url}">LHDN</a>. ${escapeHtml(home.builtBy)} <a href="/${locale}/about">${escapeHtml(home.methodology)}</a>.</p>
+        <h2>${escapeHtml(home.moneyHeading)}</h2>
+        <ul>${toolsFor(["/housing-loan", "/car-loan", "/fixed-deposit", "/zakat", "/faraid", "/wasiat"]).map(line).join("")}</ul>
+        <p><a href="/${locale}/for-agents">${escapeHtml(t("footer.agents", locale))}</a></p>
+        <h2>${escapeHtml(home.guidesHeading)}</h2>
+        <ul>${blogArticles.map((article) => `<li><a href="/en/blog/${article.slug}">${escapeHtml(article.title)}</a>: ${escapeHtml(article.description)}</li>`).join("")}</ul>
+      </article>`;
 }
 
 function renderLegalSections(sections: typeof privacySections, locale: Locale): string {
@@ -264,24 +422,7 @@ function renderBlogArticle(article: BlogEntry): string {
 }
 
 function renderContentBody(route: RouteSeoEntry, content: CalculatorContent | undefined, copy: { heading?: string; tagline?: string }, locale: Locale): string {
-  if (route.slug === "home") {
-    return `
-      <article>
-        <h1>${escapeHtml(copy.heading ?? "")}</h1>
-        <p>${escapeHtml(copy.tagline ?? "")} HelloKalku provides free, private tools for practical decisions and learning in Malaysia.</p>
-        <h2>From payslip to plan, in three steps</h2>
-        <ol>
-          <li><a href="/${locale}/salary">Salary calculator</a> — monthly pay after EPF, SOCSO, EIS, the new SKBBK deduction and PCB, with a foreign-worker mode and employer cost view.</li>
-          <li><a href="/${locale}/income-tax">Income tax calculator</a> — add reliefs to see your YA 2026 tax and monthly PCB.</li>
-          <li><a href="/${locale}/epf-retirement">EPF retirement calculator</a> — project your balance against the Basic Savings target.</li>
-        </ol>
-        <p>Rates were last checked on ${RATES_VERIFIED_DATE}. Sources: <a href="${RATE_SOURCES.kwsp.url}">KWSP</a>, <a href="${RATE_SOURCES.perkeso.url}">PERKESO</a> and <a href="${RATE_SOURCES.lhdn.url}">LHDN</a>. Built by Mustofa Amami — see our <a href="/${locale}/about">methodology</a>.</p>
-        <h2>Loans, savings and Islamic finance</h2>
-        <ul>${["/housing-loan", "/car-loan", "/fixed-deposit", "/zakat", "/faraid", "/wasiat"].map((href) => tools.find((tool) => tool.href === href)).filter((tool): tool is (typeof tools)[number] => Boolean(tool)).map((tool) => `<li><a href="/${locale}${tool.href}">${escapeHtml(tool.name)}</a> — ${escapeHtml(tool.description)}</li>`).join("")}</ul>
-        <h2>Learn how the numbers work</h2>
-        <ul>${blogArticles.map((article) => `<li><a href="/en/blog/${article.slug}">${escapeHtml(article.title)}</a> — ${escapeHtml(article.description)}</li>`).join("")}</ul>
-      </article>`;
-  }
+  if (route.slug === "home") return renderHome(locale, copy);
   if (route.slug === "blog") {
     return `
       <article>

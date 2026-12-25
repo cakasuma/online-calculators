@@ -2,6 +2,7 @@ import type { TranslationKey } from "@/lib/i18n";
 import {
   ArrowLeftRight,
   Banknote,
+  CalendarClock,
   Calculator,
   Car,
   Coins,
@@ -13,6 +14,7 @@ import {
   Receipt,
   Scale,
   Star,
+  Target,
   Wallet,
   type LucideIcon,
 } from "lucide-react";
@@ -30,6 +32,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: "/salary", labelKey: "nav.salary", icon: Wallet },
       { href: "/income-tax", labelKey: "nav.tax", icon: Receipt },
       { href: "/epf-retirement", labelKey: "nav.epf", icon: PiggyBank },
+      { href: "/year-end-tax-relief", labelKey: "nav.yearend", icon: CalendarClock },
     ],
   },
   {
@@ -39,6 +42,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: "/car-loan", labelKey: "nav.carloan", icon: Car },
       { href: "/fixed-deposit", labelKey: "nav.fd", icon: Banknote },
       { href: "/asb-dividend", labelKey: "nav.asb", icon: Coins },
+      { href: "/savings-goal", labelKey: "nav.savings", icon: Target },
     ],
   },
   {

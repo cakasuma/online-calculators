@@ -1,6 +1,7 @@
 import {
   ArrowLeftRight,
   Banknote,
+  CalendarClock,
   Calculator,
   Car,
   CircleDollarSign,
@@ -15,6 +16,7 @@ import {
   Scale,
   Sigma,
   Star,
+  Target,
   type LucideIcon,
 } from "lucide-react";
 
@@ -107,6 +109,24 @@ export const tools: ToolMeta[] = [
     badge: "New",
   },
   {
+    slug: "year-end-tax-relief",
+    href: "/year-end-tax-relief",
+    name: "Last-Minute Tax Relief Planner",
+    description: "What you can still pay before 31 December to cut your YA 2026 tax, and how much it saves.",
+    category: "Finance",
+    icon: CalendarClock,
+    badge: "New",
+  },
+  {
+    slug: "savings-goal-calculator",
+    href: "/savings-goal",
+    name: "New Year Savings Goal Calculator",
+    description: "The monthly amount that reaches your 2027 savings goal, with FD or ASB returns.",
+    category: "Finance",
+    icon: Target,
+    badge: "New",
+  },
+  {
     slug: "currency-converter",
     href: "/currency-converter",
     name: "Currency Converter (MYR & 16 more)",
@@ -172,10 +192,12 @@ export const navTools = [
   "/salary",
   "/income-tax",
   "/epf-retirement",
+  "/year-end-tax-relief",
   "/housing-loan",
   "/car-loan",
   "/fixed-deposit",
   "/asb-dividend",
+  "/savings-goal",
   "/zakat",
   "/faraid",
   "/wasiat",

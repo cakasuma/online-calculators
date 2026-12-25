@@ -369,6 +369,244 @@ export const calculatorContent: ContentMap = {
       lastReviewed: "2026-12-21",
     },
   },
+  yearend: {
+    en: {
+      intro:
+        "A tax relief only counts for the year you pay, so anything paid on or before 31 December 2026 lowers your YA 2026 tax, which you file in e-Filing from March 2027. Seven reliefs can still be used in the last days of the year: lifestyle (RM2,500), sports (RM1,000), the new domestic tourism relief (RM1,000), a medical check-up (RM1,000 inside the medical relief), a Private Retirement Scheme contribution (RM3,000), an SSPN deposit for your child (RM8,000) and an EV charger, CCTV or food waste machine for your home (RM2,500). Zakat paid before 31 December comes off your tax ringgit for ringgit. Enter your income and what you plan to pay, and the planner shows the tax you save.",
+      howItWorks: {
+        heading: "How the year-end tax relief planner works",
+        paragraphs: [
+          "The planner takes your 2026 income, subtracts the reliefs you already claim (RM9,000 personal relief and RM4,000 EPF by default) and works out your tax on LHDN's YA 2026 bands. It then subtracts the extra reliefs you plan to pay for, each capped at its YA 2026 limit, and works out the tax again. The difference is what you save.",
+          "A relief saves you your top tax rate on each ringgit. At RM72,000 a year your top band is 11%, so RM1,000 of lifestyle spending saves RM110. At RM120,000 the top band is 25%, so the same RM1,000 saves RM250. Below RM5,000 of chargeable income there is no tax to save.",
+          "If your chargeable income is RM35,000 or less you also get the RM400 individual rebate, or RM800 if you claim spouse relief, which the planner keeps in both sums. Zakat paid to your state zakat body is a rebate, not a relief: it cuts your tax by the full amount, but it never produces a refund.",
+          "Only spend on things you would buy anyway. Relief makes a purchase cheaper by your tax rate; it does not make it free. Keep every receipt in your own name for seven years, because LHDN can ask for them.",
+        ],
+      },
+      rateTable: {
+        heading: "Reliefs you can still use before 31 December 2026",
+        columns: ["Relief", "YA 2026 limit", "What counts"],
+        rows: [
+          ["Lifestyle", "RM2,500", "Books, smartphone, computer or tablet, internet bills, self-improvement courses"],
+          ["Sports", "RM1,000", "Gym membership, sports equipment, court or facility rental, competition fees"],
+          ["Domestic tourism", "RM1,000", "Entrance fees to tourist attractions, arts or cultural programmes in Malaysia; hotels don't count"],
+          ["Medical check-up", "RM1,000", "Full check-up, screening tests, self-test devices or mental health consultation, inside the RM10,000 medical relief"],
+          ["Private Retirement Scheme", "RM3,000", "Your own contribution to an approved PRS fund"],
+          ["SSPN", "RM8,000", "Net deposit for your child this year: deposits minus withdrawals"],
+          ["EV charger, CCTV, food waste machine", "RM2,500", "Buying and installing at your home"],
+        ],
+        note: "Limits from LHDN's YA 2026 relief list, as summarised in PwC's 2026/2027 Malaysian Tax Booklet. Zakat is a separate rebate with no limit other than the tax you owe.",
+      },
+      examples: [
+        {
+          title: "RM72,000 salary, lifestyle and sports",
+          given: ["Income: RM72,000", "Reliefs already claimed: RM13,000", "New phone RM2,500 and gym RM1,000 before 31 December"],
+          result: "Chargeable income falls from RM59,000 to RM55,500, and tax falls from RM2,490 to RM2,105: a saving of RM385.",
+        },
+        {
+          title: "Adding PRS and zakat",
+          given: ["Same as above", "PRS contribution: RM3,000", "Zakat paid: RM500"],
+          result: "Tax after the three reliefs is RM1,775, and RM500 of zakat brings it to RM1,275: RM1,215 less than doing nothing.",
+        },
+        {
+          title: "RM45,000 income with the RM400 rebate",
+          given: ["Income: RM45,000", "Reliefs already claimed: RM13,000", "Lifestyle spending: RM2,500"],
+          result: "Tax falls from RM110 to RM35 after the RM400 individual rebate, a saving of RM75.",
+        },
+      ],
+      faq: [
+        {
+          question: "Is 31 December really the deadline for YA 2026 reliefs?",
+          answer: "Yes. YA 2026 covers income and spending from 1 January to 31 December 2026. A payment on 1 January 2027 counts for YA 2027 instead.",
+        },
+        {
+          question: "Does the domestic tourism relief cover hotels?",
+          answer: "No. The RM1,000 relief for YA 2026 covers entrance fees to tourist attractions and fees for arts or cultural programmes. Hotel stays were only covered by the earlier 2020 to 2022 relief.",
+        },
+        {
+          question: "Is it better to pay zakat or spend on a relief?",
+          answer: "RM1 of zakat cuts RM1 of tax, while RM1 of relief only saves your top tax rate, between 0% and 30%. If you owe zakat anyway, paying it before 31 December is the strongest tax move.",
+        },
+        {
+          question: "Do I send the receipts with my e-Filing?",
+          answer: "No. You enter the totals in e-Filing and keep the receipts yourself for seven years. LHDN may ask to see them in an audit.",
+        },
+      ],
+      related: ["tax", "zakat", "salary"],
+      lastReviewed: "2026-12-25",
+    },
+    ms: {
+      intro:
+        "Pelepasan cukai hanya dikira bagi tahun bayaran dibuat, jadi apa sahaja yang dibayar pada atau sebelum 31 Disember 2026 mengurangkan cukai Tahun Taksiran (TT) 2026, yang difailkan melalui e-Filing mulai Mac 2027. Tujuh pelepasan masih boleh digunakan pada hari-hari terakhir tahun ini: gaya hidup (RM2,500), sukan (RM1,000), pelepasan baharu pelancongan domestik (RM1,000), pemeriksaan kesihatan (RM1,000 dalam pelepasan perubatan), caruman Skim Persaraan Swasta (RM3,000), simpanan SSPN untuk anak (RM8,000) dan pengecas EV, CCTV atau mesin sisa makanan untuk rumah (RM2,500). Zakat yang dibayar sebelum 31 Disember ditolak terus daripada cukai, ringgit demi ringgit. Masukkan pendapatan anda dan apa yang ingin dibayar, dan perancang ini menunjukkan cukai yang dijimatkan.",
+      howItWorks: {
+        heading: "Cara perancang pelepasan cukai hujung tahun berfungsi",
+        paragraphs: [
+          "Perancang ini mengambil pendapatan 2026 anda, menolak pelepasan yang sudah dituntut (pelepasan individu RM9,000 dan KWSP RM4,000 secara lalai) dan mengira cukai mengikut kadar LHDN bagi TT 2026. Kemudian ia menolak pelepasan tambahan yang ingin anda bayar, setiap satu dihadkan pada had TT 2026, dan mengira cukai sekali lagi. Bezanya ialah jumlah yang dijimatkan.",
+          "Pelepasan menjimatkan kadar cukai tertinggi anda bagi setiap ringgit. Pada RM72,000 setahun, kadar tertinggi anda ialah 11%, jadi perbelanjaan gaya hidup RM1,000 menjimatkan RM110. Pada RM120,000 kadar tertinggi ialah 25%, jadi RM1,000 yang sama menjimatkan RM250. Di bawah RM5,000 pendapatan bercukai, tiada cukai untuk dijimatkan.",
+          "Jika pendapatan bercukai anda RM35,000 atau kurang, anda juga mendapat rebat individu RM400, atau RM800 jika anda menuntut pelepasan pasangan, yang dikekalkan dalam kedua-dua kiraan. Zakat kepada pusat zakat negeri ialah rebat, bukan pelepasan: ia mengurangkan cukai sepenuhnya, tetapi tidak menghasilkan bayaran balik.",
+          "Belanja hanya untuk barang yang memang anda perlukan. Pelepasan menjadikan sesuatu pembelian lebih murah mengikut kadar cukai anda, bukan percuma. Simpan setiap resit atas nama anda selama tujuh tahun, kerana LHDN boleh memintanya.",
+        ],
+      },
+      rateTable: {
+        heading: "Pelepasan yang masih boleh digunakan sebelum 31 Disember 2026",
+        columns: ["Pelepasan", "Had TT 2026", "Apa yang layak"],
+        rows: [
+          ["Gaya hidup", "RM2,500", "Buku, telefon pintar, komputer atau tablet, bil internet, kursus peningkatan diri"],
+          ["Sukan", "RM1,000", "Keahlian gim, peralatan sukan, sewa gelanggang atau fasiliti, yuran pertandingan"],
+          ["Pelancongan domestik", "RM1,000", "Yuran masuk tarikan pelancongan, program seni atau budaya di Malaysia; hotel tidak dikira"],
+          ["Pemeriksaan kesihatan", "RM1,000", "Pemeriksaan penuh, ujian saringan, alat ujian kendiri atau konsultasi kesihatan mental, dalam pelepasan perubatan RM10,000"],
+          ["Skim Persaraan Swasta", "RM3,000", "Caruman anda sendiri ke dana PRS yang diluluskan"],
+          ["SSPN", "RM8,000", "Simpanan bersih untuk anak tahun ini: simpanan tolak pengeluaran"],
+          ["Pengecas EV, CCTV, mesin sisa makanan", "RM2,500", "Pembelian dan pemasangan di rumah anda"],
+        ],
+        note: "Had mengikut senarai pelepasan LHDN bagi TT 2026, seperti dirumuskan dalam Buku Panduan Cukai Malaysia 2026/2027 PwC. Zakat ialah rebat berasingan, terhad kepada cukai yang perlu dibayar.",
+      },
+      examples: [
+        {
+          title: "Gaji RM72,000, gaya hidup dan sukan",
+          given: ["Pendapatan: RM72,000", "Pelepasan sedia ada: RM13,000", "Telefon baharu RM2,500 dan gim RM1,000 sebelum 31 Disember"],
+          result: "Pendapatan bercukai turun daripada RM59,000 kepada RM55,500, dan cukai turun daripada RM2,490 kepada RM2,105: jimat RM385.",
+        },
+        {
+          title: "Tambah PRS dan zakat",
+          given: ["Sama seperti di atas", "Caruman PRS: RM3,000", "Zakat dibayar: RM500"],
+          result: "Cukai selepas tiga pelepasan ialah RM1,775, dan zakat RM500 menjadikannya RM1,275: RM1,215 kurang berbanding tidak berbuat apa-apa.",
+        },
+        {
+          title: "Pendapatan RM45,000 dengan rebat RM400",
+          given: ["Pendapatan: RM45,000", "Pelepasan sedia ada: RM13,000", "Perbelanjaan gaya hidup: RM2,500"],
+          result: "Cukai turun daripada RM110 kepada RM35 selepas rebat individu RM400, jimat RM75.",
+        },
+      ],
+      faq: [
+        {
+          question: "Adakah 31 Disember benar-benar tarikh akhir pelepasan TT 2026?",
+          answer: "Ya. TT 2026 meliputi pendapatan dan perbelanjaan dari 1 Januari hingga 31 Disember 2026. Bayaran pada 1 Januari 2027 dikira bagi TT 2027.",
+        },
+        {
+          question: "Adakah pelepasan pelancongan domestik meliputi hotel?",
+          answer: "Tidak. Pelepasan RM1,000 bagi TT 2026 meliputi yuran masuk tarikan pelancongan dan yuran program seni atau budaya. Penginapan hotel hanya diliputi oleh pelepasan terdahulu bagi 2020 hingga 2022.",
+        },
+        {
+          question: "Mana lebih baik, bayar zakat atau belanja untuk pelepasan?",
+          answer: "RM1 zakat mengurangkan RM1 cukai, manakala RM1 pelepasan hanya menjimatkan kadar cukai tertinggi anda, antara 0% dan 30%. Jika anda memang wajib berzakat, membayarnya sebelum 31 Disember ialah langkah cukai paling berkesan.",
+        },
+        {
+          question: "Perlukah saya hantar resit bersama e-Filing?",
+          answer: "Tidak. Anda masukkan jumlah dalam e-Filing dan simpan resit sendiri selama tujuh tahun. LHDN boleh memintanya semasa audit.",
+        },
+      ],
+      related: ["tax", "zakat", "salary"],
+      lastReviewed: "2026-12-25",
+    },
+  },
+  savings: {
+    en: {
+      intro:
+        "Pick a savings goal for 2027, such as an emergency fund, a wedding, a car down payment or Hari Raya, and the calculator shows how much to put away each month to reach it. It counts what you have already saved and the return your money earns on the way, from a savings account with no return, a 12-month fixed deposit at the best bank board rate we track, or ASB at its 2026 rate of 6.00 sen per unit. Change the months to see how a longer runway lowers the monthly amount.",
+      howItWorks: {
+        heading: "How the savings goal calculator works",
+        paragraphs: [
+          "The calculator assumes you deposit the same amount at the end of every month and that returns compound monthly at the annual rate you choose. It first grows what you have already saved to the end date, then works out the monthly deposit that covers the rest of the goal, rounded up to the next sen so you don't fall short.",
+          "With no return, the monthly amount is simply the gap divided by the months. A return lowers it a little: on a RM12,000 goal over 12 months, 3.5% a year cuts the monthly deposit from RM1,000 to about RM984, because the early deposits earn returns for longer.",
+          "Over a year the return matters far less than the habit. A standing instruction from your salary account on payday, into a separate account you don't spend from, does more for the goal than chasing an extra 0.5%.",
+          "Fixed deposit rates are the walk-in board rates printed by Maybank, CIMB, AmBank and Hong Leong Bank, checked on 21 December 2026. Promotional rates are often higher but change weekly. ASB is open to Malaysian Bumiputera only, and its past dividend is not a promise for 2027.",
+        ],
+      },
+      formula: {
+        heading: "Savings goal formula",
+        paragraphs: [
+          "Monthly rate r = annual rate ÷ 12. Months n. What you have saved grows to saved × (1 + r)^n.",
+          "Monthly deposit = (goal − saved × (1 + r)^n) × r ÷ ((1 + r)^n − 1). With no return, monthly deposit = (goal − saved) ÷ n.",
+        ],
+      },
+      examples: [
+        {
+          title: "RM10,000 emergency fund in 12 months, in a savings account",
+          given: ["Goal: RM10,000", "Already saved: RM0", "Return: 0%"],
+          result: "Put away RM833.34 a month, about RM192 a week.",
+        },
+        {
+          title: "RM12,000 in 12 months at 3.5%",
+          given: ["Goal: RM12,000", "Already saved: RM0", "Return: 3.5% a year"],
+          result: "Put away RM984.06 a month: RM11,808.72 from you and about RM191 in returns.",
+        },
+        {
+          title: "Halfway there already",
+          given: ["Goal: RM10,000", "Already saved: RM5,000", "Months: 10", "Return: 0%"],
+          result: "Put away RM500 a month to close the RM5,000 gap.",
+        },
+      ],
+      faq: [
+        {
+          question: "How much should I keep as an emergency fund?",
+          answer: "A common rule is three to six months of essential spending: rent or loan, food, transport, bills and insurance. Start with one month if six feels far away, and raise the goal once you reach it.",
+        },
+        {
+          question: "Should I use a fixed deposit or ASB for my goal?",
+          answer: "A fixed deposit locks the rate for its tenure and is protected by PIDM up to RM250,000 per bank. ASB has paid 5.75 to 6.00 sen in recent years but its dividend is declared each December and is not guaranteed. For money you need on a set date, certainty usually matters more than a higher expected return.",
+        },
+        {
+          question: "What if I can't afford the monthly amount?",
+          answer: "Add months rather than giving up the goal. Moving a RM10,000 goal from 12 to 18 months lowers the monthly deposit from about RM833 to about RM556.",
+        },
+      ],
+      related: ["fd", "asb", "salary"],
+      lastReviewed: "2026-12-25",
+    },
+    ms: {
+      intro:
+        "Pilih satu matlamat simpanan bagi 2027, seperti dana kecemasan, majlis perkahwinan, wang pendahuluan kereta atau persiapan Hari Raya, dan kalkulator ini menunjukkan berapa yang perlu disimpan setiap bulan untuk mencapainya. Ia mengambil kira simpanan sedia ada dan pulangan yang diperoleh sepanjang tempoh, sama ada akaun simpanan tanpa pulangan, simpanan tetap 12 bulan pada kadar papan bank terbaik yang kami pantau, atau ASB pada kadar 2026 iaitu 6.00 sen seunit. Ubah bilangan bulan untuk melihat bagaimana tempoh yang lebih panjang mengurangkan jumlah bulanan.",
+      howItWorks: {
+        heading: "Cara kalkulator matlamat simpanan berfungsi",
+        paragraphs: [
+          "Kalkulator ini menganggap anda menyimpan jumlah yang sama pada akhir setiap bulan dan pulangan dikompaun bulanan pada kadar tahunan yang dipilih. Ia terlebih dahulu mengira nilai simpanan sedia ada pada tarikh akhir, kemudian mengira simpanan bulanan untuk menampung baki matlamat, dibundarkan ke sen berikutnya supaya anda tidak terkurang.",
+          "Tanpa pulangan, jumlah bulanan ialah baki matlamat dibahagi bilangan bulan. Pulangan menurunkannya sedikit: bagi matlamat RM12,000 dalam 12 bulan, kadar 3.5% setahun menurunkan simpanan bulanan daripada RM1,000 kepada kira-kira RM984, kerana simpanan awal menjana pulangan lebih lama.",
+          "Dalam tempoh setahun, tabiat jauh lebih penting daripada kadar pulangan. Arahan tetap dari akaun gaji pada hari gaji, ke akaun berasingan yang tidak digunakan untuk berbelanja, lebih membantu berbanding mengejar tambahan 0.5%.",
+          "Kadar simpanan tetap ialah kadar papan untuk pelanggan biasa yang diterbitkan oleh Maybank, CIMB, AmBank dan Hong Leong Bank, disemak pada 21 Disember 2026. Kadar promosi selalunya lebih tinggi tetapi berubah setiap minggu. ASB terbuka kepada Bumiputera Malaysia sahaja, dan dividen lalu bukan jaminan bagi 2027.",
+        ],
+      },
+      formula: {
+        heading: "Formula matlamat simpanan",
+        paragraphs: [
+          "Kadar bulanan r = kadar tahunan ÷ 12. Bilangan bulan n. Simpanan sedia ada berkembang menjadi simpanan × (1 + r)^n.",
+          "Simpanan bulanan = (matlamat − simpanan × (1 + r)^n) × r ÷ ((1 + r)^n − 1). Tanpa pulangan, simpanan bulanan = (matlamat − simpanan) ÷ n.",
+        ],
+      },
+      examples: [
+        {
+          title: "Dana kecemasan RM10,000 dalam 12 bulan, dalam akaun simpanan",
+          given: ["Matlamat: RM10,000", "Simpanan sedia ada: RM0", "Pulangan: 0%"],
+          result: "Simpan RM833.34 sebulan, kira-kira RM192 seminggu.",
+        },
+        {
+          title: "RM12,000 dalam 12 bulan pada 3.5%",
+          given: ["Matlamat: RM12,000", "Simpanan sedia ada: RM0", "Pulangan: 3.5% setahun"],
+          result: "Simpan RM984.06 sebulan: RM11,808.72 daripada anda dan kira-kira RM191 pulangan.",
+        },
+        {
+          title: "Sudah separuh jalan",
+          given: ["Matlamat: RM10,000", "Simpanan sedia ada: RM5,000", "Tempoh: 10 bulan", "Pulangan: 0%"],
+          result: "Simpan RM500 sebulan untuk menutup baki RM5,000.",
+        },
+      ],
+      faq: [
+        {
+          question: "Berapa banyak dana kecemasan yang patut disimpan?",
+          answer: "Panduan biasa ialah tiga hingga enam bulan perbelanjaan asas: sewa atau pinjaman, makanan, pengangkutan, bil dan insurans. Mulakan dengan sebulan jika enam bulan terasa jauh, dan naikkan matlamat apabila sudah tercapai.",
+        },
+        {
+          question: "Patutkah saya guna simpanan tetap atau ASB untuk matlamat ini?",
+          answer: "Simpanan tetap mengunci kadar sepanjang tempoh dan dilindungi PIDM sehingga RM250,000 bagi setiap bank. ASB membayar 5.75 hingga 6.00 sen sejak beberapa tahun lalu, tetapi dividennya diumumkan setiap Disember dan tidak dijamin. Bagi wang yang diperlukan pada tarikh tertentu, kepastian biasanya lebih penting daripada jangkaan pulangan yang lebih tinggi.",
+        },
+        {
+          question: "Bagaimana jika saya tidak mampu jumlah bulanan itu?",
+          answer: "Tambah bilangan bulan dan jangan lepaskan matlamat. Memanjangkan matlamat RM10,000 daripada 12 kepada 18 bulan menurunkan simpanan bulanan daripada kira-kira RM833 kepada kira-kira RM556.",
+        },
+      ],
+      related: ["fd", "asb", "salary"],
+      lastReviewed: "2026-12-25",
+    },
+  },
   salary: {
     en: {
       intro:

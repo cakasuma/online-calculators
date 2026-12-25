@@ -12,7 +12,7 @@
 
 import type { Locale } from "@/lib/i18n";
 
-export type PartnerSlot = "fd" | "asb";
+export type PartnerSlot = "fd" | "asb" | "taxrelief" | "savings";
 
 export interface PartnerOffer {
   id: string;
@@ -30,6 +30,10 @@ export const PARTNER_OFFERS: Record<PartnerSlot, PartnerOffer[]> = {
   fd: [],
   // Planned: a "park the dividend" savings or money-market offer.
   asb: [],
+  // Planned: a PRS provider or an insurer's medical check-up offer, if one is approved.
+  taxrelief: [],
+  // Planned: the same savings account offer as the FD slot (UOB, RM35 per new account).
+  savings: [],
 };
 
 export function offersFor(slot: PartnerSlot): PartnerOffer[] {

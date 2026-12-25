@@ -29,6 +29,8 @@ export const CALCULATOR_KEYS = [
   "carloan",
   "fd",
   "asb",
+  "yearend",
+  "savings",
   "currency",
 ] as const;
 

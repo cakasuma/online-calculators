@@ -1682,6 +1682,30 @@ const translations = {
     id: "Distribusi ASB Anda sebesar 6,00 sen per unit, dari rata-rata saldo minimum bulanan.",
   },
   "tools.asb-dividend-calculator.badge": { en: "New", ms: "Baharu", id: "Baru" },
+  "nav.yearend": { en: "Year-End Tax Relief", ms: "Pelepasan Cukai Hujung Tahun", id: "Keringanan Pajak Akhir Tahun" },
+  "tools.year-end-tax-relief.name": {
+    en: "Last-Minute Tax Relief Planner",
+    ms: "Perancang Pelepasan Cukai Saat Akhir",
+    id: "Perencana Keringanan Pajak Akhir Tahun",
+  },
+  "tools.year-end-tax-relief.desc": {
+    en: "What you can still pay before 31 December to cut your YA 2026 tax, and how much it saves.",
+    ms: "Apa yang masih boleh dibayar sebelum 31 Disember untuk mengurangkan cukai TT 2026, dan berapa yang dijimatkan.",
+    id: "Apa yang masih bisa dibayar sebelum 31 Desember untuk mengurangi pajak Malaysia YA 2026.",
+  },
+  "tools.year-end-tax-relief.badge": { en: "New", ms: "Baharu", id: "Baru" },
+  "nav.savings": { en: "Savings Goal", ms: "Matlamat Simpanan", id: "Target Tabungan" },
+  "tools.savings-goal-calculator.name": {
+    en: "New Year Savings Goal Calculator",
+    ms: "Kalkulator Matlamat Simpanan Tahun Baharu",
+    id: "Kalkulator Target Tabungan Tahun Baru",
+  },
+  "tools.savings-goal-calculator.desc": {
+    en: "The monthly amount that reaches your 2027 savings goal, with FD or ASB returns.",
+    ms: "Jumlah bulanan untuk capai matlamat simpanan 2027, dengan pulangan FD atau ASB.",
+    id: "Jumlah bulanan untuk mencapai target tabungan 2027.",
+  },
+  "tools.savings-goal-calculator.badge": { en: "New", ms: "Baharu", id: "Baru" },
 
   // ── Car loan calculator ──────────────────────────────────────────
   "carloan.title": { en: "Malaysia Car Loan Calculator", ms: "Kalkulator Pinjaman Kereta Malaysia", id: "Kalkulator Kredit Mobil Malaysia" },

@@ -64,6 +64,8 @@ const IncomeTaxCalculator = lazy(() => import("@/pages/IncomeTaxCalculator"));
 const CarLoanCalculator = lazy(() => import("@/pages/CarLoanCalculator"));
 const FixedDepositCalculator = lazy(() => import("@/pages/FixedDepositCalculator"));
 const AsbDividendCalculator = lazy(() => import("@/pages/AsbDividendCalculator"));
+const YearEndTaxRelief = lazy(() => import("@/pages/YearEndTaxRelief"));
+const SavingsGoalCalculator = lazy(() => import("@/pages/SavingsGoalCalculator"));
 const BmiCalculator = lazy(() => import("@/pages/BmiCalculator"));
 const CurrencyConverter = lazy(() => import("@/pages/CurrencyConverter"));
 const PrivacyPolicy = lazy(() => import("@/pages/PrivacyPolicy"));
@@ -231,7 +233,7 @@ function Layout() {
   }, [adsenseEnabled]);
 
   const handleCalculate = useCallback(
-    (calculator: "normal" | "scientific" | "faraid" | "salary" | "zakat" | "epf" | "housing" | "tax" | "bmi" | "carloan" | "fd" | "asb" | "currency") =>
+    (calculator: "normal" | "scientific" | "faraid" | "salary" | "zakat" | "epf" | "housing" | "tax" | "bmi" | "carloan" | "fd" | "asb" | "yearend" | "savings" | "currency") =>
       (expression: string, result: string, url?: string) => {
         history.add(calculator, expression, result, url);
       },
@@ -417,6 +419,14 @@ function Layout() {
           <Route path="/asb-dividend">
             <AsbDividendCalculator onCalculate={handleCalculate("asb")} />
             <CalculatorContent slug="asb" />
+          </Route>
+          <Route path="/year-end-tax-relief">
+            <YearEndTaxRelief onCalculate={handleCalculate("yearend")} />
+            <CalculatorContent slug="yearend" />
+          </Route>
+          <Route path="/savings-goal">
+            <SavingsGoalCalculator onCalculate={handleCalculate("savings")} />
+            <CalculatorContent slug="savings" />
           </Route>
           <Route path="/currency-converter">
             <CurrencyConverter onCalculate={handleCalculate("currency")} />

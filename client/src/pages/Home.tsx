@@ -7,7 +7,7 @@ import { blogArticles } from "@/config/blog";
 import { useLocale } from "@/hooks/use-locale";
 import { BlogArticleLink } from "@/components/BlogArticleLink";
 import { useHistory } from "@/hooks/use-history";
-import { CALCULATOR_PATHS, historyEntryPath } from "@/lib/history";
+import { CALCULATOR_PATHS, historyEntryPath, uniqueByPath } from "@/lib/history";
 import { calculateSalary } from "@/lib/malaysianPayroll";
 import { track } from "@/lib/analytics";
 import type { TranslationKey } from "@/lib/i18n";
@@ -18,6 +18,7 @@ const PRIMARY_STEPS = [
   { href: "/income-tax", slug: "income-tax-calculator", stepKey: "home.step.tax" },
   { href: "/epf-retirement", slug: "epf-calculator", stepKey: "home.step.epf" },
 ] as const;
+const SEASONAL_HREFS = ["/year-end-tax-relief", "/bonus", "/asb-dividend", "/savings-goal"];
 const SECONDARY_HREFS = ["/housing-loan", "/car-loan", "/fixed-deposit"];
 const ISLAMIC_HREFS = ["/faraid", "/zakat", "/wasiat"];
 const MORE_HREFS = ["/normal", "/scientific", "/bmi", "/currency-converter"];
@@ -74,7 +75,7 @@ function HeroPreviewCard() {
     { label: "SOCSO", value: r.monthlySocso },
     { label: "EIS", value: r.monthlyEis },
     { label: "SKBBK (Lindung 24 Jam)", value: r.monthlySkbbk },
-    { label: "PCB (Income Tax)", value: r.monthlyTax },
+    { label: t("home.preview.pcb"), value: r.monthlyTax },
   ];
   return (
     <div className="rounded-xl border border-border bg-card p-6 shadow-sm" aria-label={t("home.preview.caption")}>
@@ -126,7 +127,8 @@ export default function HomePage() {
   const { t } = useLocale();
   const [, setLocation] = useLocation();
   const { entries: historyEntries } = useHistory();
-  const recentEntries = historyEntries.slice(0, 3);
+  // The same scenario can be saved more than once; show each link once.
+  const recentEntries = uniqueByPath(historyEntries).slice(0, 3);
   const [gross, setGross] = useState("");
 
   function startSalary(event: React.FormEvent) {
@@ -157,7 +159,7 @@ export default function HomePage() {
                   value={gross}
                   onChange={(e) => setGross(e.target.value)}
                   placeholder={t("home.hero.inputLabel")}
-                  className="flex-1 h-12 rounded-lg border border-input bg-background px-4 text-base placeholder:text-muted-foreground outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/25"
+                  className="w-full sm:flex-1 h-12 rounded-lg border border-input bg-background px-4 text-base placeholder:text-muted-foreground outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/25"
                 />
                 <button
                   type="submit"
@@ -242,6 +244,14 @@ export default function HomePage() {
 
       <section className="hk-container py-14 space-y-12">
         <div>
+          <h2 className="text-[20px] sm:text-[22px] font-bold tracking-tight">{t("home.seasonal.title")}</h2>
+          <p className="mt-1 text-sm text-muted-foreground">{t("home.seasonal.desc")}</p>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {SEASONAL_HREFS.map((href) => <ToolCard key={href} href={href} />)}
+          </div>
+        </div>
+
+        <div>
           <h2 className="text-[20px] sm:text-[22px] font-bold tracking-tight">{t("home.secondary.title")}</h2>
           <p className="mt-1 text-sm text-muted-foreground">{t("home.secondary.desc")}</p>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -282,13 +292,13 @@ export default function HomePage() {
           <div className="flex items-center gap-3">
             <div className="w-1 h-8 rounded-full bg-primary shrink-0" aria-hidden="true" />
             <div>
-              <h2 className="text-[22px] sm:text-[26px] font-bold tracking-tight">Guides &amp; Education</h2>
-              <p className="text-sm text-muted-foreground mt-0.5">In-depth articles to help you understand the numbers</p>
+              <h2 className="text-[22px] sm:text-[26px] font-bold tracking-tight">{t("home.guides.heading")}</h2>
+              <p className="text-sm text-muted-foreground mt-0.5">{t("home.guides.desc")}</p>
             </div>
           </div>
           <Link href="/blog">
             <span className="hidden sm:flex items-center gap-1 text-sm font-semibold text-primary hover:underline underline-offset-2 cursor-pointer shrink-0">
-              See all guides
+              {t("home.guides.all")}
               <ArrowRight className="w-3.5 h-3.5" />
             </span>
           </Link>
@@ -335,7 +345,7 @@ export default function HomePage() {
           <Link href="/blog">
             <span className="flex items-center justify-center gap-1.5 text-sm font-semibold text-primary py-2 cursor-pointer">
               <BookOpen className="w-4 h-4" />
-              See all guides
+              {t("home.guides.all")}
             </span>
           </Link>
         </div>

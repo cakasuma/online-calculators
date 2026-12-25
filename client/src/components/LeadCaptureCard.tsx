@@ -6,8 +6,10 @@ import { Input } from "@/components/ui/input";
 import { apiRequest } from "@/lib/queryClient";
 import { getUtmParams, recordServerEvent, track } from "@/lib/analytics";
 import { useLocale } from "@/hooks/use-locale";
+import type { CALCULATOR_KEYS } from "../../../shared/schema";
 
-type Calculator = "faraid" | "wasiat" | "zakat" | "salary" | "normal" | "scientific" | "epf" | "housing" | "tax" | "bmi" | "carloan" | "fd" | "currency";
+// Keep in step with the server: /api/leads accepts only these calculators.
+type Calculator = (typeof CALCULATOR_KEYS)[number];
 type Intent = "consult" | "reminder" | "partner" | "newsletter" | "report";
 
 export interface LeadCaptureCardProps {
@@ -39,8 +41,8 @@ export function LeadCaptureCard({
   title,
   description,
   ctaLabel,
-  successTitle = "Thanks — we'll be in touch.",
-  successMessage = "Check your inbox in the next few minutes.",
+  successTitle,
+  successMessage,
   emailPlaceholder = "you@example.com",
   showPhone = false,
   phonePlaceholder = "+60 12 345 6789",
@@ -130,8 +132,8 @@ export function LeadCaptureCard({
             <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
           </div>
           <div className="flex-1">
-            <p className="text-sm font-semibold">{successTitle}</p>
-            <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{successMessage}</p>
+            <p className="text-sm font-semibold">{successTitle ?? t("lead.success.title")}</p>
+            <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{successMessage ?? t("lead.success.desc")}</p>
           </div>
         </CardContent>
       </Card>

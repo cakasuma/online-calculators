@@ -12,6 +12,12 @@
       "destination": "https://hellokalku.com/:path*",
       "permanent": true
     },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "calculator.amammustofa.com" }],
+      "destination": "https://hellokalku.com/:path*",
+      "permanent": true
+    },
     { "source": "/", "destination": "/en", "permanent": true },
     { "source": "/salary", "destination": "/en/salary", "permanent": true },
     { "source": "/normal", "destination": "/en/normal", "permanent": true },

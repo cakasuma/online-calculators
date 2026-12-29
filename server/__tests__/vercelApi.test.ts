@@ -81,6 +81,21 @@ describe("deployment config", () => {
     }
   });
 
+  it("the old calculator.amammustofa.com link still forwards to hellokalku.com", () => {
+    const rule = vercel.redirects.find((r: { has?: { value: string }[] }) =>
+      r.has?.some((h) => h.value === "calculator.amammustofa.com"),
+    );
+    expect(rule).toMatchObject({
+      source: "/:path*",
+      destination: "https://hellokalku.com/:path*",
+      permanent: true,
+    });
+    // It must come before the path redirects so "/" goes to hellokalku.com, not /en on the old host.
+    expect(vercel.redirects.indexOf(rule)).toBeLessThan(
+      vercel.redirects.findIndex((r: { source: string; has?: unknown[] }) => r.source === "/" && !r.has),
+    );
+  });
+
   it("the catch-all 404 rewrite does not match /api/*", () => {
     const catchAll = vercel.rewrites.find((r: { destination: string }) => r.destination === "/404");
     // Vercel anchors the source; emulate with ^…$ against the request path.

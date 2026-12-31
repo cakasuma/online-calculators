@@ -18,7 +18,7 @@ const PRIMARY_STEPS = [
   { href: "/income-tax", slug: "income-tax-calculator", stepKey: "home.step.tax" },
   { href: "/epf-retirement", slug: "epf-calculator", stepKey: "home.step.epf" },
 ] as const;
-const SEASONAL_HREFS = ["/year-end-tax-relief", "/bonus", "/asb-dividend", "/savings-goal"];
+const SEASONAL_HREFS = ["/zakat-pendapatan", "/bonus", "/asb-dividend", "/savings-goal"];
 const SECONDARY_HREFS = ["/housing-loan", "/car-loan", "/fixed-deposit"];
 const ISLAMIC_HREFS = ["/faraid", "/zakat", "/wasiat"];
 const MORE_HREFS = ["/normal", "/scientific", "/bmi", "/currency-converter"];

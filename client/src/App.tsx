@@ -57,6 +57,7 @@ const ScientificCalculator = lazy(() => import("@/pages/ScientificCalculator"));
 const FaraidCalculator = lazy(() => import("@/pages/FaraidCalculator"));
 const WasiatGuide = lazy(() => import("@/pages/WasiatGuide"));
 const ZakatCalculator = lazy(() => import("@/pages/ZakatCalculator"));
+const ZakatPendapatanCalculator = lazy(() => import("@/pages/ZakatPendapatanCalculator"));
 const SalaryCalculator = lazy(() => import("@/pages/SalaryCalculator"));
 const EpfCalculator = lazy(() => import("@/pages/EpfCalculator"));
 const HousingLoanCalculator = lazy(() => import("@/pages/HousingLoanCalculator"));
@@ -236,7 +237,7 @@ function Layout() {
   }, [adsenseEnabled]);
 
   const handleCalculate = useCallback(
-    (calculator: "normal" | "scientific" | "faraid" | "salary" | "zakat" | "epf" | "housing" | "tax" | "bmi" | "carloan" | "fd" | "asb" | "yearend" | "savings" | "bonus" | "currency") =>
+    (calculator: "normal" | "scientific" | "faraid" | "salary" | "zakat" | "epf" | "housing" | "tax" | "bmi" | "carloan" | "fd" | "asb" | "yearend" | "savings" | "bonus" | "zakatincome" | "currency") =>
       (expression: string, result: string, url?: string) => {
         history.add(calculator, expression, result, url);
       },
@@ -465,6 +466,10 @@ function Layout() {
           <Route path="/zakat">
             <ZakatCalculator onCalculate={handleCalculate("zakat")} />
             <CalculatorContent slug="zakat" />
+          </Route>
+          <Route path="/zakat-pendapatan">
+            <ZakatPendapatanCalculator onCalculate={handleCalculate("zakatincome")} />
+            <CalculatorContent slug="zakatincome" />
           </Route>
           <Route path="/blog" component={Blog} />
           <Route path="/blog/:slug">

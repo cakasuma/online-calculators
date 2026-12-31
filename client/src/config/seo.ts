@@ -21,6 +21,8 @@ export type RouteSlug =
   | "yearend"
   | "savings"
   | "bonus"
+  /** /zakat-pendapatan: income zakat by state. */
+  | "zakatincome"
   | "bmi"
   | "currency"
   /** Per-pair currency converter pages, e.g. "fx-usd-myr". */
@@ -377,6 +379,38 @@ export const routes: RouteSeoEntry[] = [
         description: "Sisa bonus 2027 setelah EPF dan pajak Malaysia, dengan tarif Budget 2027.",
         heading: "Kalkulator bonus Malaysia 2027",
         tagline: "Sisa bonus Anda setelah EPF dan pajak, dengan tarif Budget 2027 Malaysia.",
+      },
+    },
+  },
+  {
+    slug: "zakatincome",
+    path: "/zakat-pendapatan",
+    prerender: true,
+    sitemap: { priority: 0.85, changefreq: "monthly" },
+    copy: {
+      en: {
+        title: "Zakat on Income Calculator by State 2027: Nisab and Method | HelloKalku",
+        description:
+          "Work out zakat on your salary for all 14 Malaysian states: LZS, PPZ-MAIWP, MAINJ, LZNK and more. Latest nisab from each state's own site, gross or net method, yearly and monthly amounts.",
+        keywords:
+          "zakat on income malaysia, income zakat calculator, zakat pendapatan calculator, nisab 2027, zakat selangor calculator, ppz zakat calculator, zakat salary malaysia",
+        heading: "Zakat on income by state, 2027",
+        tagline: "Your yearly and monthly income zakat with your state's nisab and method, before Ramadan.",
+      },
+      ms: {
+        title: "Kalkulator Zakat Pendapatan Ikut Negeri 2027: Nisab dan Kaedah | HelloKalku",
+        description:
+          "Kira zakat pendapatan bagi 14 negeri: LZS Selangor, PPZ-MAIWP, MAINJ Johor, LZNK Kedah dan lain-lain. Nisab terkini daripada laman rasmi setiap negeri, kaedah kasar atau bersih, jumlah setahun dan sebulan.",
+        keywords:
+          "kalkulator zakat pendapatan, kira zakat pendapatan, nisab zakat 2027, zakat pendapatan selangor, zakat pendapatan wilayah, zakat gaji, zakat pendapatan johor, nisab zakat pendapatan",
+        heading: "Kalkulator zakat pendapatan ikut negeri 2027",
+        tagline: "Zakat pendapatan setahun dan sebulan mengikut nisab dan kaedah negeri anda, sebelum Ramadan.",
+      },
+      id: {
+        title: "Kalkulator Zakat Penghasilan Malaysia per Negara Bagian | HelloKalku",
+        description: "Zakat penghasilan dengan nisab dan metode tiap negara bagian Malaysia.",
+        heading: "Zakat penghasilan per negara bagian Malaysia",
+        tagline: "Zakat penghasilan setahun dan sebulan dengan nisab negara bagian Malaysia.",
       },
     },
   },

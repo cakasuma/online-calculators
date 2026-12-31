@@ -235,7 +235,7 @@ const SHARED_COPY: Record<Locale, {
 
 const TOOL_LINK_HREFS: string[][] = [
   ["/salary", "/income-tax", "/epf-retirement", "/bonus"],
-  ["/year-end-tax-relief", "/savings-goal", "/asb-dividend"],
+  ["/zakat-pendapatan", "/savings-goal", "/asb-dividend", "/year-end-tax-relief"],
   ["/housing-loan", "/car-loan", "/fixed-deposit"],
   ["/zakat", "/faraid", "/wasiat"],
   ["/normal", "/scientific", "/bmi", "/currency-converter"],
@@ -314,7 +314,7 @@ const HOME_COPY: Record<Locale, {
     builtBy: "Built by Mustofa Amami, see our",
     methodology: "methodology",
     seasonHeading: "This season",
-    seasonIntro: "Money decisions with a deadline: tax reliefs you can still claim before 31 December, your 2027 bonus after EPF and tax, a New Year savings goal, and the ASB dividend.",
+    seasonIntro: "Money decisions with a deadline: zakat on your income with your state's nisab before Ramadan, your 2027 bonus after EPF and tax, a New Year savings goal, and the ASB dividend.",
     moneyHeading: "Loans, savings and Islamic finance",
     guidesHeading: "Learn how the numbers work",
   },
@@ -331,7 +331,7 @@ const HOME_COPY: Record<Locale, {
     builtBy: "Dibina oleh Mustofa Amami, lihat",
     methodology: "kaedah kami",
     seasonHeading: "Musim ini",
-    seasonIntro: "Keputusan wang yang ada tarikh akhir: pelepasan cukai yang masih boleh dituntut sebelum 31 Disember, bonus 2027 anda selepas EPF dan cukai, matlamat simpanan Tahun Baharu, dan dividen ASB.",
+    seasonIntro: "Keputusan wang yang ada tarikh akhir: zakat pendapatan mengikut nisab negeri anda sebelum Ramadan, bonus 2027 anda selepas EPF dan cukai, matlamat simpanan Tahun Baharu, dan dividen ASB.",
     moneyHeading: "Pinjaman, simpanan dan kewangan Islam",
     guidesHeading: "Fahami cara angka dikira (panduan dalam bahasa Inggeris)",
   },
@@ -348,7 +348,7 @@ const HOME_COPY: Record<Locale, {
     builtBy: "Dibuat oleh Mustofa Amami, lihat",
     methodology: "metodologi kami",
     seasonHeading: "Musim ini",
-    seasonIntro: "Keputusan uang yang punya tenggat: keringanan pajak sebelum 31 Desember, bonus 2027 setelah EPF dan pajak, target tabungan Tahun Baru, dan dividen ASB.",
+    seasonIntro: "Keputusan uang yang punya tenggat: zakat penghasilan sebelum Ramadan, bonus 2027 setelah EPF dan pajak, target tabungan Tahun Baru, dan dividen ASB.",
     moneyHeading: "Pinjaman, tabungan dan keuangan Islam",
     guidesHeading: "Pelajari cara angka dihitung (panduan dalam bahasa Inggris)",
   },
@@ -369,7 +369,7 @@ function renderHome(locale: Locale, copy: { heading?: string; tagline?: string }
         <p>${escapeHtml(copy.tagline ?? "")} ${escapeHtml(home.intro)}</p>
         <h2>${escapeHtml(home.seasonHeading)}</h2>
         <p>${escapeHtml(home.seasonIntro)}</p>
-        <ul>${toolsFor(["/year-end-tax-relief", "/bonus", "/savings-goal", "/asb-dividend"]).map(line).join("")}</ul>
+        <ul>${toolsFor(["/zakat-pendapatan", "/bonus", "/savings-goal", "/asb-dividend"]).map(line).join("")}</ul>
         <h2>${escapeHtml(home.stepsHeading)}</h2>
         <ol>
           ${step(salary, home.steps[0])}

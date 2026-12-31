@@ -28,6 +28,9 @@ export const NOINDEX_REASONS: Partial<Record<RouteSlug, Partial<Record<Locale, s
   yearend: {
     id: "Covers Malaysian LHDN reliefs for YA 2026; Indonesian taxpayers follow DJP rules, so the page has no Indonesian audience.",
   },
+  zakatincome: {
+    id: "Covers Malaysian state zakat bodies and their ringgit nisab; Indonesian zakat penghasilan follows BAZNAS rules, so the page has no Indonesian audience.",
+  },
   bonus: {
     id: "Uses Malaysian EPF and LHDN YA 2027 rates; Indonesian bonuses (THR) follow different rules, so the page has no Indonesian audience.",
   },

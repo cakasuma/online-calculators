@@ -9,6 +9,7 @@ import type { Locale } from "@/lib/i18n";
 import type { RouteSlug } from "@/config/seo";
 import { buildCurrencyContent } from "./currencyPairs";
 import { boardRateContentTable } from "../lib/fdBoardRates";
+import { zakatStatesContentRows } from "../lib/zakatPendapatan";
 
 export interface ContentSection {
   heading: string;
@@ -635,6 +636,130 @@ export const calculatorContent: ContentMap = {
       ],
       related: ["salary", "tax", "savings"],
       lastReviewed: "2026-12-25",
+    },
+  },
+  zakatincome: {
+    en: {
+      intro:
+        "Work out zakat on your salary the way your own state counts it. Each of Malaysia's 14 state zakat bodies sets its own nisab, the yearly income at which zakat on income becomes due, and most let you choose between 2.5% of your gross income and 2.5% of your income after basic household needs. Pick your state, enter your monthly salary and any other income, and the calculator shows the zakat for the year, the monthly amount for a salary deduction, and whether you reach the nisab. Many people settle their zakat before Ramadan, which is expected to begin around 8 February 2027, subject to the official announcement.",
+      howItWorks: {
+        heading: "How zakat on income is worked out",
+        paragraphs: [
+          "Your yearly income is your monthly gross salary times twelve, plus bonuses, side income, rental and similar earnings. Under the gross method, often called tanpa tolakan, zakat is 2.5% of that whole amount, as long as it reaches your state's nisab. This is the basis in the 2003 ruling of the National Fatwa Council's Muzakarah that PPZ-MAIWP cites on its site.",
+          "Under the net method, dengan tolakan, you first take off what your state allows for basic needs: an amount for yourself, for each spouse and child, your EPF contribution, support you give your parents and, in some states, Tabung Haji savings, medical and education costs. Zakat is 2.5% of what is left, again only if that reaches the nisab.",
+          "The nisab is the value of 85 grams of gold. Some states fix one figure for the year, such as PPZ-MAIWP's RM33,996 for 2026. Others follow the current gold price and change it during the year. Where a state shows no ringgit figure we could read, the calculator uses 85 grams at today's gold price, and you can type in your state's figure instead.",
+          "The figures in the table below were read on each state body's own website on 31 December 2026. No state had published its 2027 nisab by then, so these are the latest figures each body showed. When a state publishes its 2027 nisab, the table is updated. Your state zakat body's own assessment always decides what you pay.",
+        ],
+      },
+      rateTable: {
+        heading: "Nisab and methods by state",
+        caption: "Read on each state zakat body's own site on 31 December 2026. A method marked not stated means we couldn't confirm it on a page we could read, not that the state rejects it.",
+        columns: ["State", "Zakat body", "Latest nisab", "Methods"],
+        rows: zakatStatesContentRows("en"),
+        note: "Deduction amounts published by the states: Johor allows RM9,000 for yourself, RM3,000 per wife and RM1,000 per child; Melaka RM8,000, RM5,000 and RM1,000 with EPF at 11%; Negeri Sembilan RM4,000 per wife and RM2,000 per child (RM8,000 at university, RM6,000 for an OKU child); Penang RM3,000 for one wife and RM1,000 per child. Kedah and Perlis show amounts only in worked examples.",
+      },
+      examples: [
+        {
+          title: "Selangor, gross method",
+          given: ["Monthly gross salary: RM5,000", "No other income", "Nisab: RM38,748"],
+          result: "Yearly income is RM60,000, above the nisab, so zakat is RM1,500 for the year, or RM125 a month by salary deduction.",
+        },
+        {
+          title: "Johor, net method, married with two children",
+          given: ["Monthly gross salary: RM6,000", "Deductions: self RM9,000, wife RM3,000, two children RM2,000, EPF RM7,920", "Nisab: RM45,259.18"],
+          result: "RM72,000 less RM21,920 of deductions leaves RM50,080, above the nisab, so zakat is RM1,252 for the year, about RM104.33 a month.",
+        },
+        {
+          title: "Federal Territories, below the nisab",
+          given: ["Monthly gross salary: RM2,500", "Nisab: RM33,996"],
+          result: "Yearly income is RM30,000, RM3,996 below the nisab, so zakat on income isn't due. You can still give sedekah.",
+        },
+      ],
+      faq: [
+        {
+          question: "Should I use the gross or the net method?",
+          answer: "Both are accepted by most state bodies. The gross method is simpler and gives a higher amount. The net method takes off basic needs your state allows first. If you are unsure, your state zakat body's own calculator or counter can advise you.",
+        },
+        {
+          question: "Is zakat on my income a tax rebate?",
+          answer: "Yes. Under section 6A(3) of the Income Tax Act 1967, zakat paid to your state's religious authority, with its receipt, is a rebate against your income tax for that year, up to the tax you owe. Any amount above your tax is not refunded or carried forward.",
+        },
+        {
+          question: "Has the 2027 nisab been announced?",
+          answer: "Not as of 31 December 2026 for any state we checked. States that fix a yearly figure usually announce it early in the year, and states that follow the gold price update it as the price moves. We update this page as they publish.",
+        },
+        {
+          question: "Can I pay monthly instead of once a year?",
+          answer: "Yes. Most state bodies run a salary deduction scheme (Skim Potongan Gaji) through your employer, and you can also pay online each month. The monthly figure above is the yearly zakat divided by twelve.",
+        },
+        {
+          question: "Which state do I pay to?",
+          answer: "Usually the state where you live or work. If your employer runs a salary deduction, it goes to the state body the employer has registered with. Ask your HR or your state body if you have moved.",
+        },
+      ],
+      related: ["zakat", "tax", "salary"],
+      lastReviewed: "2026-12-31",
+    },
+    ms: {
+      intro:
+        "Kira zakat atas gaji anda mengikut cara negeri anda sendiri mengiranya. Setiap satu daripada 14 badan zakat negeri di Malaysia menetapkan nisabnya sendiri, iaitu jumlah pendapatan setahun yang mewajibkan zakat pendapatan, dan kebanyakannya membenarkan anda memilih antara 2.5% daripada pendapatan kasar atau 2.5% daripada pendapatan selepas keperluan asas isi rumah. Pilih negeri anda, masukkan gaji bulanan dan pendapatan lain, dan kalkulator ini menunjukkan zakat setahun, jumlah bulanan untuk potongan gaji, dan sama ada anda mencapai nisab. Ramai yang menjelaskan zakat sebelum Ramadan, yang dijangka bermula sekitar 8 Februari 2027, tertakluk kepada pengumuman rasmi.",
+      howItWorks: {
+        heading: "Cara zakat pendapatan dikira",
+        paragraphs: [
+          "Pendapatan setahun anda ialah gaji kasar bulanan darab dua belas, ditambah bonus, pendapatan sampingan, sewa dan pendapatan seumpamanya. Dengan kaedah kasar, atau tanpa tolakan, zakat ialah 2.5% daripada keseluruhan jumlah itu, asalkan ia mencapai nisab negeri anda. Inilah asas dalam keputusan Muzakarah Jawatankuasa Fatwa Kebangsaan tahun 2003 yang dipetik oleh PPZ-MAIWP di lamannya.",
+          "Dengan kaedah bersih, atau dengan tolakan, anda terlebih dahulu menolak apa yang dibenarkan negeri anda bagi keperluan asas: amaun untuk diri sendiri, setiap pasangan dan anak, caruman KWSP, pemberian kepada ibu bapa dan, di sesetengah negeri, simpanan Tabung Haji, kos perubatan dan pendidikan. Zakat ialah 2.5% daripada bakinya, juga hanya jika baki itu mencapai nisab.",
+          "Nisab ialah nilai 85 gram emas. Sesetengah negeri menetapkan satu angka bagi setahun, seperti RM33,996 oleh PPZ-MAIWP bagi 2026. Negeri lain mengikut harga emas semasa dan mengubahnya sepanjang tahun. Jika negeri tidak memaparkan angka ringgit yang dapat kami baca, kalkulator menggunakan 85 gram pada harga emas hari ini, dan anda boleh memasukkan angka negeri anda.",
+          "Angka dalam jadual di bawah dibaca di laman rasmi setiap badan zakat negeri pada 31 Disember 2026. Belum ada negeri yang menerbitkan nisab 2027 pada tarikh itu, jadi ini ialah angka terkini yang dipaparkan setiap badan. Jadual dikemas kini apabila negeri menerbitkan nisab 2027. Taksiran badan zakat negeri anda sendiri yang menentukan jumlah sebenar.",
+        ],
+      },
+      rateTable: {
+        heading: "Nisab dan kaedah mengikut negeri",
+        caption: "Dibaca di laman rasmi setiap badan zakat negeri pada 31 Disember 2026. Kaedah bertanda tidak dinyatakan bermaksud kami tidak dapat mengesahkannya di laman yang dapat dibaca, bukan bermaksud negeri itu menolaknya.",
+        columns: ["Negeri", "Badan zakat", "Nisab terkini", "Kaedah"],
+        rows: zakatStatesContentRows("ms"),
+        note: "Amaun tolakan yang diterbitkan negeri: Johor membenarkan RM9,000 untuk diri, RM3,000 seorang isteri dan RM1,000 seorang anak; Melaka RM8,000, RM5,000 dan RM1,000 dengan KWSP 11%; Negeri Sembilan RM4,000 seorang isteri dan RM2,000 seorang anak (RM8,000 di IPT, RM6,000 bagi anak OKU); Pulau Pinang RM3,000 bagi seorang isteri dan RM1,000 seorang anak. Kedah dan Perlis memaparkan amaun dalam contoh pengiraan sahaja.",
+      },
+      examples: [
+        {
+          title: "Selangor, kaedah kasar",
+          given: ["Gaji kasar bulanan: RM5,000", "Tiada pendapatan lain", "Nisab: RM38,748"],
+          result: "Pendapatan setahun RM60,000, melebihi nisab, jadi zakat ialah RM1,500 setahun, atau RM125 sebulan melalui potongan gaji.",
+        },
+        {
+          title: "Johor, kaedah bersih, berkahwin dengan dua anak",
+          given: ["Gaji kasar bulanan: RM6,000", "Tolakan: diri RM9,000, isteri RM3,000, dua anak RM2,000, KWSP RM7,920", "Nisab: RM45,259.18"],
+          result: "RM72,000 ditolak RM21,920 berbaki RM50,080, melebihi nisab, jadi zakat ialah RM1,252 setahun, kira-kira RM104.33 sebulan.",
+        },
+        {
+          title: "Wilayah Persekutuan, di bawah nisab",
+          given: ["Gaji kasar bulanan: RM2,500", "Nisab: RM33,996"],
+          result: "Pendapatan setahun RM30,000, iaitu RM3,996 di bawah nisab, jadi zakat pendapatan tidak wajib. Anda masih boleh bersedekah.",
+        },
+      ],
+      faq: [
+        {
+          question: "Patutkah saya guna kaedah kasar atau bersih?",
+          answer: "Kedua-duanya diterima oleh kebanyakan badan zakat negeri. Kaedah kasar lebih mudah dan memberi jumlah lebih tinggi. Kaedah bersih menolak dahulu keperluan asas yang dibenarkan negeri anda. Jika tidak pasti, kalkulator atau kaunter badan zakat negeri anda boleh membantu.",
+        },
+        {
+          question: "Adakah zakat pendapatan menjadi rebat cukai?",
+          answer: "Ya. Di bawah seksyen 6A(3) Akta Cukai Pendapatan 1967, zakat yang dibayar kepada pihak berkuasa agama negeri, dengan resitnya, menjadi rebat cukai pendapatan bagi tahun itu, sehingga jumlah cukai anda. Lebihan melebihi cukai tidak dikembalikan atau dibawa ke hadapan.",
+        },
+        {
+          question: "Sudahkah nisab 2027 diumumkan?",
+          answer: "Belum bagi mana-mana negeri yang kami semak setakat 31 Disember 2026. Negeri yang menetapkan angka tahunan biasanya mengumumkannya awal tahun, dan negeri yang mengikut harga emas mengemas kininya mengikut perubahan harga. Kami mengemas kini halaman ini apabila negeri menerbitkannya.",
+        },
+        {
+          question: "Bolehkah saya bayar setiap bulan dan bukan sekali setahun?",
+          answer: "Boleh. Kebanyakan badan zakat negeri mempunyai Skim Potongan Gaji melalui majikan, dan anda juga boleh membayar dalam talian setiap bulan. Angka bulanan di atas ialah zakat setahun dibahagi dua belas.",
+        },
+        {
+          question: "Kepada negeri mana saya perlu bayar?",
+          answer: "Biasanya negeri tempat anda tinggal atau bekerja. Jika majikan membuat potongan gaji, ia pergi kepada badan zakat negeri yang didaftarkan majikan. Tanya bahagian sumber manusia atau badan zakat negeri jika anda telah berpindah.",
+        },
+      ],
+      related: ["zakat", "tax", "salary"],
+      lastReviewed: "2026-12-31",
     },
   },
   savings: {

@@ -32,6 +32,7 @@ export const CALCULATOR_KEYS = [
   "yearend",
   "savings",
   "bonus",
+  "zakatincome",
   "currency",
 ] as const;
 

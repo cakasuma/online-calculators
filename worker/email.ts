@@ -87,6 +87,11 @@ const WHAT_BY_SOURCE: Record<string, Copy> = {
     ms: "satu e-mel apabila ASNB mengumumkan dividen 2027, berserta kesannya pada baki anda.",
     id: "satu email saat ASNB mengumumkan dividen 2027, beserta artinya untuk saldo Anda.",
   },
+  "seasonal-zakatincome": {
+    en: "one email before Ramadan with the latest nisab for your state and a link to work out your zakat again.",
+    ms: "satu e-mel sebelum Ramadan berserta nisab terkini negeri anda dan pautan untuk mengira semula zakat anda.",
+    id: "satu email sebelum Ramadan berisi nisab terbaru dan tautan untuk menghitung ulang zakat Anda.",
+  },
   "seasonal-bonus": {
     en: "one email a month on tax, EPF and savings moves for the year your bonus lands.",
     ms: "satu e-mel sebulan tentang langkah cukai, KWSP dan simpanan untuk tahun bonus anda masuk.",

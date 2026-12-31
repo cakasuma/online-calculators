@@ -1,4 +1,12 @@
-// Malaysia resident individual income tax calculation engine — YA 2026.
+// Malaysia resident individual income tax calculation engine — YA 2026 and YA 2027.
+//
+// YA 2027 (income earned from 1 January 2027) follows Budget 2027 as carried by
+// the Finance Bill 2026, passed by the Dewan Rakyat on 30 November 2026 and the
+// Dewan Negara by 22 December 2026. Figures were checked on 31 December 2026
+// against LHDN's own 2027 PCB specification (individual relief RM12,000, new
+// bands) and its Explanatory Notes for Form TP1 2027 (relief limits). Royal
+// Assent and gazettal had not been seen at that date, so re-check once the Act
+// is gazetted. YA 2026 stays available because it is filed in March to April 2027.
 //
 // Chargeable income is gross income less reliefs, taxed on progressive bands.
 // Rebates then come off the tax itself rather than off income, which is why
@@ -26,6 +34,31 @@ export const TAX_BRACKETS = [
   { threshold: 600000, rate: 0.28 },
   { threshold: 2000000, rate: 0.3 },
 ];
+
+/**
+ * Resident progressive bands on chargeable income — Malaysia YA 2027.
+ * Budget 2027 cuts RM70,001–100,000 from 19% to 18%, adds a 24% band for
+ * RM100,001–150,000 and starts the 30% rate above RM1 million instead of RM2 million
+ * (LHDN PCB 2027 specification, Table 1).
+ */
+export const TAX_BRACKETS_2027 = [
+  { threshold: 0, rate: 0 },
+  { threshold: 5_000, rate: 0.01 },
+  { threshold: 20_000, rate: 0.03 },
+  { threshold: 35_000, rate: 0.06 },
+  { threshold: 50_000, rate: 0.11 },
+  { threshold: 70_000, rate: 0.18 },
+  { threshold: 100_000, rate: 0.24 },
+  { threshold: 150_000, rate: 0.25 },
+  { threshold: 400_000, rate: 0.26 },
+  { threshold: 600_000, rate: 0.28 },
+  { threshold: 1_000_000, rate: 0.3 },
+];
+
+export type TaxYear = 2026 | 2027;
+export const TAX_YEARS: readonly TaxYear[] = [2027, 2026];
+/** The year a salary earned today is taxed in. */
+export const CURRENT_TAX_YEAR: TaxYear = 2027;
 
 /**
  * Maximum relief claimable per category, in RM.
@@ -62,6 +95,28 @@ export const RELIEF_CAPS = {
   evCharging: 2_500,
 } as const;
 
+/**
+ * YA 2027 relief limits (LHDN Explanatory Notes for Form TP1 2027). Only the
+ * individual relief changes in amount. Breastfeeding equipment moves inside the
+ * RM10,000 medical limit, and Lindung 24 Jam (accidents outside work) gets its
+ * own RM150 on top of the RM350 SOCSO/EIS relief.
+ */
+export const RELIEF_CAPS_2027 = {
+  ...RELIEF_CAPS,
+  /** Raised from RM9,000 (Budget 2027). */
+  personal: 12_000,
+  /** Lindung 24 Jam (SKBBK) and similar non-work accident cover, new for YA 2027. */
+  lindung24: 150,
+} as const;
+
+/** YA 2026 has no separate Lindung 24 Jam relief. */
+const LINDUNG24_CAP_2026 = 0;
+
+/** Relief caps for a given year of assessment. */
+export function reliefCapsFor(year: TaxYear) {
+  return year === 2027 ? RELIEF_CAPS_2027 : { ...RELIEF_CAPS, lindung24: LINDUNG24_CAP_2026 };
+}
+
 /** Child relief by tier, in RM per child. */
 export const CHILD_RELIEF = {
   under18: 2_000,
@@ -84,6 +139,8 @@ export const HOUSING_LOAN_INTEREST_CAP = {
 export type HousingLoanBand = keyof typeof HOUSING_LOAN_INTEREST_CAP;
 
 export interface IncomeTaxInputs {
+  /** Year of assessment. Omitted means YA 2026. */
+  taxYear?: TaxYear;
   annualIncome: number;
 
   disabledSelf: boolean;
@@ -102,6 +159,8 @@ export interface IncomeTaxInputs {
 
   epf: number;
   socsoEis: number;
+  /** Lindung 24 Jam (SKBBK) contributions. Relief only from YA 2027. */
+  lindung24?: number;
   prs: number;
   sspn: number;
   educationFees: number;
@@ -139,13 +198,18 @@ export interface IncomeTaxResult {
   monthlyPcb: number;
 }
 
-/** Tax on a chargeable income, charging each band at its own rate. */
-export function progressiveTax(chargeableIncome: number): number {
+export function bracketsFor(year: TaxYear) {
+  return year === 2027 ? TAX_BRACKETS_2027 : TAX_BRACKETS;
+}
+
+/** Tax on a chargeable income, charging each band at its own rate. Defaults to YA 2026. */
+export function progressiveTax(chargeableIncome: number, year: TaxYear = 2026): number {
+  const brackets = bracketsFor(year);
   const chargeable = Math.max(0, chargeableIncome);
   let tax = 0;
-  for (let i = 0; i < TAX_BRACKETS.length; i++) {
-    const current = TAX_BRACKETS[i];
-    const upper = TAX_BRACKETS[i + 1]?.threshold ?? Infinity;
+  for (let i = 0; i < brackets.length; i++) {
+    const current = brackets[i];
+    const upper = brackets[i + 1]?.threshold ?? Infinity;
     if (chargeable > current.threshold) {
       tax += (Math.min(chargeable, upper) - current.threshold) * current.rate;
     }
@@ -157,22 +221,24 @@ const capped = (amount: number, cap: number) => Math.min(Math.max(0, amount), ca
 const count = (value: number) => Math.max(0, Math.floor(value));
 
 export function calculateIncomeTax(input: IncomeTaxInputs): IncomeTaxResult {
+  const year: TaxYear = input.taxYear === 2027 ? 2027 : 2026;
+  const caps = reliefCapsFor(year);
   const lines: ReliefLine[] = [];
   const add = (key: string, claimed: number, cap: number) => {
     if (claimed > 0) lines.push({ key, claimed, cap });
   };
 
-  add("personal", RELIEF_CAPS.personal, RELIEF_CAPS.personal);
+  add("personal", caps.personal, caps.personal);
 
   if (input.disabledSelf) {
-    add("disabledSelf", RELIEF_CAPS.disabledSelf, RELIEF_CAPS.disabledSelf);
+    add("disabledSelf", caps.disabledSelf, caps.disabledSelf);
   }
 
   // The disabled-spouse relief is additional to the ordinary spouse relief, so
   // it only applies where a spouse is actually claimed.
   if (input.spouse === "yes") {
     const spouseRelief =
-      RELIEF_CAPS.spouse + (input.disabledSpouse ? RELIEF_CAPS.disabledSpouse : 0);
+      caps.spouse + (input.disabledSpouse ? caps.disabledSpouse : 0);
     add("spouse", spouseRelief, spouseRelief);
   }
 
@@ -183,22 +249,28 @@ export function calculateIncomeTax(input: IncomeTaxInputs): IncomeTaxResult {
     count(input.disabledChildrenTertiary) * CHILD_RELIEF.disabledTertiary;
   add("children", childRelief, childRelief);
 
+  // From YA 2027 breastfeeding equipment sits inside the RM10,000 medical
+  // limit, so whatever it uses comes off the medical headroom.
+  const breastfeedingClaimed = capped(input.breastfeeding, caps.breastfeeding);
+  const medicalCap = year === 2027 ? caps.medical - breastfeedingClaimed : caps.medical;
+
   const simple: [string, number, number][] = [
-    ["medical", input.medical, RELIEF_CAPS.medical],
-    ["parentsMedical", input.parentsMedical, RELIEF_CAPS.parentsMedical],
-    ["supportingEquipment", input.supportingEquipment, RELIEF_CAPS.supportingEquipment],
-    ["lifeInsurance", input.lifeInsurance, RELIEF_CAPS.lifeInsurance],
-    ["educationMedicalInsurance", input.educationMedicalInsurance, RELIEF_CAPS.educationMedicalInsurance],
-    ["epf", input.epf, RELIEF_CAPS.epf],
-    ["socsoEis", input.socsoEis, RELIEF_CAPS.socsoEis],
-    ["prs", input.prs, RELIEF_CAPS.prs],
-    ["sspn", input.sspn, RELIEF_CAPS.sspn],
-    ["educationFees", input.educationFees, RELIEF_CAPS.educationFees],
-    ["lifestyle", input.lifestyle, RELIEF_CAPS.lifestyle],
-    ["sports", input.sports, RELIEF_CAPS.sports],
-    ["childcare", input.childcare, RELIEF_CAPS.childcare],
-    ["breastfeeding", input.breastfeeding, RELIEF_CAPS.breastfeeding],
-    ["evCharging", input.evCharging, RELIEF_CAPS.evCharging],
+    ["medical", input.medical, medicalCap],
+    ["parentsMedical", input.parentsMedical, caps.parentsMedical],
+    ["supportingEquipment", input.supportingEquipment, caps.supportingEquipment],
+    ["lifeInsurance", input.lifeInsurance, caps.lifeInsurance],
+    ["educationMedicalInsurance", input.educationMedicalInsurance, caps.educationMedicalInsurance],
+    ["epf", input.epf, caps.epf],
+    ["socsoEis", input.socsoEis, caps.socsoEis],
+    ["prs", input.prs, caps.prs],
+    ["sspn", input.sspn, caps.sspn],
+    ["educationFees", input.educationFees, caps.educationFees],
+    ["lifestyle", input.lifestyle, caps.lifestyle],
+    ["sports", input.sports, caps.sports],
+    ["childcare", input.childcare, caps.childcare],
+    ["breastfeeding", input.breastfeeding, caps.breastfeeding],
+    ["lindung24", input.lindung24 ?? 0, caps.lindung24],
+    ["evCharging", input.evCharging, caps.evCharging],
   ];
   for (const [key, amount, cap] of simple) {
     add(key, capped(amount, cap), cap);
@@ -210,7 +282,7 @@ export function calculateIncomeTax(input: IncomeTaxInputs): IncomeTaxResult {
   const totalReliefs = lines.reduce((sum, line) => sum + line.claimed, 0);
   const annualIncome = Math.max(0, input.annualIncome);
   const chargeableIncome = Math.max(0, annualIncome - totalReliefs);
-  const taxBeforeRebate = progressiveTax(chargeableIncome);
+  const taxBeforeRebate = progressiveTax(chargeableIncome, year);
 
   const individualRebate =
     chargeableIncome <= INDIVIDUAL_REBATE.threshold
@@ -238,6 +310,7 @@ export function calculateIncomeTax(input: IncomeTaxInputs): IncomeTaxResult {
 }
 
 export const INCOME_TAX_DEFAULTS: IncomeTaxInputs = {
+  taxYear: CURRENT_TAX_YEAR,
   annualIncome: 72000,
   disabledSelf: false,
   spouse: "no",
@@ -253,6 +326,7 @@ export const INCOME_TAX_DEFAULTS: IncomeTaxInputs = {
   educationMedicalInsurance: 0,
   epf: 4000,
   socsoEis: 0,
+  lindung24: 0,
   prs: 0,
   sspn: 0,
   educationFees: 0,

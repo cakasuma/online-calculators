@@ -509,7 +509,7 @@ export const calculatorContent: ContentMap = {
           "First it works out your tax for 2027 on salary alone: twelve months of salary, less RM12,000 personal relief, EPF relief up to RM4,000, SOCSO and EIS relief up to RM350 and any other reliefs you enter. Then it works out the tax again with the bonus added. The difference is the extra tax the bonus costs you.",
           "EPF is taken from the bonus at your rate, 11% for most employees under 60. If your salary's EPF already uses up the RM4,000 EPF relief, which happens at about RM3,030 a month, the EPF on the bonus doesn't lower your tax any further.",
           "A bonus is taxed at the top rate your income reaches, not at your average rate. That is why a two-month bonus can lose a bigger share to tax than your salary does. Your employer deducts this as PCB, mostly in the bonus month, and your e-Filing in 2028 settles the exact figure.",
-          "The figures use the Budget 2027 schedule passed by the Dewan Rakyat on 30 November 2026. LHDN publishes the 2027 PCB tables separately, so the amount on your payslip may differ by a few ringgit.",
+          "The figures use the Budget 2027 schedule, passed by Parliament in December 2026 and used in LHDN's 2027 PCB specification. LHDN's monthly PCB formula spreads tax differently, so the amount on your payslip may differ by a few ringgit.",
         ],
       },
       rateTable: {
@@ -534,7 +534,7 @@ export const calculatorContent: ContentMap = {
         {
           title: "RM5,000 salary, two-month bonus",
           given: ["Monthly salary: RM5,000", "Bonus: RM10,000", "EPF: 11%"],
-          result: "EPF takes RM1,100 and the extra tax for the year is RM782.50, so you keep RM8,117.50, about 81% of the bonus.",
+          result: "EPF takes RM1,100 and the extra tax for the year is RM775, so you keep RM8,125, about 81% of the bonus.",
         },
         {
           title: "RM8,000 salary, two-month bonus",
@@ -577,7 +577,7 @@ export const calculatorContent: ContentMap = {
           "Mula-mula ia mengira cukai 2027 anda atas gaji sahaja: gaji dua belas bulan, ditolak pelepasan individu RM12,000, pelepasan KWSP sehingga RM4,000, pelepasan PERKESO dan SIP sehingga RM350 serta pelepasan lain yang anda masukkan. Kemudian ia mengira cukai sekali lagi dengan bonus ditambah. Bezanya ialah cukai tambahan akibat bonus.",
           "KWSP dipotong daripada bonus mengikut kadar anda, 11% bagi kebanyakan pekerja bawah 60 tahun. Jika KWSP daripada gaji sudah memenuhi pelepasan KWSP RM4,000, iaitu pada gaji kira-kira RM3,030 sebulan, KWSP atas bonus tidak lagi mengurangkan cukai anda.",
           "Bonus dikenakan cukai pada kadar tertinggi yang dicapai pendapatan anda, bukan pada kadar purata. Sebab itu bonus dua bulan boleh kehilangan bahagian cukai yang lebih besar berbanding gaji biasa. Majikan memotongnya sebagai PCB, kebanyakannya pada bulan bonus, dan e-Filing anda pada 2028 menentukan angka sebenar.",
-          "Angka ini menggunakan jadual Belanjawan 2027 yang diluluskan Dewan Rakyat pada 30 November 2026. LHDN menerbitkan jadual PCB 2027 secara berasingan, jadi jumlah dalam slip gaji mungkin berbeza beberapa ringgit.",
+          "Angka ini menggunakan jadual Belanjawan 2027, yang diluluskan Parlimen pada Disember 2026 dan digunakan dalam spesifikasi PCB 2027 LHDN. Formula PCB bulanan LHDN membahagikan cukai secara berbeza, jadi jumlah dalam slip gaji mungkin berbeza beberapa ringgit.",
         ],
       },
       rateTable: {
@@ -602,7 +602,7 @@ export const calculatorContent: ContentMap = {
         {
           title: "Gaji RM5,000, bonus dua bulan",
           given: ["Gaji bulanan: RM5,000", "Bonus: RM10,000", "KWSP: 11%"],
-          result: "KWSP memotong RM1,100 dan cukai tambahan setahun ialah RM782.50, jadi anda membawa pulang RM8,117.50, kira-kira 81% daripada bonus.",
+          result: "KWSP memotong RM1,100 dan cukai tambahan setahun ialah RM775, jadi anda membawa pulang RM8,125, kira-kira 81% daripada bonus.",
         },
         {
           title: "Gaji RM8,000, bonus dua bulan",
@@ -748,7 +748,7 @@ export const calculatorContent: ContentMap = {
   salary: {
     en: {
       intro:
-        "Estimate your Malaysia monthly take-home pay after EPF, SOCSO, EIS, and PCB. This calculator uses 2026 statutory rates for residents, non-residents, Malaysian citizens, and foreign workers, and accounts for annual bonuses when computing the monthly PCB withholding.",
+        "Estimate your Malaysia monthly take-home pay after EPF, SOCSO, EIS, and PCB. This calculator uses 2027 statutory rates, including the Budget 2027 tax cuts (RM12,000 personal relief and an 18% band for RM70,001 to RM100,000), for residents, non-residents, Malaysian citizens, and foreign workers, and accounts for annual bonuses when computing the monthly PCB withholding.",
       howItWorks: {
         heading: "How the Malaysia salary calculator works",
         paragraphs: [
@@ -765,12 +765,12 @@ export const calculatorContent: ContentMap = {
           "Net monthly take-home = Gross salary − EPF − SOCSO − EIS − PCB.",
           "EPF (employee, default) = 11% × gross monthly wage, rounded up to the nearest ringgit. Since the restructure of 11 May 2024, the combined employer and employee contribution feeds three accounts: Akaun Persaraan (75%), Akaun Sejahtera (15%) and Akaun Fleksibel (10%).",
           "PERKESO's contribution wage ceiling is RM 6,000. SOCSO and EIS follow the PERKESO wage-band table: wages are grouped in RM100 bands and the contribution is calculated on the band midpoint (employee SOCSO = 0.5%, employer 1.75%). At RM 3,000 the employee pays RM 14.75, at RM 5,000 RM 24.75, and at the RM 6,000 ceiling RM 29.75 (employer RM 104.15).",
-          "EIS (employee) is 0.2% of the band midpoint: RM 5.90 at RM 3,000, RM 9.90 at RM 5,000 and RM 11.90 at the RM 6,000 ceiling. The employer contributes a matching amount. From 1 June 2026, SKBBK (Lindung 24 Jam) adds a further 0.75% employee deduction on wages up to RM 6,000, a maximum of RM 45 per month (RM 37.50 at RM 5,000); it has been voluntary for Malaysian employees since 9 July 2026, so the calculator includes it by default and you can untick it if you opted out. It stays mandatory for foreign workers.",
+          "EIS (employee) is 0.2% of the band midpoint: RM 5.90 at RM 3,000, RM 9.90 at RM 5,000 and RM 11.90 at the RM 6,000 ceiling. The employer contributes a matching amount. From 1 June 2026, SKBBK (Lindung 24 Jam) adds a further 0.75% employee deduction on wages up to RM 6,000, a maximum of RM 45 per month (RM 37.50 at RM 5,000); it has been voluntary for Malaysian employees since 9 July 2026, so the calculator includes it by default and you can untick it if you opted out. It stays mandatory for foreign workers. From YA 2027, up to RM 150 a year of it counts as tax relief, on top of the RM 350 SOCSO and EIS relief.",
           "PCB (resident) = MAX(0, lookup(annualised taxable income − reliefs, progressive brackets) − previously-paid PCB − zakat paid through payroll) ÷ months remaining in the year. Non-resident PCB = 30% × monthly chargeable income.",
         ],
       },
       rateTable: {
-        heading: "Malaysia resident income tax brackets (2026)",
+        heading: "Malaysia resident income tax brackets (YA 2027)",
         columns: ["Chargeable income (RM)", "Marginal rate", "Tax on band (RM)"],
         rows: [
           ["0 – 5,000", "0%", "0"],
@@ -778,13 +778,14 @@ export const calculatorContent: ContentMap = {
           ["20,001 – 35,000", "3%", "450"],
           ["35,001 – 50,000", "6%", "900"],
           ["50,001 – 70,000", "11%", "2,200"],
-          ["70,001 – 100,000", "19%", "5,700"],
-          ["100,001 – 400,000", "25%", "75,000"],
+          ["70,001 – 100,000", "18%", "5,400"],
+          ["100,001 – 150,000", "24%", "12,000"],
+          ["150,001 – 400,000", "25%", "62,500"],
           ["400,001 – 600,000", "26%", "52,000"],
-          ["600,001 – 2,000,000", "28%", "392,000"],
-          ["Above 2,000,000", "30%", "—"],
+          ["600,001 – 1,000,000", "28%", "112,000"],
+          ["Above 1,000,000", "30%", "—"],
         ],
-        note: "Tax is computed cumulatively across all bands. Reliefs (EPF, life insurance, lifestyle, SSPN, medical, etc.) reduce chargeable income before this table is applied.",
+        note: "YA 2027 bands from LHDN's 2027 PCB specification (Budget 2027). Tax is computed cumulatively across all bands. Personal relief is RM12,000 from YA 2027. Reliefs (EPF, life insurance, lifestyle, SSPN, medical, etc.) reduce chargeable income before this table is applied.",
       },
       examples: [
         {
@@ -796,7 +797,7 @@ export const calculatorContent: ContentMap = {
             "Other declared relief beyond EPF: RM 0",
           ],
           result:
-            "Using this calculator's assumptions: EPF RM 660/month, SOCSO RM 29.75, EIS RM 11.90, SKBBK RM 45.00, and estimated monthly tax RM 204.29. Estimated take-home pay: RM 5,049.06 (RM 5,094.06 without SKBBK). Actual PCB varies with payroll timing and declared reliefs.",
+            "Using this calculator's assumptions: EPF RM 660/month, SOCSO RM 29.75, EIS RM 11.90, SKBBK RM 45.00, and estimated monthly tax RM 175.42 (RM 204.29 on the 2026 rates). Estimated take-home pay: RM 5,077.93 (RM 5,121.56 without SKBBK). Actual PCB varies with payroll timing and declared reliefs.",
         },
         {
           title: "Example 2 — RM 12,000 salary + RM 12,000 annual bonus",
@@ -806,7 +807,7 @@ export const calculatorContent: ContentMap = {
             "Annual bonus paid in December: RM 12,000",
           ],
           result:
-            "Annualised income RM 156,000 lands in the 25% marginal bracket. Monthly take-home settles around RM 9,300–9,500; the December bonus month has a higher PCB because the entire bonus is taxed at the marginal rate in that period.",
+            "Annualised income RM 156,000 lands in the 24% marginal bracket on the 2027 rates. Monthly take-home settles around RM 9,000–9,100; the December bonus month has a higher PCB because the entire bonus is taxed at the marginal rate in that period.",
         },
         {
           title: "Example 3 — RM 8,000 salary, non-resident",
@@ -858,19 +859,19 @@ export const calculatorContent: ContentMap = {
         },
       ],
       related: ["zakat", "faraid", "wasiat"],
-      lastReviewed: "2026-01-01",
+      lastReviewed: "2026-12-31",
     },
     
     ms: {
       intro:
-        "Anggaran gaji bersih bulanan Malaysia selepas potongan wajib. Kalkulator ini menerapkan EPF, SOCSO, EIS, dan PCB (pemotongan cukai bulanan) berdasarkan kadar 2026.",
+        "Anggaran gaji bersih bulanan Malaysia selepas potongan wajib. Kalkulator ini menerapkan EPF, SOCSO, EIS, dan PCB (pemotongan cukai bulanan) berdasarkan kadar 2027, termasuk potongan cukai Belanjawan 2027 (pelepasan diri RM12,000 dan kadar 18% bagi RM70,001 hingga RM100,000).",
       howItWorks: {
         heading: "Cara kerja kalkulator gaji Malaysia",
         paragraphs: [
           "Gaji kotor bulanan adalah titik awal. Daripada sana, kontribusi wajib dipotong: EPF, SOCSO, EIS, dan PCB.",
           "Karyawan di bawah 60 tahun secara default berkontribusi 11% ke EPF; Anda boleh menyesuaikan ke 7% atau tahap sukarela lebih tinggi.",
           "PERKESO menetapkan had gaji caruman RM6,000. Pada had ini, caruman SOCSO pekerja ialah RM29.75 dan majikan RM104.15. Kalkulator mengikut jadual julat gaji PERKESO: gaji dikumpulkan dalam julat RM100 dan caruman dikira pada titik tengah julat (SOCSO pekerja 0.5%). Pada RM3,000 pekerja membayar RM14.75, pada RM5,000 RM24.75.",
-          "Caruman SIP pekerja ialah 0.2% daripada titik tengah julat: RM5.90 pada RM3,000, RM9.90 pada RM5,000 dan RM11.90 pada had RM6,000. Mulai 1 Jun 2026, SKBBK (Lindung 24 Jam) menambah potongan pekerja 0.75% ke atas gaji sehingga RM6,000, maksimum RM45 sebulan; sejak 9 Julai 2026 ia sukarela bagi pekerja Malaysia, jadi kalkulator memasukkannya secara lalai dan boleh dinyahtanda jika anda memilih keluar. Ia kekal wajib bagi pekerja asing.",
+          "Caruman SIP pekerja ialah 0.2% daripada titik tengah julat: RM5.90 pada RM3,000, RM9.90 pada RM5,000 dan RM11.90 pada had RM6,000. Mulai 1 Jun 2026, SKBBK (Lindung 24 Jam) menambah potongan pekerja 0.75% ke atas gaji sehingga RM6,000, maksimum RM45 sebulan; sejak 9 Julai 2026 ia sukarela bagi pekerja Malaysia, jadi kalkulator memasukkannya secara lalai dan boleh dinyahtanda jika anda memilih keluar. Ia kekal wajib bagi pekerja asing. Mulai TT 2027, sehingga RM150 setahun daripadanya layak sebagai pelepasan cukai, selain pelepasan PERKESO dan SIP RM350.",
           "PCB dikira dengan menyetahunkan pendapatan kotor, menerapkan keringanan cukai yang berlaku, mencari kurung cukai progresif untuk pemastautin, lalu membaginya 12.",
         ],
       },
@@ -887,7 +888,7 @@ export const calculatorContent: ContentMap = {
         {
           title: "Contoh — Gaji RM6,000 sebulan",
           given: ["Gaji kasar: RM6,000", "EPF pekerja: 11%", "Bonus tahunan dan pelepasan tambahan: RM0"],
-          result: "EPF RM660, SOCSO RM29.75, SIP RM11.90, SKBBK RM45.00, anggaran cukai bulanan RM204.29 dan anggaran gaji bersih RM5,049.06 (RM5,094.06 tanpa SKBBK). PCB sebenar bergantung pada kaedah gaji dan pelepasan yang diisytiharkan.",
+          result: "EPF RM660, SOCSO RM29.75, SIP RM11.90, SKBBK RM45.00, anggaran cukai bulanan RM175.42 (RM204.29 pada kadar 2026) dan anggaran gaji bersih RM5,077.93 (RM5,121.56 tanpa SKBBK). PCB sebenar bergantung pada kaedah gaji dan pelepasan yang diisytiharkan.",
         },
       ],
       faq: [
@@ -903,7 +904,7 @@ export const calculatorContent: ContentMap = {
         },
       ],
       related: ["zakat", "scientific", "faraid"],
-      lastReviewed: "2026-01-01",
+      lastReviewed: "2026-12-31",
     },
     id: {
       intro:
@@ -947,7 +948,7 @@ export const calculatorContent: ContentMap = {
         },
       ],
       related: ["zakat", "scientific", "faraid"],
-      lastReviewed: "2026-01-01",
+      lastReviewed: "2026-12-31",
     },
   },
 
@@ -2179,49 +2180,51 @@ export const calculatorContent: ContentMap = {
   tax: {
     en: {
       intro:
-        "Estimate your Malaysian personal income tax for Year of Assessment 2026. Enter your annual income and the reliefs you can claim — EPF, life insurance, medical, parents' medical, SSPN, PRS, SOCSO/EIS, lifestyle, sports, childcare, and child and spouse relief — plus any zakat paid, and the calculator returns your chargeable income, tax before and after rebates, total tax payable, effective rate, and an approximate monthly PCB.",
+        "Estimate your Malaysian personal income tax for Year of Assessment 2027, on the Budget 2027 rates, or switch to YA 2026 for the return you file in e-Filing from March 2027. Enter your annual income and the reliefs you can claim — EPF, life insurance, medical, parents' medical, SSPN, PRS, SOCSO/EIS, lifestyle, sports, childcare, and child and spouse relief — plus any zakat paid, and the calculator returns your chargeable income, tax before and after rebates, total tax payable, effective rate, and an approximate monthly PCB.",
       howItWorks: {
         heading: "How the income tax calculator works",
         paragraphs: [
-          "A personal relief of RM9,000 is applied automatically, then your other reliefs are added — each capped at its own statutory limit, independently of the others — and subtracted from your annual income to give chargeable income.",
+          "A personal relief is applied automatically, RM12,000 from YA 2027 (up from RM9,000 for YA 2026), then your other reliefs are added — each capped at its own statutory limit, independently of the others — and subtracted from your annual income to give chargeable income.",
           "Child relief is tiered rather than flat: RM2,000 for a child under 18, RM8,000 for a child aged 18 and over in tertiary education at diploma level or above, RM8,000 for an unmarried disabled child, and RM16,000 for a disabled child in higher education.",
           "Zakat is a rebate, not a relief. That makes it far more valuable than a relief of the same size: RM1 of relief only saves you your marginal rate, while RM1 of zakat cancels RM1 of tax outright. It cannot create a refund, so it is capped at the tax still standing.",
-          "Tax is computed on chargeable income using the resident progressive bands for YA 2026. A rebate of RM400 applies when chargeable income is RM35,000 or less, with an extra RM400 if spouse relief is claimed.",
+          "Tax is computed on chargeable income using the resident progressive bands for the year you pick. Budget 2027 cuts the RM70,001 to RM100,000 band from 19% to 18%, adds a 24% band for RM100,001 to RM150,000, and starts the 30% rate above RM1 million. A rebate of RM400 applies when chargeable income is RM35,000 or less, with an extra RM400 if spouse relief is claimed.",
           "The effective rate is total tax payable divided by your annual income, and the monthly PCB is the annual tax spread across 12 months.",
         ],
       },
       rateTable: {
-        heading: "Resident tax bands (YA 2026)",
-        columns: ["Chargeable income (RM)", "Rate on band"],
+        heading: "Resident tax bands (YA 2027 and YA 2026)",
+        columns: ["Chargeable income (RM)", "YA 2027", "YA 2026"],
         rows: [
-          ["0 – 5,000", "0%"],
-          ["5,001 – 20,000", "1%"],
-          ["20,001 – 35,000", "3%"],
-          ["35,001 – 50,000", "6%"],
-          ["50,001 – 70,000", "11%"],
-          ["70,001 – 100,000", "19%"],
-          ["100,001 – 400,000", "25%"],
-          ["400,001 – 600,000", "26%"],
-          ["600,001 – 2,000,000", "28%"],
-          ["Above 2,000,000", "30%"],
+          ["0 – 5,000", "0%", "0%"],
+          ["5,001 – 20,000", "1%", "1%"],
+          ["20,001 – 35,000", "3%", "3%"],
+          ["35,001 – 50,000", "6%", "6%"],
+          ["50,001 – 70,000", "11%", "11%"],
+          ["70,001 – 100,000", "18%", "19%"],
+          ["100,001 – 150,000", "24%", "25%"],
+          ["150,001 – 400,000", "25%", "25%"],
+          ["400,001 – 600,000", "26%", "26%"],
+          ["600,001 – 1,000,000", "28%", "28%"],
+          ["1,000,001 – 2,000,000", "30%", "28%"],
+          ["Above 2,000,000", "30%", "30%"],
         ],
-        note: "Tax is progressive — each rate applies only to income within that band.",
+        note: "Tax is progressive — each rate applies only to income within that band. YA 2027 bands are from LHDN's 2027 PCB specification and Budget 2027, passed by Parliament in December 2026.",
       },
       examples: [
         {
-          title: "RM72,000 income with RM15,500 of reliefs",
+          title: "RM72,000 income in YA 2027",
           given: [
             "Annual income: RM72,000",
-            "Reliefs: RM9,000 personal + RM4,000 EPF + RM2,500 lifestyle",
+            "Reliefs: RM12,000 personal + RM4,000 EPF + RM2,500 lifestyle",
             "No spouse or child relief",
           ],
-          result: "Chargeable income RM56,500 → tax of RM2,215 for the year (≈ RM185/month), an effective rate of about 3.08%.",
+          result: "Chargeable income RM53,500 → tax of RM1,885 for the year (≈ RM157/month), an effective rate of about 2.62%. The same income in YA 2026, with RM9,000 personal relief, pays RM2,215.",
         },
       ],
       faq: [
         {
           question: "Who needs to file income tax in Malaysia?",
-          answer: "Generally, residents earning more than RM34,000 a year after EPF deduction must register and file with LHDN. Filing for YA 2026 is typically done in early 2027.",
+          answer: "Generally, residents earning more than RM34,000 a year after EPF deduction must register and file with LHDN. Filing for YA 2026 opens in e-Filing around March 2027; YA 2027 is filed in 2028.",
         },
         {
           question: "Is this the same as PCB / MTD?",
@@ -2229,57 +2232,59 @@ export const calculatorContent: ContentMap = {
         },
         {
           question: "Which reliefs are capped?",
-          answer: "Every relief has its own independent cap, and they do not pool. EPF is capped at RM4,000 and life insurance/takaful separately at RM3,000 — these are often quoted together as \"RM7,000\", but unused life insurance headroom cannot absorb EPF beyond RM4,000. Lifestyle is RM2,500 with a separate RM1,000 for sports, medical RM10,000, SSPN RM8,000, PRS RM3,000, and SOCSO/EIS RM350. The calculator applies each cap for you and shows which ones you have maxed out.",
+          answer: "Every relief has its own independent cap, and they do not pool. EPF is capped at RM4,000 and life insurance/takaful separately at RM3,000 — these are often quoted together as \"RM7,000\", but unused life insurance headroom cannot absorb EPF beyond RM4,000. Lifestyle is RM2,500 with a separate RM1,000 for sports, medical RM10,000, SSPN RM8,000, PRS RM3,000, and SOCSO/EIS RM350, plus RM150 for Lindung 24 Jam from YA 2027. From YA 2027 breastfeeding equipment counts inside the RM10,000 medical limit. The calculator applies each cap for you and shows which ones you have maxed out.",
         },
       ],
       related: ["salary", "epf", "housing"],
-      lastReviewed: "2026-06-15",
+      lastReviewed: "2026-12-31",
     },
     ms: {
       intro:
-        "Anggarkan cukai pendapatan peribadi Malaysia anda untuk Tahun Taksiran 2026. Masukkan pendapatan tahunan dan pelepasan yang boleh dituntut — KWSP, insurans hayat, perubatan, perubatan ibu bapa, SSPN, PRS, PERKESO/SIP, gaya hidup, sukan, taska, serta pelepasan anak dan pasangan — dan zakat yang dibayar, dan kalkulator memaparkan pendapatan bercukai, cukai sebelum dan selepas rebat, jumlah cukai kena dibayar, kadar berkesan, dan anggaran PCB bulanan.",
+        "Anggarkan cukai pendapatan peribadi Malaysia anda untuk Tahun Taksiran 2027 mengikut kadar Belanjawan 2027, atau tukar kepada TT 2026 untuk borang yang diisytihar dalam e-Filing mulai Mac 2027. Masukkan pendapatan tahunan dan pelepasan yang boleh dituntut — KWSP, insurans hayat, perubatan, perubatan ibu bapa, SSPN, PRS, PERKESO/SIP, gaya hidup, sukan, taska, serta pelepasan anak dan pasangan — dan zakat yang dibayar, dan kalkulator memaparkan pendapatan bercukai, cukai sebelum dan selepas rebat, jumlah cukai kena dibayar, kadar berkesan, dan anggaran PCB bulanan.",
       howItWorks: {
         heading: "Cara kalkulator cukai pendapatan berfungsi",
         paragraphs: [
-          "Pelepasan diri RM9,000 dikira secara automatik, kemudian pelepasan lain ditambah (setiap satu dihadkan) dan ditolak daripada pendapatan tahunan untuk mendapat pendapatan bercukai.",
+          "Pelepasan diri dikira secara automatik, RM12,000 mulai TT 2027 (naik daripada RM9,000 bagi TT 2026), kemudian pelepasan lain ditambah (setiap satu dihadkan) dan ditolak daripada pendapatan tahunan untuk mendapat pendapatan bercukai.",
           "Pelepasan anak berperingkat: RM2,000 bagi anak bawah 18 tahun, RM8,000 bagi anak 18 tahun ke atas yang belajar sepenuh masa di peringkat diploma atau lebih tinggi, RM8,000 bagi anak kurang upaya yang belum berkahwin, dan RM16,000 bagi anak kurang upaya di institusi pengajian tinggi.",
           "Zakat ialah rebat, bukan pelepasan. RM1 pelepasan hanya menjimatkan kadar cukai marginal anda, tetapi RM1 zakat menolak RM1 cukai secara terus. Zakat tidak boleh menghasilkan bayaran balik, jadi ia dihadkan kepada baki cukai yang masih perlu dibayar.",
-          "Cukai dikira atas pendapatan bercukai menggunakan kadar berperingkat pemastautin TT 2026. Rebat RM400 dikenakan apabila pendapatan bercukai RM35,000 atau kurang, dan RM400 lagi jika pelepasan pasangan dituntut.",
+          "Cukai dikira atas pendapatan bercukai menggunakan kadar berperingkat pemastautin bagi tahun yang dipilih. Belanjawan 2027 menurunkan kadar RM70,001 hingga RM100,000 daripada 19% kepada 18%, menambah kadar 24% bagi RM100,001 hingga RM150,000, dan memulakan kadar 30% melebihi RM1 juta. Rebat RM400 dikenakan apabila pendapatan bercukai RM35,000 atau kurang, dan RM400 lagi jika pelepasan pasangan dituntut.",
           "Kadar berkesan ialah jumlah cukai dibahagi dengan pendapatan tahunan anda. Anggaran PCB bulanan ialah cukai tahunan dibahagi 12 bulan.",
         ],
       },
       rateTable: {
-        heading: "Kadar cukai pemastautin (TT 2026)",
-        columns: ["Pendapatan bercukai (RM)", "Kadar bagi jalur"],
+        heading: "Kadar cukai pemastautin (TT 2027 dan TT 2026)",
+        columns: ["Pendapatan bercukai (RM)", "TT 2027", "TT 2026"],
         rows: [
-          ["0 – 5,000", "0%"],
-          ["5,001 – 20,000", "1%"],
-          ["20,001 – 35,000", "3%"],
-          ["35,001 – 50,000", "6%"],
-          ["50,001 – 70,000", "11%"],
-          ["70,001 – 100,000", "19%"],
-          ["100,001 – 400,000", "25%"],
-          ["400,001 – 600,000", "26%"],
-          ["600,001 – 2,000,000", "28%"],
-          ["Melebihi 2,000,000", "30%"],
+          ["0 – 5,000", "0%", "0%"],
+          ["5,001 – 20,000", "1%", "1%"],
+          ["20,001 – 35,000", "3%", "3%"],
+          ["35,001 – 50,000", "6%", "6%"],
+          ["50,001 – 70,000", "11%", "11%"],
+          ["70,001 – 100,000", "18%", "19%"],
+          ["100,001 – 150,000", "24%", "25%"],
+          ["150,001 – 400,000", "25%", "25%"],
+          ["400,001 – 600,000", "26%", "26%"],
+          ["600,001 – 1,000,000", "28%", "28%"],
+          ["1,000,001 – 2,000,000", "30%", "28%"],
+          ["Melebihi 2,000,000", "30%", "30%"],
         ],
-        note: "Cukai adalah berperingkat: setiap kadar hanya dikenakan pada pendapatan dalam jalur tersebut.",
+        note: "Cukai adalah berperingkat: setiap kadar hanya dikenakan pada pendapatan dalam jalur tersebut. Kadar TT 2027 daripada spesifikasi PCB 2027 LHDN dan Belanjawan 2027, yang diluluskan Parlimen pada Disember 2026.",
       },
       examples: [
         {
-          title: "Pendapatan RM72,000 dengan pelepasan RM15,500",
+          title: "Pendapatan RM72,000 bagi TT 2027",
           given: [
             "Pendapatan tahunan: RM72,000",
-            "Pelepasan: RM9,000 diri + RM4,000 KWSP + RM2,500 gaya hidup",
+            "Pelepasan: RM12,000 diri + RM4,000 KWSP + RM2,500 gaya hidup",
             "Tiada pelepasan pasangan atau anak",
           ],
-          result: "Pendapatan bercukai RM56,500 → cukai RM2,215 setahun (≈ RM185 sebulan), kadar berkesan kira-kira 3.08%.",
+          result: "Pendapatan bercukai RM53,500 → cukai RM1,885 setahun (≈ RM157 sebulan), kadar berkesan kira-kira 2.62%. Pendapatan sama bagi TT 2026, dengan pelepasan diri RM9,000, membayar RM2,215.",
         },
       ],
       faq: [
         {
           question: "Siapa perlu memfailkan cukai pendapatan di Malaysia?",
-          answer: "Secara amnya, pemastautin yang berpendapatan lebih RM34,000 setahun selepas potongan KWSP perlu mendaftar dan memfailkan dengan LHDN. Pemfailan bagi TT 2026 biasanya dibuat pada awal 2027.",
+          answer: "Secara amnya, pemastautin yang berpendapatan lebih RM34,000 setahun selepas potongan KWSP perlu mendaftar dan memfailkan dengan LHDN. Pemfailan TT 2026 dibuka dalam e-Filing sekitar Mac 2027; TT 2027 difailkan pada 2028.",
         },
         {
           question: "Adakah ini sama dengan PCB?",
@@ -2287,20 +2292,20 @@ export const calculatorContent: ContentMap = {
         },
         {
           question: "Pelepasan mana yang ada had?",
-          answer: "Setiap pelepasan mempunyai had sendiri dan tidak boleh digabungkan. KWSP dihadkan RM4,000 dan insurans hayat atau takaful RM3,000 secara berasingan. Gaya hidup RM2,500 dengan RM1,000 berasingan untuk sukan, perubatan RM10,000, SSPN RM8,000, PRS RM3,000, dan PERKESO/SIP RM350. Kalkulator mengenakan setiap had untuk anda.",
+          answer: "Setiap pelepasan mempunyai had sendiri dan tidak boleh digabungkan. KWSP dihadkan RM4,000 dan insurans hayat atau takaful RM3,000 secara berasingan. Gaya hidup RM2,500 dengan RM1,000 berasingan untuk sukan, perubatan RM10,000, SSPN RM8,000, PRS RM3,000, dan PERKESO/SIP RM350, serta RM150 untuk Lindung 24 Jam mulai TT 2027. Mulai TT 2027 peralatan penyusuan dikira dalam had perubatan RM10,000. Kalkulator mengenakan setiap had untuk anda.",
         },
       ],
       related: ["salary", "epf", "housing"],
-      lastReviewed: "2026-06-15",
+      lastReviewed: "2026-12-31",
     },
     id: {
       intro:
-        "Perkirakan pajak penghasilan pribadi Malaysia Anda untuk Tahun Penilaian 2026. Masukkan penghasilan tahunan dan keringanan yang dapat diklaim — EPF, asuransi jiwa, medis, medis orang tua, SSPN, PRS, SOCSO/EIS, gaya hidup, olahraga, penitipan anak, serta keringanan anak dan pasangan — dan zakat yang dibayar, dan kalkulator menampilkan penghasilan kena pajak, pajak sebelum dan sesudah rebat, total pajak terutang, tarif efektif, dan perkiraan PCB bulanan.",
+        "Perkirakan pajak penghasilan pribadi Malaysia Anda untuk Tahun Penilaian 2027 sesuai tarif Anggaran 2027, atau pilih TP 2026 untuk SPT yang dilaporkan di e-Filing mulai Maret 2027. Masukkan penghasilan tahunan dan keringanan yang dapat diklaim — EPF, asuransi jiwa, medis, medis orang tua, SSPN, PRS, SOCSO/EIS, gaya hidup, olahraga, penitipan anak, serta keringanan anak dan pasangan — dan zakat yang dibayar, dan kalkulator menampilkan penghasilan kena pajak, pajak sebelum dan sesudah rebat, total pajak terutang, tarif efektif, dan perkiraan PCB bulanan.",
       howItWorks: {
         heading: "Cara kalkulator pajak penghasilan bekerja",
         paragraphs: [
-          "Keringanan pribadi RM9.000 diterapkan otomatis, lalu keringanan lain ditambahkan (masing-masing dibatasi) dan dikurangkan dari penghasilan tahunan untuk mendapat penghasilan kena pajak.",
-          "Pajak dihitung atas penghasilan kena pajak memakai tarif progresif penduduk TP 2026. Rebat RM400 berlaku jika penghasilan kena pajak RM35.000 atau kurang.",
+          "Keringanan pribadi diterapkan otomatis, RM12.000 sejak TP 2027 (naik dari RM9.000 untuk TP 2026), lalu keringanan lain ditambahkan (masing-masing dibatasi) dan dikurangkan dari penghasilan tahunan untuk mendapat penghasilan kena pajak.",
+          "Pajak dihitung atas penghasilan kena pajak memakai tarif progresif penduduk untuk tahun yang dipilih. Anggaran 2027 menurunkan tarif RM70.001 sampai RM100.000 dari 19% ke 18%, menambah tarif 24% untuk RM100.001 sampai RM150.000, dan memulai tarif 30% di atas RM1 juta. Rebat RM400 berlaku jika penghasilan kena pajak RM35.000 atau kurang.",
         ],
       },
       faq: [
@@ -2310,7 +2315,7 @@ export const calculatorContent: ContentMap = {
         },
       ],
       related: ["salary", "epf", "housing"],
-      lastReviewed: "2026-06-15",
+      lastReviewed: "2026-12-31",
     },
   },
 

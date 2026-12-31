@@ -21,6 +21,8 @@ function taxInputsFrom(params: URLSearchParams): IncomeTaxInputs {
     epf: Number(params.get("epf")),
     socsoEis: Number(params.get("socso")),
     lifestyle: Number(params.get("style")),
+    lindung24: Number(params.get("l24") ?? 0),
+    taxYear: params.get("ya") === "2026" ? 2026 : 2027,
   };
 }
 
@@ -28,7 +30,7 @@ describe("Salary → Income Tax hand-off", () => {
   it("shows the same annual tax on both pages for the same salary (RM6,500 example)", () => {
     const s = calculateSalary(salary(6500));
     const t = calculateIncomeTax(taxInputsFrom(salaryToTaxParams(s, 0)));
-    expect(s.annualIncomeTax).toBeCloseTo(3111.5, 2);
+    expect(s.annualIncomeTax).toBeCloseTo(2765, 2);
     expect(t.taxPayable).toBeCloseTo(s.annualIncomeTax, 2);
   });
 
@@ -59,6 +61,6 @@ describe("Salary → Income Tax hand-off", () => {
   it("documents the gap the old link caused: the page default of RM2,500 gives a lower tax", () => {
     const s = calculateSalary(salary(6500));
     const withDefaultLifestyle = calculateIncomeTax({ ...taxInputsFrom(salaryToTaxParams(s, 0)), lifestyle: 2500 });
-    expect(withDefaultLifestyle.taxPayable).toBeCloseTo(2836.5, 2);
+    expect(withDefaultLifestyle.taxPayable).toBeCloseTo(2490, 2);
   });
 });

@@ -103,9 +103,9 @@ export const routes: RouteSeoEntry[] = [
     sitemap: { priority: 0.9, changefreq: "monthly" },
     copy: {
       en: {
-        title: "Malaysia Salary Calculator 2026 (EPF, SOCSO, EIS, PCB) | HelloKalku",
+        title: "Malaysia Salary Calculator 2027 (EPF, SOCSO, EIS, PCB) | HelloKalku",
         description:
-          "Estimate your Malaysia take-home pay with EPF, SOCSO, EIS, and PCB deductions. Supports residents, non-residents, Malaysians, and foreign workers.",
+          "Estimate your Malaysia take-home pay on 2027 rates with EPF, SOCSO, EIS, and PCB deductions, including the RM12,000 personal relief from Budget 2027. Supports residents, non-residents, Malaysians, and foreign workers.",
         keywords:
           "malaysia salary calculator, take home pay malaysia, epf calculator, socso calculator, pcb calculator, income tax malaysia",
         heading: "Malaysia salary calculator",
@@ -113,16 +113,16 @@ export const routes: RouteSeoEntry[] = [
       },
       
       ms: {
-        title: "Kalkulator Gaji Malaysia 2026 (EPF, SOCSO, EIS, PCB) | HelloKalku",
+        title: "Kalkulator Gaji Malaysia 2027 (EPF, SOCSO, EIS, PCB) | HelloKalku",
         description:
-          "Kira gaji bersih Malaysia dengan potongan EPF, SOCSO, EIS, dan PCB. Menyokong pemastautin, non-pemastautin, dan pekerja asing.",
+          "Kira gaji bersih Malaysia pada kadar 2027 dengan potongan EPF, SOCSO, EIS, dan PCB. Menyokong pemastautin, non-pemastautin, dan pekerja asing.",
         heading: "Kalkulator gaji Malaysia",
         tagline: "Anggaran gaji bersih dengan EPF, SOCSO, EIS, dan PCB.",
       },
       id: {
-        title: "Kalkulator Gaji Bersih Malaysia 2026 (EPF, SOCSO, EIS, PCB) | HelloKalku",
+        title: "Kalkulator Gaji Bersih Malaysia 2027 (EPF, SOCSO, EIS, PCB) | HelloKalku",
         description:
-          "Hitung gaji bersih Malaysia dengan potongan EPF, SOCSO, EIS, dan PCB. Mendukung penduduk, non-penduduk, dan pekerja asing.",
+          "Hitung gaji bersih Malaysia dengan tarif 2027 dan potongan EPF, SOCSO, EIS, dan PCB. Mendukung penduduk, non-penduduk, dan pekerja asing.",
         heading: "Kalkulator gaji Malaysia",
         tagline: "Estimasi gaji bersih dengan EPF, SOCSO, EIS, dan PCB.",
       },
@@ -197,26 +197,26 @@ export const routes: RouteSeoEntry[] = [
     sitemap: { priority: 0.9, changefreq: "monthly" },
     copy: {
       en: {
-        title: "Income Tax Calculator Malaysia 2026 (Reliefs + Rebate) | HelloKalku",
+        title: "Income Tax Calculator Malaysia 2027 (YA 2027 + YA 2026) | HelloKalku",
         description:
-          "Estimate your Malaysia personal income tax for YA 2026. Apply EPF, lifestyle, medical, and education reliefs, see your chargeable income, rebate, tax payable, and effective rate.",
+          "Estimate your Malaysia personal income tax for YA 2027 on the Budget 2027 rates, or YA 2026 for this year's e-Filing. Apply EPF, lifestyle, medical, and education reliefs, see your chargeable income, rebate, tax payable, and effective rate.",
         keywords:
-          "income tax calculator malaysia, lhdn tax calculator 2026, tax relief malaysia, pcb calculator, chargeable income, tax rebate malaysia",
-        heading: "Malaysia income tax calculator 2026",
+          "income tax calculator malaysia, lhdn tax calculator 2027, income tax 2027 malaysia, ya 2026 e-filing, tax relief malaysia, pcb calculator, chargeable income, tax rebate malaysia",
+        heading: "Malaysia income tax calculator 2027",
         tagline: "Reliefs, rebates, chargeable income, and effective tax rate.",
       },
       ms: {
-        title: "Kalkulator Cukai Pendapatan Malaysia 2026 (Pelepasan + Rebat) | HelloKalku",
+        title: "Kalkulator Cukai Pendapatan Malaysia 2027 (TT 2027 + TT 2026) | HelloKalku",
         description:
-          "Anggarkan cukai pendapatan peribadi Malaysia untuk TT 2026. Masukkan pelepasan EPF, gaya hidup, perubatan, dan pendidikan, lihat pendapatan bercukai, rebat, cukai kena dibayar, dan kadar berkesan.",
-        heading: "Kalkulator cukai pendapatan Malaysia 2026",
+          "Anggarkan cukai pendapatan peribadi Malaysia untuk TT 2027 mengikut Belanjawan 2027, atau TT 2026 untuk e-Filing tahun ini. Masukkan pelepasan EPF, gaya hidup, perubatan, dan pendidikan, lihat pendapatan bercukai, rebat, cukai kena dibayar, dan kadar berkesan.",
+        heading: "Kalkulator cukai pendapatan Malaysia 2027",
         tagline: "Pelepasan, rebat, pendapatan bercukai, dan kadar cukai berkesan.",
       },
       id: {
-        title: "Kalkulator Pajak Penghasilan Malaysia 2026 (Keringanan + Rebat) | HelloKalku",
+        title: "Kalkulator Pajak Penghasilan Malaysia 2027 (TP 2027 + TP 2026) | HelloKalku",
         description:
-          "Perkirakan pajak penghasilan pribadi Malaysia untuk TP 2026. Terapkan keringanan EPF, gaya hidup, medis, dan pendidikan, lihat penghasilan kena pajak, rebat, pajak terutang, dan tarif efektif.",
-        heading: "Kalkulator pajak penghasilan Malaysia 2026",
+          "Perkirakan pajak penghasilan pribadi Malaysia untuk TP 2027 sesuai Anggaran 2027, atau TP 2026 untuk e-Filing tahun ini. Terapkan keringanan EPF, gaya hidup, medis, dan pendidikan, lihat penghasilan kena pajak, rebat, pajak terutang, dan tarif efektif.",
+        heading: "Kalkulator pajak penghasilan Malaysia 2027",
         tagline: "Keringanan, rebat, penghasilan kena pajak, dan tarif efektif.",
       },
     },

@@ -21,10 +21,10 @@ describe("calculateBonus", () => {
   it("takes EPF and the extra year's tax off a two-month bonus", () => {
     const r = calculateBonus({ monthlySalary: 5_000, bonus: 10_000, epfRate: 11, otherReliefs: 0 });
     expect(r.bonusEpf).toBe(1_100);
-    expect(r.annualTaxWithout).toBe(1_119);
-    expect(r.annualTaxWith).toBe(1_901.5);
-    expect(r.extraTax).toBe(782.5);
-    expect(r.takeHome).toBe(8_117.5);
+    expect(r.annualTaxWithout).toBe(1_110);
+    expect(r.annualTaxWith).toBe(1_885);
+    expect(r.extraTax).toBe(775);
+    expect(r.takeHome).toBe(8_125);
     expect(r.topRate).toBe(0.11);
     expect(r.bonusMonths).toBe(2);
   });

@@ -15,6 +15,7 @@ const base: SalaryCalculationInputs = {
   epfRate: 11,
   workerType: "malaysian",
   residentStatus: "resident",
+  taxYear: 2026,
 };
 
 describe("PERKESO band table", () => {
@@ -108,5 +109,52 @@ describe("Lindung 24 Jam opt-out", () => {
   it("cannot be switched off for foreign workers", () => {
     const r = calculateSalary({ ...base, workerType: "foreigner", epfRate: 2, includeSkbbk: false });
     expect(r.monthlySkbbk).toBe(45);
+  });
+});
+
+describe("calculateSalary on YA 2027 rates (Budget 2027)", () => {
+  const ya2027 = { ...base, taxYear: 2027 as const };
+
+  it("uses YA 2027 when no year is given", () => {
+    const { taxYear: _ignored, ...noYear } = base;
+    expect(calculateSalary(noYear).taxYear).toBe(2027);
+    expect(calculateSalary(noYear).annualIncomeTax).toBe(calculateSalary(ya2027).annualIncomeTax);
+  });
+
+  it("RM6,000: RM12,000 personal relief and RM150 Lindung 24 Jam relief", () => {
+    const r = calculateSalary(ya2027);
+    // 72,000 - 4,000 EPF - 350 SOCSO/EIS - 150 Lindung 24 Jam - 12,000 personal
+    expect(r.chargeableIncome).toBeCloseTo(55500, 2);
+    // 1,500 + 5,500 x 11% = 2,105 a year
+    expect(r.annualIncomeTax).toBeCloseTo(2105, 2);
+    expect(r.monthlyNet).toBeCloseTo(6000 - 660 - 29.75 - 11.9 - 45 - 2105 / 12, 3);
+  });
+
+  it("gives no Lindung 24 Jam relief when opted out", () => {
+    const r = calculateSalary({ ...ya2027, includeSkbbk: false });
+    expect(r.chargeableIncome).toBeCloseTo(55650, 2);
+    expect(r.annualIncomeTax).toBeCloseTo(2121.5, 2);
+  });
+
+  it("RM10,000 falls in the new 24% band instead of 25%", () => {
+    const r = calculateSalary({ ...ya2027, monthlySalary: 10_000 });
+    expect(r.chargeableIncome).toBeCloseTo(103500, 2);
+    // 9,100 + 3,500 x 24% = 9,940, against 11,062.50 on the YA 2026 rates
+    expect(r.annualIncomeTax).toBeCloseTo(9940, 2);
+    expect(calculateSalary({ ...base, monthlySalary: 10_000 }).annualIncomeTax).toBeCloseTo(11062.5, 2);
+  });
+
+  it("still applies the RM400 rebate at RM35,000 chargeable or less", () => {
+    const r = calculateSalary({ ...ya2027, monthlySalary: 3000 });
+    expect(r.chargeableIncome).toBeCloseTo(19642.2, 2);
+    expect(r.annualIncomeTax).toBe(0);
+  });
+
+  it("keeps 2027 EPF, SOCSO and EIS contributions unchanged from 2026", () => {
+    const r = calculateSalary(ya2027);
+    expect(r.monthlyEpf).toBe(660);
+    expect(r.monthlySocso).toBe(29.75);
+    expect(r.monthlyEis).toBe(11.9);
+    expect(r.monthlyEmployerEpf).toBe(720);
   });
 });

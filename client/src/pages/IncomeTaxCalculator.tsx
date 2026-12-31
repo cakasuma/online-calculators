@@ -13,9 +13,12 @@ import { SaveButton } from "@/components/SaveButton";
 import { recordServerEvent, track } from "@/lib/analytics";
 import {
   calculateIncomeTax,
+  CURRENT_TAX_YEAR,
   INCOME_TAX_DEFAULTS,
+  reliefCapsFor,
   type HousingLoanBand,
   type IncomeTaxInputs,
+  type TaxYear,
 } from "@/lib/incomeTax";
 import {
   boolField,
@@ -153,7 +156,15 @@ function ReliefGroup({
   );
 }
 
+const toTaxYear = (value: unknown): TaxYear => (Number(value) === 2026 ? 2026 : 2027);
+
 const URL_SCHEMA: UrlSchema<IncomeTaxInputs> = {
+  // Links made before YA 2027 was added carry no "ya" and open on the current year.
+  taxYear: {
+    key: "ya",
+    parse: (raw) => (raw === "2026" ? 2026 : raw === "2027" ? 2027 : undefined),
+    serialize: (v) => (v === 2026 ? "2026" : null),
+  },
   annualIncome: numberField("income"),
   disabledSelf: boolField("oku"),
   spouse: enumField<IncomeTaxInputs, "spouse">("spouse", ["yes", "no"]),
@@ -171,6 +182,7 @@ const URL_SCHEMA: UrlSchema<IncomeTaxInputs> = {
   // (otherwise a shared/reloaded link silently reverts to the default claim).
   epf: numberField("epf", { keepZero: true }),
   socsoEis: numberField("socso"),
+  lindung24: numberField("l24"),
   prs: numberField("prs"),
   sspn: numberField("sspn"),
   educationFees: numberField("edu"),
@@ -211,6 +223,7 @@ export default function IncomeTaxCalculator({ onCalculate }: Props = {}) {
     educationMedicalInsurance: toInputString(initial.educationMedicalInsurance),
     epf: toInputString(initial.epf),
     socsoEis: toInputString(initial.socsoEis),
+    lindung24: toInputString(initial.lindung24 ?? 0),
     prs: toInputString(initial.prs),
     sspn: toInputString(initial.sspn),
     educationFees: toInputString(initial.educationFees),
@@ -228,11 +241,14 @@ export default function IncomeTaxCalculator({ onCalculate }: Props = {}) {
   const [disabledSelf, setDisabledSelf] = useState(initial.disabledSelf);
   const [disabledSpouse, setDisabledSpouse] = useState(initial.disabledSpouse);
   const [housingLoanBand, setHousingLoanBand] = useState<HousingLoanBand>(initial.housingLoanBand);
+  const [taxYear, setTaxYear] = useState<TaxYear>(toTaxYear(initial.taxYear ?? CURRENT_TAX_YEAR));
+  const caps = reliefCapsFor(taxYear);
 
   const parsed = useMemo<IncomeTaxInputs>(() => {
     const n = (key: string) => Math.max(0, parseNumberInput(num[key] ?? ""));
     const c = (key: string) => Math.max(0, Math.round(parseNumberInput(num[key] ?? "")));
     return {
+      taxYear,
       annualIncome: n("annualIncome"),
       disabledSelf,
       spouse,
@@ -248,6 +264,7 @@ export default function IncomeTaxCalculator({ onCalculate }: Props = {}) {
       educationMedicalInsurance: n("educationMedicalInsurance"),
       epf: n("epf"),
       socsoEis: n("socsoEis"),
+      lindung24: taxYear === 2027 ? n("lindung24") : 0,
       prs: n("prs"),
       sspn: n("sspn"),
       educationFees: n("educationFees"),
@@ -260,7 +277,7 @@ export default function IncomeTaxCalculator({ onCalculate }: Props = {}) {
       housingLoanBand,
       zakat: n("zakat"),
     };
-  }, [num, spouse, disabledSelf, disabledSpouse, housingLoanBand]);
+  }, [num, spouse, disabledSelf, disabledSpouse, housingLoanBand, taxYear]);
 
   useUrlSync(parsed, URL_SCHEMA);
 
@@ -282,6 +299,7 @@ export default function IncomeTaxCalculator({ onCalculate }: Props = {}) {
     if (!isValid) return;
 
     const payload = {
+      taxYear,
       annualIncome: Math.round(parsed.annualIncome),
       totalReliefs: Math.round(result.totalReliefs),
       chargeableIncome: Math.round(result.chargeableIncome),
@@ -316,6 +334,7 @@ export default function IncomeTaxCalculator({ onCalculate }: Props = {}) {
       educationMedicalInsurance: "",
       epf: toInputString(INCOME_TAX_DEFAULTS.epf),
       socsoEis: "",
+      lindung24: "",
       prs: "",
       sspn: "",
       educationFees: "",
@@ -331,6 +350,7 @@ export default function IncomeTaxCalculator({ onCalculate }: Props = {}) {
     setDisabledSelf(INCOME_TAX_DEFAULTS.disabledSelf);
     setDisabledSpouse(INCOME_TAX_DEFAULTS.disabledSpouse);
     setHousingLoanBand(INCOME_TAX_DEFAULTS.housingLoanBand);
+    setTaxYear(CURRENT_TAX_YEAR);
   }
 
   const capHint = (cap: number) => t("tax.cap").replace("{cap}", money0(cap));
@@ -358,6 +378,22 @@ export default function IncomeTaxCalculator({ onCalculate }: Props = {}) {
                   {t("common.reset")}
                 </Button>
               </div>
+
+              <label className="block space-y-2">
+                <span className="text-sm font-medium text-slate-700 dark:text-slate-200">{t("tax.inputs.year")}</span>
+                <select
+                  value={taxYear}
+                  onChange={(event) => setTaxYear(toTaxYear(event.target.value))}
+                  className="w-full rounded-xl border bg-background px-4 py-3 shadow-sm"
+                  data-testid="tax-year"
+                >
+                  <option value={2027}>{t("tax.year.2027")}</option>
+                  <option value={2026}>{t("tax.year.2026")}</option>
+                </select>
+                <span className="text-xs text-muted-foreground">
+                  {taxYear === 2027 ? t("tax.year.hint.2027") : t("tax.year.hint.2026")}
+                </span>
+              </label>
 
               <NumberField
                 label={t("tax.inputs.income")}
@@ -484,8 +520,17 @@ export default function IncomeTaxCalculator({ onCalculate }: Props = {}) {
                       value={num.socsoEis}
                       onChange={setField("socsoEis")}
                       placeholder="0"
-                      hint={capHint(350)}
+                      hint={capHint(caps.socsoEis)}
                     />
+                    {taxYear === 2027 && (
+                      <NumberField
+                        label={t("tax.inputs.lindung24")}
+                        value={num.lindung24}
+                        onChange={setField("lindung24")}
+                        placeholder="0"
+                        hint={t("tax.inputs.lindung24.hint")}
+                      />
+                    )}
                     <NumberField
                       label={t("tax.inputs.prs")}
                       value={num.prs}
@@ -538,7 +583,7 @@ export default function IncomeTaxCalculator({ onCalculate }: Props = {}) {
                       value={num.breastfeeding}
                       onChange={setField("breastfeeding")}
                       placeholder="0"
-                      hint={t("tax.inputs.breastfeeding.hint")}
+                      hint={taxYear === 2027 ? t("tax.inputs.breastfeeding.hint2027") : t("tax.inputs.breastfeeding.hint")}
                     />
                     <NumberField
                       label={t("tax.inputs.evCharging")}

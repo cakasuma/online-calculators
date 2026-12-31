@@ -4,7 +4,7 @@ import { useLocale } from "@/hooks/use-locale";
 import type { TranslationKey } from "@/lib/i18n";
 
 /** The money pages that carry a sign-up beside their (partner) offer slot. */
-export type SeasonalPage = "yearend" | "fd" | "asb" | "bonus" | "savings";
+export type SeasonalPage = "yearend" | "fd" | "asb" | "bonus" | "savings" | "zakatincome";
 
 const INTENT: Record<SeasonalPage, "reminder" | "newsletter"> = {
   yearend: "reminder",
@@ -12,6 +12,7 @@ const INTENT: Record<SeasonalPage, "reminder" | "newsletter"> = {
   asb: "reminder",
   bonus: "newsletter",
   savings: "reminder",
+  zakatincome: "reminder",
 };
 
 /**

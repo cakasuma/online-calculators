@@ -172,6 +172,15 @@ export const tools: ToolMeta[] = [
     featured: true,
   },
   {
+    slug: "zakat-pendapatan-calculator",
+    href: "/zakat-pendapatan",
+    name: "Zakat on Income by State",
+    description: "Your income zakat with your state's nisab and gross or net method, for all 14 state zakat bodies.",
+    category: "Islamic",
+    icon: Star,
+    badge: "New",
+  },
+  {
     slug: "zakat-calculator",
     href: "/zakat",
     name: "Zakat Calculator",
@@ -209,6 +218,7 @@ export const navTools = [
   "/fixed-deposit",
   "/asb-dividend",
   "/savings-goal",
+  "/zakat-pendapatan",
   "/zakat",
   "/faraid",
   "/wasiat",

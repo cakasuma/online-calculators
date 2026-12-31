@@ -51,6 +51,7 @@ export const NAV_GROUPS: NavGroup[] = [
     labelKey: "nav.groupIslamic",
     items: [
       { href: "/faraid", labelKey: "nav.faraid", icon: Scale },
+      { href: "/zakat-pendapatan", labelKey: "nav.zakatincome", icon: Star },
       { href: "/zakat", labelKey: "nav.zakat", icon: Star },
       { href: "/wasiat", labelKey: "nav.wasiat", icon: FileText },
     ],

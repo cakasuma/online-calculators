@@ -26,6 +26,7 @@ const calcIcon: Record<AnyCalculator, typeof Calculator> = {
   yearend: CalendarClock,
   savings: Target,
   bonus: Gift,
+  zakatincome: Star,
   currency: ArrowLeftRight,
 };
 
@@ -46,6 +47,7 @@ const calcLabelKey: Record<AnyCalculator, TranslationKey> = {
   yearend: "nav.yearend",
   savings: "nav.savings",
   bonus: "nav.bonus",
+  zakatincome: "nav.zakatincome",
   currency: "nav.currency",
 };
 

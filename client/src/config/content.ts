@@ -534,7 +534,7 @@ export const calculatorContent: ContentMap = {
         {
           title: "RM5,000 salary, two-month bonus",
           given: ["Monthly salary: RM5,000", "Bonus: RM10,000", "EPF: 11%"],
-          result: "EPF takes RM1,100 and the extra tax for the year is RM775, so you keep RM8,125, about 81% of the bonus.",
+          result: "EPF takes RM1,100 and the extra tax for the year is RM782.50, so you keep RM8,117.50, about 81% of the bonus.",
         },
         {
           title: "RM8,000 salary, two-month bonus",
@@ -602,7 +602,7 @@ export const calculatorContent: ContentMap = {
         {
           title: "Gaji RM5,000, bonus dua bulan",
           given: ["Gaji bulanan: RM5,000", "Bonus: RM10,000", "KWSP: 11%"],
-          result: "KWSP memotong RM1,100 dan cukai tambahan setahun ialah RM775, jadi anda membawa pulang RM8,125, kira-kira 81% daripada bonus.",
+          result: "KWSP memotong RM1,100 dan cukai tambahan setahun ialah RM782.50, jadi anda membawa pulang RM8,117.50, kira-kira 81% daripada bonus.",
         },
         {
           title: "Gaji RM8,000, bonus dua bulan",

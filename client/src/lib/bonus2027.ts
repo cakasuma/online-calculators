@@ -15,7 +15,7 @@
 // on the bonus is meant to collect over the year.
 
 import { INDIVIDUAL_REBATE, RELIEF_CAPS_2027, TAX_BRACKETS_2027, progressiveTax } from "./incomeTax";
-import { eisContribution, employeeSocso, skbbkContribution } from "./malaysianPayroll";
+import { eisContribution, employeeSocso } from "./malaysianPayroll";
 
 /** Resident progressive bands on chargeable income — Malaysia YA 2027 (Budget 2027). Shared with the income tax page. */
 export const YA2027_TAX_BRACKETS = TAX_BRACKETS_2027;
@@ -67,10 +67,10 @@ export function calculateBonus(input: BonusInputs): BonusResult {
   const salaryYear = monthly * 12;
   const salaryEpf = salaryYear * rate;
   const bonusEpf = round2(bonus * rate);
-  // RM350 for SOCSO/EIS plus, from YA 2027, RM150 for Lindung 24 Jam, as on the salary page.
-  const socsoEis =
-    Math.min((employeeSocso(monthly) + eisContribution(monthly)) * 12, RELIEF_CAPS_2027.socsoEis) +
-    Math.min(skbbkContribution(monthly) * 12, RELIEF_CAPS_2027.lindung24);
+  // Only the RM350 SOCSO/EIS relief. The RM150 Lindung 24 Jam relief is left
+  // out because the page cannot tell whether the user opted out of it, and
+  // claiming relief on contributions they don't pay would understate the tax.
+  const socsoEis = Math.min((employeeSocso(monthly) + eisContribution(monthly)) * 12, RELIEF_CAPS_2027.socsoEis);
 
   const reliefsWithout = YA2027_PERSONAL_RELIEF + Math.min(salaryEpf, RELIEF_CAPS_2027.epf) + socsoEis + other;
   const reliefsWith = YA2027_PERSONAL_RELIEF + Math.min(salaryEpf + bonusEpf, RELIEF_CAPS_2027.epf) + socsoEis + other;

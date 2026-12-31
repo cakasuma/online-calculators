@@ -21,10 +21,10 @@ describe("calculateBonus", () => {
   it("takes EPF and the extra year's tax off a two-month bonus", () => {
     const r = calculateBonus({ monthlySalary: 5_000, bonus: 10_000, epfRate: 11, otherReliefs: 0 });
     expect(r.bonusEpf).toBe(1_100);
-    expect(r.annualTaxWithout).toBe(1_110);
-    expect(r.annualTaxWith).toBe(1_885);
-    expect(r.extraTax).toBe(775);
-    expect(r.takeHome).toBe(8_125);
+    expect(r.annualTaxWithout).toBe(1_119);
+    expect(r.annualTaxWith).toBe(1_901.5);
+    expect(r.extraTax).toBe(782.5);
+    expect(r.takeHome).toBe(8_117.5);
     expect(r.topRate).toBe(0.11);
     expect(r.bonusMonths).toBe(2);
   });
@@ -46,5 +46,13 @@ describe("calculateBonus", () => {
     const base = calculateBonus({ monthlySalary: 8_000, bonus: 16_000, epfRate: 11, otherReliefs: 0 });
     const more = calculateBonus({ monthlySalary: 8_000, bonus: 16_000, epfRate: 11, otherReliefs: 10_000 });
     expect(more.extraTax).toBeLessThan(base.extraTax);
+  });
+});
+
+describe("Lindung 24 Jam relief on the bonus page", () => {
+  it("is not assumed, since the page cannot tell whether the user opted out", () => {
+    // RM4,000 salary + RM3,400 bonus: chargeable income stays above RM35,000 without it.
+    const r = calculateBonus({ monthlySalary: 4_000, bonus: 3_400, epfRate: 11, otherReliefs: 0 });
+    expect(r.extraTax).toBeGreaterThan(400);
   });
 });

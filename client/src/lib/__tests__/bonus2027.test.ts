@@ -48,3 +48,11 @@ describe("calculateBonus", () => {
     expect(more.extraTax).toBeLessThan(base.extraTax);
   });
 });
+
+describe("Lindung 24 Jam relief on the bonus page", () => {
+  it("is not assumed, since the page cannot tell whether the user opted out", () => {
+    // RM4,000 salary + RM3,400 bonus: chargeable income stays above RM35,000 without it.
+    const r = calculateBonus({ monthlySalary: 4_000, bonus: 3_400, epfRate: 11, otherReliefs: 0 });
+    expect(r.extraTax).toBeGreaterThan(400);
+  });
+});

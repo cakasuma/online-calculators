@@ -1,4 +1,4 @@
-import { INDIVIDUAL_REBATE, RELIEF_CAPS, TAX_BRACKETS } from "./incomeTax";
+import { CURRENT_TAX_YEAR, INDIVIDUAL_REBATE, progressiveTax, reliefCapsFor, type TaxYear } from "./incomeTax";
 
 export interface SalaryCalculationInputs {
   monthlySalary: number;
@@ -13,6 +13,11 @@ export interface SalaryCalculationInputs {
    * still mandatory for foreign workers, so this flag is ignored for them.
    */
   includeSkbbk?: boolean;
+  /**
+   * Year of assessment the pay is taxed in. Omitted means the current one
+   * (YA 2027), since this page answers "what lands in my account now".
+   */
+  taxYear?: TaxYear;
 }
 
 /** PERKESO contribution wage ceiling (RM / month). */
@@ -68,22 +73,6 @@ export function employerEpfRate(monthlySalary: number, workerType: "malaysian" |
   return monthlySalary <= 5000 ? 13 : 12;
 }
 
-function progressiveTax(annualChargeableIncome: number): number {
-  const income = Math.max(0, annualChargeableIncome);
-  let tax = 0;
-
-  for (let i = 0; i < TAX_BRACKETS.length; i++) {
-    const current = TAX_BRACKETS[i];
-    const next = TAX_BRACKETS[i + 1];
-    const upper = next?.threshold ?? Infinity;
-    if (income > current.threshold) {
-      tax += (Math.min(income, upper) - current.threshold) * current.rate;
-    }
-  }
-
-  return tax;
-}
-
 export function calculateSalary(input: SalaryCalculationInputs) {
   const foreign = input.workerType === "foreigner";
   const annualGross = input.monthlySalary * 12 + input.annualBonus;
@@ -100,15 +89,21 @@ export function calculateSalary(input: SalaryCalculationInputs) {
   const annualSocso = monthlySocso * 12;
   const annualEis = monthlyEis * 12;
 
+  const taxYear: TaxYear = input.taxYear ?? CURRENT_TAX_YEAR;
+  const caps = reliefCapsFor(taxYear);
   const resident = input.residentStatus === "resident";
-  const epfRelief = resident ? Math.min(annualEpf, RELIEF_CAPS.epf) : 0;
-  const socsoEisRelief = resident ? Math.min(annualSocso + annualEis, RELIEF_CAPS.socsoEis) : 0;
-  const personalRelief = resident ? RELIEF_CAPS.personal : 0;
+  const epfRelief = resident ? Math.min(annualEpf, caps.epf) : 0;
+  // From YA 2027 Lindung 24 Jam earns its own RM150 on top of the RM350
+  // SOCSO/EIS relief (LHDN TP1 2027, item C13); in YA 2026 it earns none.
+  const socsoEisRelief = resident
+    ? Math.min(annualSocso + annualEis, caps.socsoEis) + Math.min(monthlySkbbk * 12, caps.lindung24)
+    : 0;
+  const personalRelief = resident ? caps.personal : 0;
   const chargeableIncome = Math.max(
     0,
     annualGross - epfRelief - socsoEisRelief - personalRelief - (resident ? input.otherRelief : 0),
   );
-  let annualIncomeTax = resident ? progressiveTax(chargeableIncome) : annualGross * 0.3;
+  let annualIncomeTax = resident ? progressiveTax(chargeableIncome, taxYear) : annualGross * 0.3;
   if (resident && chargeableIncome <= INDIVIDUAL_REBATE.threshold) {
     annualIncomeTax = Math.max(0, annualIncomeTax - INDIVIDUAL_REBATE.amount);
   }
@@ -127,6 +122,7 @@ export function calculateSalary(input: SalaryCalculationInputs) {
     annualGross + annualEmployerEpf + (monthlyEmployerSocso + monthlyEmployerEis) * 12;
 
   return {
+    taxYear,
     annualGross,
     chargeableIncome,
     monthlyEpf,

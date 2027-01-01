@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   calculateIncomeTax,
   progressiveTax,
+  RELIEF_CAPS_2027,
   RELIEF_CAPS,
   INCOME_TAX_DEFAULTS,
   type IncomeTaxInputs,
@@ -23,6 +24,7 @@ const base: IncomeTaxInputs = {
   educationMedicalInsurance: 0,
   epf: 0,
   socsoEis: 0,
+  lindung24: 0,
   prs: 0,
   sspn: 0,
   educationFees: 0,
@@ -37,6 +39,7 @@ const base: IncomeTaxInputs = {
 };
 
 const inputs = (o: Partial<IncomeTaxInputs> = {}): IncomeTaxInputs => ({ ...base, ...o });
+const inputs2027 = (o: Partial<IncomeTaxInputs> = {}): IncomeTaxInputs => ({ ...base, taxYear: 2027, ...o });
 
 /** Relief actually allowed for a given line, after its cap. */
 const claimed = (r: ReturnType<typeof calculateIncomeTax>, key: string) =>
@@ -275,5 +278,61 @@ describe("calculateIncomeTax", () => {
   it("ships defaults that produce a usable result", () => {
     const r = calculateIncomeTax(INCOME_TAX_DEFAULTS);
     expect(r.taxPayable).toBeGreaterThan(0);
+  });
+});
+
+describe("YA 2027 (Budget 2027, LHDN PCB 2027 specification)", () => {
+  it("matches LHDN's cumulative tax at each new band edge", () => {
+    expect(progressiveTax(50_000, 2027)).toBeCloseTo(1_500, 6);
+    expect(progressiveTax(70_000, 2027)).toBeCloseTo(3_700, 6);
+    expect(progressiveTax(100_000, 2027)).toBeCloseTo(9_100, 6);
+    expect(progressiveTax(150_000, 2027)).toBeCloseTo(21_100, 6);
+    expect(progressiveTax(400_000, 2027)).toBeCloseTo(83_600, 6);
+    expect(progressiveTax(600_000, 2027)).toBeCloseTo(135_600, 6);
+    expect(progressiveTax(1_000_000, 2027)).toBeCloseTo(247_600, 6);
+  });
+
+  it("charges 30% above RM1 million instead of 28%", () => {
+    expect(progressiveTax(1_500_000, 2027)).toBeCloseTo(397_600, 6);
+  });
+
+  it("grants RM12,000 personal relief", () => {
+    expect(claimed(calculateIncomeTax(inputs2027()), "personal")).toBe(12000);
+  });
+
+  it("leaves spouse, child, EPF and lifestyle limits as they were", () => {
+    expect(RELIEF_CAPS_2027.spouse).toBe(4000);
+    expect(RELIEF_CAPS_2027.epf).toBe(4000);
+    expect(RELIEF_CAPS_2027.lifestyle).toBe(2500);
+    expect(RELIEF_CAPS_2027.sports).toBe(1000);
+    expect(RELIEF_CAPS_2027.socsoEis).toBe(350);
+    expect(RELIEF_CAPS_2027.medical).toBe(10000);
+  });
+
+  it("works out the page default: RM72,000 with EPF and lifestyle", () => {
+    const r = calculateIncomeTax(INCOME_TAX_DEFAULTS);
+    expect(r.chargeableIncome).toBe(53500);
+    expect(r.taxPayable).toBeCloseTo(1885, 2);
+    const ya2026 = calculateIncomeTax({ ...INCOME_TAX_DEFAULTS, taxYear: 2026 });
+    expect(ya2026.taxPayable).toBeCloseTo(2215, 2);
+  });
+
+  it("puts breastfeeding equipment inside the RM10,000 medical limit", () => {
+    const r = calculateIncomeTax(inputs2027({ medical: 10000, breastfeeding: 1000 }));
+    expect(claimed(r, "medical") + claimed(r, "breastfeeding")).toBe(10000);
+    const old = calculateIncomeTax(inputs({ medical: 10000, breastfeeding: 1000 }));
+    expect(claimed(old, "medical") + claimed(old, "breastfeeding")).toBe(11000);
+  });
+
+  it("gives up to RM150 for Lindung 24 Jam only from YA 2027", () => {
+    expect(claimed(calculateIncomeTax(inputs2027({ lindung24: 540 })), "lindung24")).toBe(150);
+    expect(claimed(calculateIncomeTax(inputs({ lindung24: 540 })), "lindung24")).toBe(0);
+  });
+
+  it("keeps the RM400 rebate at RM35,000 chargeable income", () => {
+    const r = calculateIncomeTax(inputs2027({ annualIncome: 47000 }));
+    expect(r.chargeableIncome).toBe(35000);
+    expect(r.individualRebate).toBe(400);
+    expect(r.taxPayable).toBeCloseTo(200, 2);
   });
 });

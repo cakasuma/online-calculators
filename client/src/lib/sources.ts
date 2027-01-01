@@ -1,7 +1,7 @@
 // Single place for the "rates verified" date and official source links shown on
 // the salary, EPF and income tax pages. Bump the date only after re-checking
 // the rates in malaysianPayroll.ts, incomeTax.ts and epf.ts against the sources.
-export const RATES_VERIFIED_DATE = "2026-10-27";
+export const RATES_VERIFIED_DATE = "2026-12-31";
 
 export const RATE_SOURCES = {
   kwsp: { label: "KWSP / EPF", url: "https://www.kwsp.gov.my/en/employer/responsibilities/mandatory-contribution" },

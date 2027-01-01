@@ -6,44 +6,25 @@
 // RM70,001–100,000 band from 19% to 18% and the RM100,001–150,000 band from
 // 25% to 24%, and starts the 30% rate above RM1 million instead of RM2 million.
 // The Finance Bill 2026 carrying these passed the Dewan Rakyat on
-// 30 November 2026 (Rödl & Partner; Malay Mail, 16 October 2026). Check LHDN's
-// 2027 PCB schedule once it is published.
+// 30 November 2026 (Rödl & Partner) and the Dewan Negara by 22 December 2026
+// (The Star). LHDN's 2027 PCB specification uses the same bands and relief.
 //
 // The bonus attracts EPF but not SOCSO, EIS or Lindung 24 Jam, which PERKESO
 // charges on monthly wages only. The extra tax shown is the difference between
 // the year's tax with and without the bonus, which is what the employer's PCB
 // on the bonus is meant to collect over the year.
 
-import { INDIVIDUAL_REBATE, RELIEF_CAPS } from "./incomeTax";
+import { INDIVIDUAL_REBATE, RELIEF_CAPS_2027, TAX_BRACKETS_2027, progressiveTax } from "./incomeTax";
 import { eisContribution, employeeSocso } from "./malaysianPayroll";
 
-/** Resident progressive bands on chargeable income — Malaysia YA 2027 (Budget 2027). */
-export const YA2027_TAX_BRACKETS = [
-  { threshold: 0, rate: 0 },
-  { threshold: 5_000, rate: 0.01 },
-  { threshold: 20_000, rate: 0.03 },
-  { threshold: 35_000, rate: 0.06 },
-  { threshold: 50_000, rate: 0.11 },
-  { threshold: 70_000, rate: 0.18 },
-  { threshold: 100_000, rate: 0.24 },
-  { threshold: 150_000, rate: 0.25 },
-  { threshold: 400_000, rate: 0.26 },
-  { threshold: 600_000, rate: 0.28 },
-  { threshold: 1_000_000, rate: 0.3 },
-] as const;
+/** Resident progressive bands on chargeable income — Malaysia YA 2027 (Budget 2027). Shared with the income tax page. */
+export const YA2027_TAX_BRACKETS = TAX_BRACKETS_2027;
 
 /** Individual relief from YA 2027 (Budget 2027), up from RM9,000. */
-export const YA2027_PERSONAL_RELIEF = 12_000;
+export const YA2027_PERSONAL_RELIEF = RELIEF_CAPS_2027.personal;
 
 export function progressiveTax2027(chargeableIncome: number): number {
-  const chargeable = Math.max(0, chargeableIncome);
-  let tax = 0;
-  for (let i = 0; i < YA2027_TAX_BRACKETS.length; i++) {
-    const current = YA2027_TAX_BRACKETS[i];
-    const upper = YA2027_TAX_BRACKETS[i + 1]?.threshold ?? Infinity;
-    if (chargeable > current.threshold) tax += (Math.min(chargeable, upper) - current.threshold) * current.rate;
-  }
-  return tax;
+  return progressiveTax(chargeableIncome, 2027);
 }
 
 export interface BonusInputs {
@@ -86,10 +67,13 @@ export function calculateBonus(input: BonusInputs): BonusResult {
   const salaryYear = monthly * 12;
   const salaryEpf = salaryYear * rate;
   const bonusEpf = round2(bonus * rate);
-  const socsoEis = Math.min((employeeSocso(monthly) + eisContribution(monthly)) * 12, RELIEF_CAPS.socsoEis);
+  // Only the RM350 SOCSO/EIS relief. The RM150 Lindung 24 Jam relief is left
+  // out because the page cannot tell whether the user opted out of it, and
+  // claiming relief on contributions they don't pay would understate the tax.
+  const socsoEis = Math.min((employeeSocso(monthly) + eisContribution(monthly)) * 12, RELIEF_CAPS_2027.socsoEis);
 
-  const reliefsWithout = YA2027_PERSONAL_RELIEF + Math.min(salaryEpf, RELIEF_CAPS.epf) + socsoEis + other;
-  const reliefsWith = YA2027_PERSONAL_RELIEF + Math.min(salaryEpf + bonusEpf, RELIEF_CAPS.epf) + socsoEis + other;
+  const reliefsWithout = YA2027_PERSONAL_RELIEF + Math.min(salaryEpf, RELIEF_CAPS_2027.epf) + socsoEis + other;
+  const reliefsWith = YA2027_PERSONAL_RELIEF + Math.min(salaryEpf + bonusEpf, RELIEF_CAPS_2027.epf) + socsoEis + other;
 
   const chargeableWithout = Math.max(0, salaryYear - reliefsWithout);
   const chargeableWith = Math.max(0, salaryYear + bonus - reliefsWith);

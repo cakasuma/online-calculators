@@ -1486,7 +1486,7 @@ const translations = {
   "tax.cta.calculate": { en: "Calculate", ms: "Kira", id: "Hitung" },
   "tax.cta.recalculate": { en: "See full breakdown", ms: "Lihat pecahan penuh", id: "Lihat rincian lengkap" },
   "tax.inputs.title": { en: "Your income & reliefs", ms: "Pendapatan & pelepasan anda", id: "Penghasilan & keringanan Anda" },
-  "tax.inputs.subtitle": { en: "Personal relief of RM9,000 is applied automatically.", ms: "Pelepasan diri RM9,000 dikira secara automatik.", id: "Keringanan pribadi RM9.000 diterapkan otomatis." },
+  "tax.inputs.subtitle": { en: "Personal relief is applied automatically: RM12,000 for YA 2027, RM9,000 for YA 2026.", ms: "Pelepasan diri dikira secara automatik: RM12,000 bagi TT 2027, RM9,000 bagi TT 2026.", id: "Keringanan pribadi diterapkan otomatis: RM12.000 untuk TP 2027, RM9.000 untuk TP 2026." },
   "tax.inputs.income": { en: "Annual chargeable income (RM)", ms: "Pendapatan tahunan (RM)", id: "Penghasilan tahunan (RM)" },
   "tax.inputs.income.hint": { en: "Total annual employment / business income before reliefs.", ms: "Jumlah pendapatan pekerjaan / perniagaan tahunan sebelum pelepasan.", id: "Total penghasilan kerja / usaha tahunan sebelum keringanan." },
   "tax.reliefs.title": { en: "Tax reliefs", ms: "Pelepasan cukai", id: "Keringanan pajak" },
